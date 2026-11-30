@@ -142,6 +142,44 @@ python -m spidercss.benchmark --codes 7_1_3 9_1_3 --samples 1000000 --p 0.001
 python -m spidercss.benchmark --codes 17_1_5 25_1_5 --all-heuristics
 ```
 
+### Comparing circuits under stochastic noise
+
+Run these commands from the checkout. The experiment runner applies the paper's gate, preparation and flag-measurement noise at `p`, sets idle noise to zero, and appends an ideal data readout. A change in the noise model requires fresh shots. The paper benchmark above still uses idle noise at `p/100`.
+
+1. **Screen the row objective across routes.** Both searches see the same sequence of candidate row bases. By default the runner synthesizes the CNOT and logical-count winners with all five paper routing heuristics. Each route uses the same synthesis seed for both objectives. Add `deposited` to rerun the exact archived SpiderCSS circuits under the new noise model, or `fao` to include an available scheduled FaO circuit.
+
+   ```bash
+   python -m spidercss.stochastic_benchmark --codes 49_1_5 --variants cnot logicals deposited --samples 1000000 --workers 4
+   ```
+
+2. **Try a specific idea.** Supply a bare Stim preparation, or select a subset of routes for synthesis. The data qubits occupy indices `0..n-1`. All intermediate measurements are individual zero-valued flags. The runner checks the noiseless stabilizers, logical readout and flags before sampling. Use `--basis X` or `--basis Z` when a custom circuit prepares a different state from the paper convention.
+
+   ```bash
+   python -m spidercss.stochastic_benchmark --codes 49_1_5 --circuit my_candidate.stim --samples 1000000
+   python -m spidercss.stochastic_benchmark --codes 49_1_5 --variants logicals --heuristics active_spider_first --tries 2000 --seed 42
+   ```
+
+   In a notebook, the same runner accepts an in-memory circuit. The final simulation cell in `notebooks/cat_at_origin.ipynb` uses this entry point.
+
+   ```python
+   from spidercss.stochastic_benchmark import benchmark_candidate
+
+   stats = benchmark_candidate(code, circ, name="my_candidate", basis=basis, samples=1_000_000)
+   ```
+
+3. **Extend and compare.** Repeat the original command with a larger cumulative shot target to collect the difference. Inspect failures, accepted shots, acceptance rate and the 95% Wilson interval for conditional LER. Identical noisy circuits share a shot cache across labels and have the same hash. For an independent confirmation after selecting a winner, run its saved `.stim` file with a fresh `--output` directory.
+
+   ```bash
+   python -m spidercss.stochastic_benchmark --codes 49_1_5 --variants cnot logicals deposited --samples 25000000 --workers 4
+   python -m spidercss.stochastic_benchmark --codes 49_1_5 --report
+   ```
+
+**Where results live.** The default is `out/stochastic/<code>/<basis>/` under the working directory. The `circuits/` subdirectory stores each generated matrix, objective score, seed, search budget and routed Stim files. Under `p-<rate>/ler/` or `p-<rate>/flags/`, CSVs checkpoint completed batches and per-candidate JSONs preserve the exact circuits and statistics. Use a new output directory to compare compiler revisions while keeping the original synthesis snapshots. Local exploratory results from the older notebook are archived in `spidercss/simulation_results/notebook_with_memory/`. The `mismatched_code/` subfolder holds the two runs whose preparation failed noiseless checks under the recorded code.
+
+**What the optimization measures.** With `t = (d - 1) // 2`, the logical score counts weighted configurations of exactly `t + 1` internal-edge Pauli faults. A row or column failure needs distinct faulty boundary qubits on that side. The score adds the two marginal counts and subtracts their all-Y overlap. Each component independently breaks decoder ties uniformly among minimum-weight physical corrections. CNOT cost breaks ties between row bases. The subset enumeration grows as `binom(n, t + 1)` even for a small row-search budget.
+
+The simulation tests the extracted circuit, including flags and faults at other operations, in the prepared logical basis. It uses the paper's deterministic minimum-weight LUT. For even distance it discards syndromes requiring more than `t` corrections. In particular, an ambiguous weight-`t + 1` syndrome can contribute to the score and be discarded in the simulation. Use the measured conditional LER and acceptance together when comparing candidates. Hard-code groups default to flag acceptance only. Use `--flags-only` for a cheap screen or `--estimate-ler` when a full LUT is feasible.
+
 ### 5. Running the Test Suite
 
 ```bash

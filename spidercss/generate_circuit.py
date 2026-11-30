@@ -23,6 +23,7 @@ from spidercss.resource_scheduling import plan_resource_aware_reuse
 from spidercss.resource_targets import ReuseTarget
 from spidercss.stim_utils import get_cnot_depth
 from spidercss.utils import (
+    BENCHMARK_ROUTING_HEURISTICS as ALL_ROUTING_HEURISTICS,
     FAO_hard_QECCS,
     FAO_simp_QECCS,
     NOISE_GATES,
@@ -30,18 +31,11 @@ from spidercss.utils import (
     get_project_root,
     load_FAO_circ,
     load_qecc,
+    load_prep_checks,
     very_hard_QECCS,
 )
 
 CP_SAT_SEED_MODULUS = 2**31 - 1
-
-ALL_ROUTING_HEURISTICS = (
-    "joint_resource",
-    "critical_path_first",
-    "earliest_start_first",
-    "active_spider_first",
-    "sa_sequence_distance",
-)
 
 DEFAULT_ROUTING_HEURISTICS = ("active_spider_first",)
 
@@ -315,16 +309,7 @@ def generate_circuits_for_code(
     random.seed(seed_val)
     np.random.seed(seed_val)
 
-    try:
-        _, H_x, H_z, L_x, L_z, d = load_qecc(code, "FAO")
-    except FileNotFoundError:
-        _, H_x, H_z, L_x, L_z, d = load_qecc(code)
-
-    basis = "X" if code in ("15_1_3", "49_1_5", "95_1_7") else "Z"
-    if basis == "X":
-        H_x, H_z = H_z, H_x
-        L_x, L_z = L_z, L_x
-
+    basis, H_x, _, _, _, d = load_prep_checks(code)
     is_perfect_code = code in ("7_1_3", "23_1_7")
     matrix_rng = np.random.RandomState(seed_val)
     t = (d - 1) // 2

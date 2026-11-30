@@ -1,28 +1,30 @@
-from spidercss.resource_targets import ReuseTarget
-BENCHMARK_REUSE_TARGETS = (
-    ReuseTarget.QUBITS,
-    ReuseTarget.DEPTH,
-    ReuseTarget.BALANCED,
-    ReuseTarget.NONE,
-)
-
-import os
-import multiprocessing as mp
-os.environ["KMP_WARNINGS"] = "0"
-mp.set_start_method("fork", force=True)
-
-import json
+import csv
+import fcntl
 import hashlib
+import json
+import multiprocessing as mp
+import os
 import random
+from concurrent.futures import ProcessPoolExecutor, as_completed
+from functools import partial
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
+os.environ["KMP_WARNINGS"] = "0"
+
 import numpy as np
 import stim
-import pandas as pd
 from tqdm import tqdm
-from concurrent.futures import ProcessPoolExecutor, as_completed
 
+from spidercss.lut_decoder import LutDecoder
+from spidercss.resource_targets import ReuseTarget
+from spidercss.stim_utils import make_stim_circ_noisy, get_cnot_depth
 from spidercss.utils import (
     get_project_root,
-    load_qecc,
+    BENCHMARK_ROUTING_HEURISTICS,
+    load_prep_checks,
+    load_qecc_data,
+    prep_basis,
     load_FAO_circ,
     load_SpiderCSS_circ,
     list_SpiderCSS_routing_variants,
@@ -30,44 +32,29 @@ from spidercss.utils import (
     FAO_hard_QECCS,
     very_hard_QECCS,
 )
-from spidercss.stim_utils import make_stim_circ_noisy, get_cnot_depth
-from spidercss.lut_decoder import LutDecoder
-
+BENCHMARK_REUSE_TARGETS = (ReuseTarget.QUBITS, ReuseTarget.DEPTH, ReuseTarget.BALANCED, ReuseTarget.NONE)
 CP_SAT_SEED_MODULUS = 2**31 - 1
 
-BENCHMARK_ROUTING_HEURISTICS = (
-    "joint_resource",
-    "critical_path_first",
-    "earliest_start_first",
-    "active_spider_first",
-    "sa_sequence_distance",
-)
-
-_ESTIMATE_LER = True
-_G_CIRC_STR = None
 _G_DECODER = None
 _G_H_X = None
-_G_L_X = None
+_worker_batch = None
 
-def _simulate_batch(batch_size):
-    sampler = stim.Circuit(_G_CIRC_STR).compile_sampler()
+
+def _simulate_batch(batch_size, *, sampler, h_transpose, l_transpose, decoder):
     samples = sampler.sample(batch_size)
-
-    h_x_T = _G_H_X.T.astype(np.uint8)
-    l_x_T = _G_L_X.T.astype(np.uint8)
-
-    is_flagged = np.any(samples[:, :-_G_H_X.shape[1]], axis=1)
+    n = h_transpose.shape[0]
+    is_flagged = np.any(samples[:, :-n], axis=1)
     num_flagged = np.sum(is_flagged)
 
-    filtered_samples = samples[~is_flagged]
-    raw_measurements = filtered_samples[:, -_G_H_X.shape[1]:]
-
-    syndromes = (raw_measurements.astype(np.uint8) @ h_x_T) & 1
-
-    if not _ESTIMATE_LER:
+    if decoder is None:
         return batch_size, int(num_flagged), 0, None
 
-    corrections, valid_mask = _G_DECODER.batch_decode_z(syndromes)
+    filtered_samples = samples[~is_flagged]
+    raw_measurements = filtered_samples[:, -n:]
+
+    syndromes = (raw_measurements.astype(np.uint8) @ h_transpose) & 1
+
+    corrections, valid_mask = decoder.batch_decode_z(syndromes)
 
     valid_corrections = corrections[valid_mask]
     num_discarded = len(syndromes) - len(valid_corrections)
@@ -75,23 +62,84 @@ def _simulate_batch(batch_size):
     valid_measurements = raw_measurements[valid_mask]
     corrected_measurements = valid_measurements ^ valid_corrections
 
-    predicted_logicals = (corrected_measurements.astype(np.uint8) @ l_x_T) & 1
+    predicted_logicals = (corrected_measurements.astype(np.uint8) @ l_transpose) & 1
 
     incorrect_predictions = np.any(predicted_logicals, axis=1)
     num_incorrect = np.sum(incorrect_predictions)
 
     return batch_size, int(num_flagged), int(num_discarded), int(num_incorrect)
 
-def run_simulation(code, method_name, circ_with_reuse, scheduled_circ, H_x, H_z, L_z, max_weight, p, num_samples, estimate_ler, num_qubits_max, depth_max, num_qubits_min, depth_min):
-    global _G_DECODER, _G_CIRC_STR, _G_H_X, _G_L_X, _ESTIMATE_LER
 
+def _check_ideal_readout(circuit, H, L):
+    """Prove all flag bits, syndrome bits and logical readouts are identically zero."""
+    ideal = circuit.without_noise()
+    n = H.shape[1]
+    for i in range(ideal.num_measurements - n):
+        ideal.append("DETECTOR", [stim.target_rec(i - ideal.num_measurements)])
+    try:
+        ideal.detector_error_model()
+    except ValueError as exc:
+        raise ValueError("Noiseless flags, syndromes or logicals are nondeterministic. "
+                         "Check the preparation circuit, code and basis.") from exc
+    ref = ideal.reference_sample().astype(np.uint8)
+    if ref[:-n].any() or ((np.vstack((H, L)) @ ref[-n:]) & 1).any():
+        raise ValueError("Noiseless preparation has a nonzero flag, syndrome or logical.")
+
+
+def _make_batch_sampler(circ_str, h, l, decoder):
+    return partial(_simulate_batch, sampler=stim.Circuit(circ_str).compile_sampler(),
+                   h_transpose=h.T.astype(np.uint8), l_transpose=l.T.astype(np.uint8), decoder=decoder)
+
+
+def _init_worker(*args):
+    global _worker_batch
+    # Each child creates an independent Stim sampler after forking.
+    _worker_batch = _make_batch_sampler(*args)
+
+
+def _sample_in_worker(size):
+    return _worker_batch(size)
+
+
+def _batch_results(batches, workers, circ_str, h, l, decoder):
+    args = (circ_str, h, l, decoder)
+    if workers == 1 or len(batches) == 1:
+        yield from map(_make_batch_sampler(*args), batches)
+        return
+    with ProcessPoolExecutor(max_workers=min(workers, len(batches)), mp_context=mp.get_context("fork"),
+                             initializer=_init_worker, initargs=args) as pool:
+        futures = [pool.submit(_sample_in_worker, size) for size in batches]
+        for future in as_completed(futures):
+            yield future.result()
+
+
+def default_estimate_ler(code):
+    return code not in {*FAO_hard_QECCS(), *very_hard_QECCS()}
+
+
+def _paper_decoding_policy(code, basis, estimate_ler, max_weight):
+    try:
+        d = load_qecc_data(code)["d"]
+    except FileNotFoundError:
+        return False
+    cutoff = None if d % 2 else (d - 1) // 2
+    return basis == prep_basis(code) and estimate_ler == default_estimate_ler(code) and max_weight == cutoff
+
+
+def run_simulation(code, method_name, circ_with_reuse, scheduled_circ, H_x, H_z, L_z, max_weight,
+                   p, num_samples, estimate_ler, num_qubits_max, depth_max, num_qubits_min, depth_min,
+                   *, p_mem=None, results_dir=None, basis=None, workers=None, batch_size=1_000_000):
+    global _G_DECODER, _G_H_X
+    if workers is None:
+        workers = max(1, mp.cpu_count() - 2)
+    if num_samples < 1 or batch_size < 1 or workers < 1:
+        raise ValueError("Samples, batch size and workers must be positive.")
     n_data = H_x.shape[1]
-    noisy_circ, _ = make_stim_circ_noisy(scheduled_circ, p, one_cnot_per_layer=True)
-    
-    basis = "X" if code in ("15_1_3", "49_1_5", "95_1_7") else "Z"
+    noisy_circ, _ = make_stim_circ_noisy(scheduled_circ, p, one_cnot_per_layer=True, p_mem=p_mem)
+    basis = prep_basis(code) if basis is None else basis
     noisy_circ.append("M" + basis, range(n_data))
 
-    for idx, H in enumerate(H_z):
+    for H in H_z:
         qubit_indices = np.where(H == 1)[0]
         record_targets = [stim.target_rec(q - n_data) for q in qubit_indices]
         noisy_circ.append("DETECTOR", record_targets)
@@ -99,6 +147,8 @@ def run_simulation(code, method_name, circ_with_reuse, scheduled_circ, H_x, H_z,
         qubit_indices = np.where(L == 1)[0]
         record_targets = [stim.target_rec(q - n_data) for q in qubit_indices]
         noisy_circ.append("OBSERVABLE_INCLUDE", record_targets, idx)
+
+    _check_ideal_readout(noisy_circ, H_z, L_z)
 
     num_cx = 0
     for operation in circ_with_reuse.flattened():
@@ -115,113 +165,105 @@ def run_simulation(code, method_name, circ_with_reuse, scheduled_circ, H_x, H_z,
     circ_str = str(noisy_circ)
     circ_hash = hashlib.sha256(circ_str.encode()).hexdigest()[:16]
 
-    results_dir = get_project_root().joinpath("simulation_results")
-    os.makedirs(results_dir, exist_ok=True)
-    csv_file = str(results_dir.joinpath(f"{code}_{circ_hash}.csv"))
+    # The deposited files use the circuit hash alone. New experiments also key
+    # by decoding policy, which can change the interpretation of identical shots.
+    cache_key = circ_hash
+    if (results_dir is None and p_mem is None
+            and _paper_decoding_policy(code, basis, estimate_ler, max_weight)):
+        results_dir = get_project_root() / "simulation_results"
+    else:
+        results_dir = Path(results_dir or "out/benchmark")
+        policy = f"lut-{max_weight if max_weight is not None else 'full'}" if estimate_ler else "flags"
+        cache_key += f"_{policy}"
+    results_dir.mkdir(parents=True, exist_ok=True)
 
-    total_shots = 0
-    total_flagged = 0
-    total_discarded = 0
-    total_incorrect = 0 if estimate_ler else None
-
-    if os.path.exists(csv_file):
-        df = pd.read_csv(csv_file)
-        if not df.empty:
-            total_shots = int(df['total_shots'].sum())
-            total_flagged = int(df['num_flagged'].sum())
-            total_discarded = int(df['num_discarded'].sum())
-            total_incorrect = int(df['num_incorrect'].sum()) if estimate_ler else None
-
-    remaining_samples = max(0, num_samples - total_shots)
-
-    _G_CIRC_STR = circ_str
-    _ESTIMATE_LER = estimate_ler
     _G_H_X = H_z
-    _G_L_X = L_z
-    
-    if remaining_samples > 0:
-        if _G_DECODER is None and estimate_ler:
-            _G_DECODER = LutDecoder(H_z, max_decodable_weight=max_weight, verbose=True)
-        batch_size = 1_000_000
-        num_full_batches = remaining_samples // batch_size
-        remainder = remaining_samples % batch_size
-        batches = [batch_size] * num_full_batches
-        if remainder > 0:
-            batches.append(remainder)
+    csv_file = results_dir / f"{code}_{cache_key}.csv"
+    with csv_file.open("a+", newline="") as cache:
+        fcntl.flock(cache, fcntl.LOCK_EX)
+        cache.seek(0)
+        total_shots = total_flagged = total_discarded = 0
+        total_incorrect = 0 if estimate_ler else None
+        for row in csv.DictReader(cache):
+            total_shots += int(row["total_shots"])
+            total_flagged += int(row["num_flagged"])
+            total_discarded += int(row["num_discarded"])
+            if estimate_ler:
+                total_incorrect += int(row["num_incorrect"])
+        remaining = max(0, num_samples - total_shots)
+        if remaining:
+            decoder = _G_DECODER if estimate_ler else None
+            cutoff = n_data if max_weight is None else max_weight
+            if estimate_ler and (decoder is None or not np.array_equal(decoder.H, H_z)
+                                 or decoder.max_weight != cutoff):
+                decoder = LutDecoder(H_z.copy(), max_decodable_weight=max_weight)
+                _G_DECODER = decoder
+            batches = [min(batch_size, remaining - i) for i in range(0, remaining, batch_size)]
+            writer = csv.writer(cache)
+            if cache.tell() == 0:
+                writer.writerow(["total_shots", "num_flagged", "num_discarded", "num_incorrect"])
+            with tqdm(total=remaining, desc=f"{code} [{method_name}]") as progress:
+                for shots, flagged, discarded, incorrect in _batch_results(batches, workers, circ_str, H_z, L_z, decoder):
+                    writer.writerow([shots, flagged, discarded, incorrect])
+                    cache.flush()
+                    total_shots += shots
+                    total_flagged += flagged
+                    total_discarded += discarded
+                    if estimate_ler:
+                        total_incorrect += incorrect
+                    progress.update(shots)
+        else:
+            print(f"[{code} - {method_name}] Using {total_shots} cached samples from {csv_file}")
 
-        print(f"[{code} - {method_name}] Running {remaining_samples} additional samples (Total existing: {total_shots})...")
+        AR = 1.0 - (total_flagged / total_shots) if total_shots > 0 else 0.0
+        total_valid_corrections = total_shots - total_flagged - total_discarded
+        total_AR = total_valid_corrections / total_shots if total_shots > 0 else None
 
-        num_cores = max(1, mp.cpu_count() - 2)
-        with ProcessPoolExecutor(max_workers=num_cores) as executor:
-            futures = [executor.submit(_simulate_batch, b_size) for b_size in batches]
+        if estimate_ler:
+            LER = total_incorrect / total_valid_corrections if total_valid_corrections > 0 else None
+        else:
+            LER = None
 
-            with tqdm(total=remaining_samples, desc=f"Simulating {code} [{method_name}]") as pbar:
-                for future in as_completed(futures):
-                    b_size, n_flagged, n_discarded, n_incorrect = future.result()
-                    total_shots += b_size
-                    total_flagged += n_flagged
-                    total_discarded += n_discarded
-                    total_incorrect = (total_incorrect + n_incorrect) if estimate_ler else None
+        stats = {
+            "code": code,
+            "method": method_name,
+            "p": p,
+            "p_mem": p / 100 if p_mem is None else p_mem,
+            "basis": basis,
+            "estimate_ler": estimate_ler,
+            "max_decodable_weight": max_weight,
+            "num_samples": total_shots,
+            "total_flagged": total_flagged,
+            "total_discarded": total_discarded,
+            "total_incorrect": total_incorrect,
+            "logical_error_rate": LER,
+            "acceptance_rate": total_AR,
+            "raw_acceptance_rate": AR,
+            "num_cx": num_cx,
+            "cnot_depth": get_cnot_depth(circ_with_reuse),
+            "num_flags": num_flags,
+            "num_qubits_original": num_qubits_original,
+            "num_qubits_max": num_qubits_max,
+            "depth_max": depth_max,
+            "num_qubits_min": num_qubits_min,
+            "depth_min": depth_min,
+            "circuit_hash": circ_hash,
+            "perfect_stim": str(circ_with_reuse),
+            "noisy_circuit": circ_str,
+        }
 
-                    df_new = pd.DataFrame([{
-                        "total_shots": b_size,
-                        "num_flagged": n_flagged,
-                        "num_discarded": n_discarded,
-                        "num_incorrect": n_incorrect
-                    }])
+        print(f"--- Results for {method_name} ---")
+        if stats['logical_error_rate'] is not None:
+            print(f"Logical Error Rate = {stats['logical_error_rate']:.4e}", end=";\t ")
+        if stats['acceptance_rate'] is not None:
+            print(f"Acceptance Rate = {stats['acceptance_rate']:.4f}", end=";\t ")
+        print(f"CXs = {stats['num_cx']}")
+        print()
 
-                    if os.path.exists(csv_file):
-                        df_new.to_csv(csv_file, mode='a', header=False, index=False)
-                    else:
-                        df_new.to_csv(csv_file, index=False)
-
-                    pbar.update(b_size)
-    else:
-        print(f"[{code} - {method_name}] Using {total_shots} cached samples from {csv_file}")
-
-    AR = 1.0 - (total_flagged / total_shots) if total_shots > 0 else 0.0
-    total_valid_corrections = total_shots - total_flagged - total_discarded
-    total_AR = total_valid_corrections / total_shots if total_shots > 0 else None
-
-    if estimate_ler:
-        LER = total_incorrect / total_valid_corrections if total_valid_corrections > 0 else 0.0
-    else:
-        LER = None
-
-    stats = {
-        "code": code,
-        "method": method_name,
-        "p": p,
-        "num_samples": total_shots,
-        "total_flagged": total_flagged,
-        "total_discarded": total_discarded,
-        "total_incorrect": total_incorrect,
-        "logical_error_rate": LER,
-        "acceptance_rate": total_AR,
-        "raw_acceptance_rate": AR,
-        "num_cx": num_cx,
-        "num_flags": num_flags,
-        "num_qubits_original": num_qubits_original,
-        "num_qubits_max": num_qubits_max,
-        "depth_max": depth_max,
-        "num_qubits_min": num_qubits_min,
-        "depth_min": depth_min,
-        "circuit_hash": circ_hash,
-        "perfect_stim": str(circ_with_reuse),
-        "noisy_circuit": circ_str,
-    }
-
-    print(f"--- Results for {method_name} ---")
-    if stats['logical_error_rate'] is not None:
-        print(f"Logical Error Rate = {stats['logical_error_rate']:.4e}", end=";\t ")
-    if stats['acceptance_rate'] is not None:
-        print(f"Acceptance Rate = {stats['acceptance_rate']:.4f}", end=";\t ")
-    print(f"CXs = {stats['num_cx']}")
-    print()
-
-    json_file = str(results_dir.joinpath(f"{code}_{method_name}_{circ_hash}.json"))
-    with open(json_file, "w") as f:
-        json.dump(stats, f, indent=4)
+        json_file = results_dir / f"{code}_{method_name}_{cache_key}.json"
+        with NamedTemporaryFile(mode="w", dir=results_dir, delete=False) as f:
+            json.dump(stats, f, indent=4)
+        os.replace(f.name, json_file)
 
     return stats
 
@@ -239,17 +281,7 @@ def benchmark_state_prep(
     random.seed(seed_val)
     np.random.seed(seed_val)
 
-    try:
-        _, H_x, H_z, L_x, L_z, d = load_qecc(code, "FAO")
-    except FileNotFoundError:
-        _, H_x, H_z, L_x, L_z, d = load_qecc(code)
-
-    basis = "X" if code in ("15_1_3", "49_1_5", "95_1_7") else "Z"
-    if basis == "X":
-        H_x, H_z = H_z, H_x
-        L_x, L_z = L_z, L_x
-
-    n_data = H_x.shape[1]
+    _, H_x, H_z, _, L_z, d = load_prep_checks(code)
     max_weight = None if bool(d % 2) else (d - 1) // 2
     num_samples = num_samples_fn(d)
 

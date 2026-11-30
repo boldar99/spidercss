@@ -260,8 +260,13 @@ def layered_ops_to_noisy_stim_circuit(
     return stim.Circuit(circuit_str), measurement_mapping
 
 
-def make_stim_circ_noisy(circ: stim.Circuit, p: float, one_cnot_per_layer: bool=False) -> tuple[stim.Circuit, dict[int, int]]:
-    """Properly utilizes the layer structure to construct the noisy circuit."""
+def make_stim_circ_noisy(circ: stim.Circuit, p: float, one_cnot_per_layer: bool=False, *,
+                         p_mem: float | None = None) -> tuple[stim.Circuit, dict[int, int]]:
+    """Apply operation noise at p and idle noise at p_mem (paper default p/100)."""
+    if p_mem is None:
+        p_mem = p / 100
+    if not (0 <= p <= 1 and 0 <= p_mem <= 1):
+        raise ValueError("Noise probabilities must be in [0, 1].")
     operations = [(op, targets) for (op, targets, _) in circ.flattened_operations() if op != "DETECTOR"]
 
     expanded_ops = _expand_stim_operation_list(operations)
@@ -274,7 +279,7 @@ def make_stim_circ_noisy(circ: stim.Circuit, p: float, one_cnot_per_layer: bool=
         p_2=p,
         p_init=p,
         p_meas=p,
-        p_mem=p / 100
+        p_mem=p_mem
     )
     return noisy_circ, mm
 

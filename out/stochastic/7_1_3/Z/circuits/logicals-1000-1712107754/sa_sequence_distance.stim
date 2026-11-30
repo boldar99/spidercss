@@ -1,0 +1,18 @@
+RX 0
+R 1 2 3
+RX 4
+R 5
+RX 6
+R 7
+CX 4 7 7 1
+R 8
+CX 6 8 6 2 8 5 4 2 8 3 7 5 4 7
+M 7
+CX 6 8
+M 8
+R 9
+CX 0 9 9 1 0 2 9 3 0 9
+M 9
+DETECTOR rec[-3]
+DETECTOR rec[-2]
+DETECTOR rec[-1]

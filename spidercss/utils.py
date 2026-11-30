@@ -377,6 +377,33 @@ def load_qecc(code: str, method: str | None = None):
     return False, np.array(H_x, dtype=np.int8), np.array(H_z, dtype=np.int8), np.array(L_x, dtype=np.int8), np.array(L_z, dtype=np.int8), data["d"]
 
 
+BENCHMARK_ROUTING_HEURISTICS = (
+    "joint_resource",
+    "critical_path_first",
+    "earliest_start_first",
+    "active_spider_first",
+    "sa_sequence_distance",
+)
+
+
+def prep_basis(code):
+    return "X" if code in ("15_1_3", "49_1_5", "95_1_7") else "Z"
+
+
+def load_prep_checks(code, basis=None):
+    """Return row and readout checks and logicals in the preparation convention."""
+    try:
+        _, hx, hz, lx, lz, d = load_qecc(code, "FAO")
+    except FileNotFoundError:
+        _, hx, hz, lx, lz, d = load_qecc(code)
+    basis = prep_basis(code) if basis is None else basis
+    if basis == "X":
+        return basis, hz, hx, lz, lx, d
+    if basis == "Z":
+        return basis, hx, hz, lx, lz, d
+    raise ValueError("The preparation basis must be X or Z.")
+
+
 def load_qecc_data(code: str, method: str | None = None) -> dict:
     root = get_project_root()
     code_file = f"{code}.json"

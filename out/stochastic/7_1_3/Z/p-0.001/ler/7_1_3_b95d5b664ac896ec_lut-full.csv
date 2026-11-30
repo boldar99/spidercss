@@ -1,0 +1,5 @@
+total_shots,num_flagged,num_discarded,num_incorrect
+25000,303,0,0
+25000,301,0,1
+25000,335,0,1
+25000,306,0,0
