@@ -33,6 +33,8 @@ def minimum_E_and_V(n, t):
 
 @lru_cache
 def minimum_number_of_flags(n, t):
+    if t == 0:
+        return 0
     t_alt = np.floor(n / 2) - 1
     t = np.where(t < t_alt, t, t_alt)
     E, N = minimum_E_and_V(n, t)

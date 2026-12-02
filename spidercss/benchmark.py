@@ -70,12 +70,18 @@ def _simulate_batch(batch_size, *, sampler, h_transpose, l_transpose, decoder):
     return batch_size, int(num_flagged), int(num_discarded), int(num_incorrect)
 
 
+def _append_flag_detectors(circuit, n_data):
+    # The original circuit already declares the final syndrome checks. Each
+    # earlier measurement is an individual flag, including on reused ancillas.
+    for i in range(circuit.num_measurements - n_data):
+        circuit.append("DETECTOR", [stim.target_rec(i - circuit.num_measurements)])
+
+
 def _check_ideal_readout(circuit, H, L):
     """Prove all flag bits, syndrome bits and logical readouts are identically zero."""
     ideal = circuit.without_noise()
     n = H.shape[1]
-    for i in range(ideal.num_measurements - n):
-        ideal.append("DETECTOR", [stim.target_rec(i - ideal.num_measurements)])
+    _append_flag_detectors(ideal, n)
     try:
         ideal.detector_error_model()
     except ValueError as exc:
@@ -86,8 +92,23 @@ def _check_ideal_readout(circuit, H, L):
         raise ValueError("Noiseless preparation has a nonzero flag, syndrome or logical.")
 
 
-def _make_batch_sampler(circ_str, h, l, decoder):
-    return partial(_simulate_batch, sampler=stim.Circuit(circ_str).compile_sampler(),
+def _postselect_batch(batch_size, *, sampler, flag_mask):
+    detections, logicals = sampler.sample(batch_size, bit_packed=True, separate_observables=True)
+    accepted = ~detections.any(axis=1)
+    flagged = int(np.count_nonzero((detections & flag_mask).any(axis=1)))
+    discarded = batch_size - flagged - int(np.count_nonzero(accepted))
+    incorrect = int(np.count_nonzero(accepted & logicals.any(axis=1)))
+    return batch_size, flagged, discarded, incorrect
+
+
+def _make_batch_sampler(circ_str, h, l, decoder, postselect=False):
+    circuit = stim.Circuit(circ_str)
+    if postselect:
+        first_flag = circuit.num_detectors
+        _append_flag_detectors(circuit, h.shape[1])
+        flag_mask = np.packbits(np.arange(circuit.num_detectors) >= first_flag, bitorder="little")
+        return partial(_postselect_batch, sampler=circuit.compile_detector_sampler(), flag_mask=flag_mask)
+    return partial(_simulate_batch, sampler=circuit.compile_sampler(),
                    h_transpose=h.T.astype(np.uint8), l_transpose=l.T.astype(np.uint8), decoder=decoder)
 
 
@@ -101,8 +122,8 @@ def _sample_in_worker(size):
     return _worker_batch(size)
 
 
-def _batch_results(batches, workers, circ_str, h, l, decoder):
-    args = (circ_str, h, l, decoder)
+def _batch_results(batches, workers, circ_str, h, l, decoder, postselect=False):
+    args = (circ_str, h, l, decoder, postselect)
     if workers == 1 or len(batches) == 1:
         yield from map(_make_batch_sampler(*args), batches)
         return
@@ -126,29 +147,33 @@ def _paper_decoding_policy(code, basis, estimate_ler, max_weight):
     return basis == prep_basis(code) and estimate_ler == default_estimate_ler(code) and max_weight == cutoff
 
 
+def make_benchmark_readout(scheduled_circ, basis, checks, logicals, p, p_mem):
+    """Build the benchmark's noisy preparation and ideal final readout."""
+    n_data = checks.shape[1]
+    noisy_circ, _ = make_stim_circ_noisy(scheduled_circ, p, one_cnot_per_layer=True, p_mem=p_mem)
+    noisy_circ.append("M" + basis, range(n_data))
+    for row in checks:
+        noisy_circ.append("DETECTOR", [stim.target_rec(q - n_data) for q in np.flatnonzero(row)])
+    for idx, row in enumerate(logicals):
+        noisy_circ.append("OBSERVABLE_INCLUDE", [stim.target_rec(q - n_data) for q in np.flatnonzero(row)], idx)
+    _check_ideal_readout(noisy_circ, checks, logicals)
+    return noisy_circ
+
+
 def run_simulation(code, method_name, circ_with_reuse, scheduled_circ, H_x, H_z, L_z, max_weight,
                    p, num_samples, estimate_ler, num_qubits_max, depth_max, num_qubits_min, depth_min,
-                   *, p_mem=None, results_dir=None, basis=None, workers=None, batch_size=1_000_000):
+                   *, p_mem=None, results_dir=None, basis=None, workers=None, batch_size=1_000_000,
+                   postselect=False):
     global _G_DECODER, _G_H_X
     if workers is None:
         workers = max(1, mp.cpu_count() - 2)
     if num_samples < 1 or batch_size < 1 or workers < 1:
         raise ValueError("Samples, batch size and workers must be positive.")
+    if postselect and not estimate_ler:
+        raise ValueError("Syndrome postselection requires estimating logical errors.")
     n_data = H_x.shape[1]
-    noisy_circ, _ = make_stim_circ_noisy(scheduled_circ, p, one_cnot_per_layer=True, p_mem=p_mem)
     basis = prep_basis(code) if basis is None else basis
-    noisy_circ.append("M" + basis, range(n_data))
-
-    for H in H_z:
-        qubit_indices = np.where(H == 1)[0]
-        record_targets = [stim.target_rec(q - n_data) for q in qubit_indices]
-        noisy_circ.append("DETECTOR", record_targets)
-    for idx, L in enumerate(L_z):
-        qubit_indices = np.where(L == 1)[0]
-        record_targets = [stim.target_rec(q - n_data) for q in qubit_indices]
-        noisy_circ.append("OBSERVABLE_INCLUDE", record_targets, idx)
-
-    _check_ideal_readout(noisy_circ, H_z, L_z)
+    noisy_circ = make_benchmark_readout(scheduled_circ, basis, H_z, L_z, p, p_mem)
 
     num_cx = 0
     for operation in circ_with_reuse.flattened():
@@ -168,12 +193,14 @@ def run_simulation(code, method_name, circ_with_reuse, scheduled_circ, H_x, H_z,
     # The deposited files use the circuit hash alone. New experiments also key
     # by decoding policy, which can change the interpretation of identical shots.
     cache_key = circ_hash
-    if (results_dir is None and p_mem is None
+    if (results_dir is None and p_mem is None and not postselect
             and _paper_decoding_policy(code, basis, estimate_ler, max_weight)):
         results_dir = get_project_root() / "simulation_results"
     else:
         results_dir = Path(results_dir or "out/benchmark")
         policy = f"lut-{max_weight if max_weight is not None else 'full'}" if estimate_ler else "flags"
+        if postselect:
+            policy = "postselect"
         cache_key += f"_{policy}"
     results_dir.mkdir(parents=True, exist_ok=True)
 
@@ -192,10 +219,11 @@ def run_simulation(code, method_name, circ_with_reuse, scheduled_circ, H_x, H_z,
                 total_incorrect += int(row["num_incorrect"])
         remaining = max(0, num_samples - total_shots)
         if remaining:
-            decoder = _G_DECODER if estimate_ler else None
+            use_lut = estimate_ler and not postselect
+            decoder = _G_DECODER if use_lut else None
             cutoff = n_data if max_weight is None else max_weight
-            if estimate_ler and (decoder is None or not np.array_equal(decoder.H, H_z)
-                                 or decoder.max_weight != cutoff):
+            if use_lut and (decoder is None or not np.array_equal(decoder.H, H_z)
+                            or decoder.max_weight != cutoff):
                 decoder = LutDecoder(H_z.copy(), max_decodable_weight=max_weight)
                 _G_DECODER = decoder
             batches = [min(batch_size, remaining - i) for i in range(0, remaining, batch_size)]
@@ -203,7 +231,9 @@ def run_simulation(code, method_name, circ_with_reuse, scheduled_circ, H_x, H_z,
             if cache.tell() == 0:
                 writer.writerow(["total_shots", "num_flagged", "num_discarded", "num_incorrect"])
             with tqdm(total=remaining, desc=f"{code} [{method_name}]") as progress:
-                for shots, flagged, discarded, incorrect in _batch_results(batches, workers, circ_str, H_z, L_z, decoder):
+                for shots, flagged, discarded, incorrect in _batch_results(
+                    batches, workers, circ_str, H_z, L_z, decoder, postselect
+                ):
                     writer.writerow([shots, flagged, discarded, incorrect])
                     cache.flush()
                     total_shots += shots
@@ -231,7 +261,8 @@ def run_simulation(code, method_name, circ_with_reuse, scheduled_circ, H_x, H_z,
             "p_mem": p / 100 if p_mem is None else p_mem,
             "basis": basis,
             "estimate_ler": estimate_ler,
-            "max_decodable_weight": max_weight,
+            "decoding_policy": "postselect" if postselect else ("lut" if estimate_ler else "flags"),
+            "max_decodable_weight": None if postselect else max_weight,
             "num_samples": total_shots,
             "total_flagged": total_flagged,
             "total_discarded": total_discarded,

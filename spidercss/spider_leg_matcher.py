@@ -1,9 +1,35 @@
 """Deterministic seed matching for the joint extraction planner."""
 
+from collections import defaultdict
+from graphlib import CycleError, TopologicalSorter
+
 import networkx as nx
 import numpy as np
 import random
 import math
+
+
+def port_chains(order):
+    """Give each row and column spider its own ordered list of incident edges."""
+    chains = defaultdict(list)
+    for edge in order:
+        row, column = edge
+        chains[0, row].append(edge)
+        chains[1, column].append(edge)
+    return tuple(tuple(chains[key]) for key in sorted(chains))
+
+
+def linearize(chains):
+    """Return a common edge order, or None if the local orders form a cycle."""
+    sorter = TopologicalSorter()
+    for chain in chains:
+        sorter.add(chain[0])
+        for earlier, later in zip(chain, chain[1:]):
+            sorter.add(later, earlier)
+    try:
+        return tuple(sorter.static_order())
+    except CycleError:
+        return None
 
 
 def get_node_distances_to_sink(
@@ -103,6 +129,7 @@ def _earliest_start_first_order(
     edge_groups: dict[tuple[int, int], int],
     z_distances: list[list[int]],
     x_distances: list[list[int]],
+    *, rng=random,
 ) -> list[tuple[int, int]]:
     edges_by_x: dict[int, list[tuple[int, int]]] = {}
     for edge in edge_list:
@@ -120,7 +147,7 @@ def _earliest_start_first_order(
     
     while active_x:
         # Avoid deterministic bias by shuffling
-        random.shuffle(active_x)
+        rng.shuffle(active_x)
         
         def score(x_index: int) -> tuple[int, int]:
             edge = edges_by_x[x_index][x_pointers[x_index]]
@@ -158,6 +185,7 @@ def _active_spider_first_order(
     edge_groups: dict[tuple[int, int], int],
     z_distances: list[list[int]],
     x_distances: list[list[int]],
+    *, rng=random,
 ) -> list[tuple[int, int]]:
     edges_by_x: dict[int, list[tuple[int, int]]] = {}
     rem_z: dict[int, int] = {}
@@ -180,7 +208,7 @@ def _active_spider_first_order(
     order = []
     
     while active_x:
-        random.shuffle(active_x)
+        rng.shuffle(active_x)
         
         def score(x_index: int) -> tuple[int, int]:
             edge = edges_by_x[x_index][x_pointers[x_index]]
@@ -227,8 +255,9 @@ def _sa_sequence_distance_order(
     z_distances: list[list[int]],
     x_distances: list[list[int]],
     num_iterations: int = 10_000,
+    *, rng=random,
 ) -> list[tuple[int, int]]:
-    current_order = _earliest_start_first_order(edge_list, edge_groups, z_distances, x_distances)
+    current_order = _earliest_start_first_order(edge_list, edge_groups, z_distances, x_distances, rng=rng)
     current_cost = sequence_distance_cost(current_order)
     best_order = current_order.copy()
     best_cost = current_cost
@@ -242,7 +271,7 @@ def _sa_sequence_distance_order(
         if len(current_order) < 2:
             break
             
-        idx = random.randrange(len(current_order) - 1)
+        idx = rng.randrange(len(current_order) - 1)
         e1 = current_order[idx]
         e2 = current_order[idx + 1]
         
@@ -255,7 +284,7 @@ def _sa_sequence_distance_order(
         new_cost = sequence_distance_cost(current_order)
         delta = new_cost - current_cost
         
-        if delta < 0 or random.random() < math.exp(-delta / T):
+        if delta < 0 or rng.random() < math.exp(-delta / T):
             current_cost = new_cost
             if current_cost < best_cost:
                 best_cost = current_cost
@@ -275,8 +304,11 @@ def match_edges(
     x_candidates: list[list[int]] | list[list[list[int]]],
     edge_groups: dict[tuple[int, int], int],
     routing_heuristic: str = "sa_sequence_distance",
+    *, rng=None,
 ) -> list[tuple[tuple[int, int], tuple[int, int]]]:
-    """Constructs the fixed deterministic seed for joint matching/order search."""
+    """Construct the initial matching, optionally using a caller-owned random stream."""
+    if rng is None:
+        rng = random
     edge_list = [
         (z_index, x_index)
         for z_index, row in enumerate(parity_matrix)
@@ -302,15 +334,15 @@ def match_edges(
 
     if routing_heuristic == "earliest_start_first":
         edge_order = _earliest_start_first_order(
-            edge_list, edge_groups, z_cnot_distances, x_cnot_distances
+            edge_list, edge_groups, z_cnot_distances, x_cnot_distances, rng=rng
         )
     elif routing_heuristic == "active_spider_first":
         edge_order = _active_spider_first_order(
-            edge_list, edge_groups, z_cnot_distances, x_cnot_distances
+            edge_list, edge_groups, z_cnot_distances, x_cnot_distances, rng=rng
         )
     elif routing_heuristic == "sa_sequence_distance":
         edge_order = _sa_sequence_distance_order(
-            edge_list, edge_groups, z_cnot_distances, x_cnot_distances
+            edge_list, edge_groups, z_cnot_distances, x_cnot_distances, rng=rng
         )
     elif routing_heuristic == "critical_path_first":
         edge_order = _initial_edge_order(

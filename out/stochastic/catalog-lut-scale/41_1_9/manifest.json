@@ -1,0 +1,53 @@
+{
+  "code": "41_1_9",
+  "basis": "Z",
+  "n": 41,
+  "distance": 9,
+  "encoded_by_ranks": 1,
+  "monitored_logicals": 1,
+  "checks": 20,
+  "seed": 2064827307,
+  "tries": 1000,
+  "routes": [
+    {
+      "family": "cnot",
+      "heuristic": "joint_resource",
+      "hash": "97990e1351d6c078",
+      "score": null,
+      "compile_and_check_seconds": 1.6553133750567213,
+      "basis_and_setup_seconds": 0.9704235000535846
+    },
+    {
+      "family": "cnot",
+      "heuristic": "critical_path_first",
+      "hash": "1839bdc479f29c4d",
+      "score": null,
+      "compile_and_check_seconds": 0.1659094999777153,
+      "basis_and_setup_seconds": 0.9704235000535846
+    },
+    {
+      "family": "cnot",
+      "heuristic": "earliest_start_first",
+      "hash": "6f4057e25ec6f869",
+      "score": null,
+      "compile_and_check_seconds": 0.18308754195459187,
+      "basis_and_setup_seconds": 0.9704235000535846
+    },
+    {
+      "family": "cnot",
+      "heuristic": "active_spider_first",
+      "hash": "52e6f31bb0d8cad6",
+      "score": null,
+      "compile_and_check_seconds": 0.14882316696457565,
+      "basis_and_setup_seconds": 0.9704235000535846
+    },
+    {
+      "family": "cnot",
+      "heuristic": "sa_sequence_distance",
+      "hash": "e68de5e10c0958ae",
+      "score": null,
+      "compile_and_check_seconds": 0.30279591702856123,
+      "basis_and_setup_seconds": 0.9704235000535846
+    }
+  ]
+}

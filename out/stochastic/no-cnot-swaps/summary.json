@@ -1,0 +1,2221 @@
+{
+  "p": 0.001,
+  "p_idle": 1e-05,
+  "metric": "logical failures per billion accepted LUT shots",
+  "comparison": "best of the five original routes",
+  "uncertainty": "95% simultaneous log-rate-ratio intervals, Bonferroni over 140 comparisons",
+  "rows": [
+    {
+      "code": "7_1_3",
+      "reference": "deposited",
+      "timing_memory": {
+        "baseline": 24466.98533157722,
+        "candidate": 23936.034094575753,
+        "gain": 2.1700721597123773,
+        "ci": [
+          2.147470720039424,
+          2.1926683790289614
+        ],
+        "baseline_route": "sa_sequence_distance",
+        "route": "earliest_start_first",
+        "policy": "reverse-ready",
+        "winner": "bd43c13bfe8923ec",
+        "group": "deposited",
+        "winner_counts": {
+          "readout": "c201c72472b0e7d0",
+          "shots": 20000000000000,
+          "accepted": 19735649821248,
+          "failures": 472393187,
+          "discarded": 0,
+          "flagged": 264350178752,
+          "per_billion": 23936.034094575753,
+          "seed": 270163561541487058983419765878366385435
+        },
+        "parent_counts": [
+          {
+            "readout": "31dd7e5aeaf135a7",
+            "shots": 20000000000000,
+            "accepted": 19740890621637,
+            "failures": 483784787,
+            "discarded": 0,
+            "flagged": 259109378363,
+            "per_billion": 24506.735601368855,
+            "seed": 2499605863255842976778463493339577583
+          },
+          {
+            "readout": "31dd7e5aeaf135a7",
+            "shots": 20000000000000,
+            "accepted": 19740890621637,
+            "failures": 483784787,
+            "discarded": 0,
+            "flagged": 259109378363,
+            "per_billion": 24506.735601368855,
+            "seed": 2499605863255842976778463493339577583
+          },
+          {
+            "readout": "e2f2ec09e4e28a91",
+            "shots": 20000000000000,
+            "accepted": 19740890921644,
+            "failures": 483146180,
+            "discarded": 0,
+            "flagged": 259109078356,
+            "per_billion": 24474.3857771017,
+            "seed": 279771025481188254576598842734393153287
+          },
+          {
+            "readout": "cf2eb94ba78ec44b",
+            "shots": 20000000000000,
+            "accepted": 19740889682173,
+            "failures": 484341212,
+            "discarded": 0,
+            "flagged": 259110317827,
+            "per_billion": 24534.92318724541,
+            "seed": 12512237689322829585142223761334467279
+          },
+          {
+            "readout": "ebefa8e40f427f3b",
+            "shots": 20000000000000,
+            "accepted": 19740890855754,
+            "failures": 483000087,
+            "discarded": 0,
+            "flagged": 259109144246,
+            "per_billion": 24466.98533157722,
+            "seed": 210276261265252575791022012905539527912
+          }
+        ]
+      },
+      "timing_no_idle_gain_pct": 0,
+      "basis_memory": {
+        "baseline": 24467.643070639275,
+        "candidate": 23903.221620324795,
+        "gain": 2.3068076017169536,
+        "ci": [
+          2.2996685234346725,
+          2.313946158338387
+        ],
+        "baseline_route": "sa_sequence_distance",
+        "route": "earliest_start_first",
+        "policy": "reverse-ready",
+        "winner": "bcc4847b01405b6b",
+        "group": "pivot-cnot-1",
+        "winner_counts": {
+          "readout": "a9e48942b3572e13",
+          "shots": 200000000000000,
+          "accepted": 197356498171308,
+          "failures": 4717456114,
+          "discarded": 0,
+          "flagged": 2643501828692,
+          "per_billion": 23903.221620324795,
+          "seed": 244007298547909621381900774399933227536
+        },
+        "parent_counts": [
+          {
+            "readout": "31dd7e5aeaf135a7",
+            "shots": 200000000000000,
+            "accepted": 197408903654405,
+            "failures": 4837902663,
+            "discarded": 0,
+            "flagged": 2591096345595,
+            "per_billion": 24507.01348035194,
+            "seed": 189317845468810116440165495515505280816
+          },
+          {
+            "readout": "31dd7e5aeaf135a7",
+            "shots": 200000000000000,
+            "accepted": 197408903654405,
+            "failures": 4837902663,
+            "discarded": 0,
+            "flagged": 2591096345595,
+            "per_billion": 24507.01348035194,
+            "seed": 189317845468810116440165495515505280816
+          },
+          {
+            "readout": "e2f2ec09e4e28a91",
+            "shots": 200000000000000,
+            "accepted": 197408899952315,
+            "failures": 4831526410,
+            "discarded": 0,
+            "flagged": 2591100047685,
+            "per_billion": 24474.714215858945,
+            "seed": 96215267854521441704996704650783598512
+          },
+          {
+            "readout": "cf2eb94ba78ec44b",
+            "shots": 200000000000000,
+            "accepted": 197408901475396,
+            "failures": 4843731102,
+            "discarded": 0,
+            "flagged": 2591098524604,
+            "per_billion": 24536.538452921268,
+            "seed": 215566671271825422693911851443375884477
+          },
+          {
+            "readout": "ebefa8e40f427f3b",
+            "shots": 200000000000000,
+            "accepted": 197408902772334,
+            "failures": 4830130572,
+            "discarded": 0,
+            "flagged": 2591097227666,
+            "per_billion": 24467.643070639275,
+            "seed": 201192698456300894523541932671211782208
+          }
+        ]
+      },
+      "basis_no_idle": {
+        "baseline": 22644.698684456213,
+        "candidate": 22644.698684456213,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "baseline_route": "sa_sequence_distance",
+        "route": "sa_sequence_distance",
+        "policy": "original",
+        "winner": "c5c741e1d26919b5",
+        "group": "deposited",
+        "winner_counts": {
+          "readout": "46af8fb5882c3615",
+          "shots": 1000000000000000,
+          "accepted": 987103472979454,
+          "failures": 22352660716,
+          "discarded": 0,
+          "flagged": 12896527020546,
+          "per_billion": 22644.698684456213,
+          "seed": 254593707679315731045553204200158979828
+        },
+        "parent_counts": [
+          {
+            "readout": "383ea546fd377b08",
+            "shots": 1000000000000000,
+            "accepted": 987103479900911,
+            "failures": 22355046021,
+            "discarded": 0,
+            "flagged": 12896520099089,
+            "per_billion": 22647.114994715732,
+            "seed": 280866967446996529078204397988744786238
+          },
+          {
+            "readout": "383ea546fd377b08",
+            "shots": 1000000000000000,
+            "accepted": 987103479900911,
+            "failures": 22355046021,
+            "discarded": 0,
+            "flagged": 12896520099089,
+            "per_billion": 22647.114994715732,
+            "seed": 280866967446996529078204397988744786238
+          },
+          {
+            "readout": "c547d893cbe1f597",
+            "shots": 1000000000000000,
+            "accepted": 987103473248549,
+            "failures": 22355400349,
+            "discarded": 0,
+            "flagged": 12896526751451,
+            "per_billion": 22647.474104643326,
+            "seed": 192375532986641116356030575671605321830
+          },
+          {
+            "readout": "eded382d590786fa",
+            "shots": 1000000000000000,
+            "accepted": 987103476617516,
+            "failures": 22353719455,
+            "discarded": 0,
+            "flagged": 12896523382484,
+            "per_billion": 22645.77117243975,
+            "seed": 135009694272671190877365027602763161366
+          },
+          {
+            "readout": "46af8fb5882c3615",
+            "shots": 1000000000000000,
+            "accepted": 987103472979454,
+            "failures": 22352660716,
+            "discarded": 0,
+            "flagged": 12896527020546,
+            "per_billion": 22644.698684456213,
+            "seed": 254593707679315731045553204200158979828
+          }
+        ]
+      },
+      "old_memory_gain_pct": 2.307814935051411,
+      "old_memory_ft_pass": true,
+      "old_gate_gain_pct": -9.99445215921213e-05
+    },
+    {
+      "code": "9_1_3",
+      "reference": "deposited",
+      "timing_memory": {
+        "baseline": 10280.35235708418,
+        "candidate": 10258.150199959498,
+        "gain": 0.2159668886191679,
+        "ci": [
+          0.18065428913496273,
+          0.2512669957385527
+        ],
+        "baseline_route": "critical_path_first",
+        "route": "critical_path_first",
+        "policy": "ancillas-first",
+        "winner": "393534a9b18a87ce",
+        "group": "deposited",
+        "winner_counts": {
+          "readout": "380d587e81b0f00e",
+          "shots": 20000000000000,
+          "accepted": 19824517094788,
+          "failures": 203362874,
+          "discarded": 0,
+          "flagged": 175482905212,
+          "per_billion": 10258.150199959498,
+          "seed": 127621855201634468960879618334830460885
+        },
+        "parent_counts": [
+          {
+            "readout": "5357bca2bbddcee5",
+            "shots": 20000000000000,
+            "accepted": 19826621918446,
+            "failures": 211002450,
+            "discarded": 0,
+            "flagged": 173378081554,
+            "per_billion": 10642.38027375156,
+            "seed": 178245252729162291593911755794869889904
+          },
+          {
+            "readout": "9db492707c64a853",
+            "shots": 20000000000000,
+            "accepted": 19825305487662,
+            "failures": 203811126,
+            "discarded": 0,
+            "flagged": 174694512338,
+            "per_billion": 10280.35235708418,
+            "seed": 115634011152999540043726965390912273513
+          },
+          {
+            "readout": "46995f0fcc565ca8",
+            "shots": 20000000000000,
+            "accepted": 19826621991350,
+            "failures": 218253864,
+            "discarded": 0,
+            "flagged": 173378008650,
+            "per_billion": 11008.121509313098,
+            "seed": 115646470191610307143386918660422654029
+          },
+          {
+            "readout": "c0e6fb313ae50442",
+            "shots": 20000000000000,
+            "accepted": 19825306421505,
+            "failures": 311430473,
+            "discarded": 0,
+            "flagged": 174693578495,
+            "per_billion": 15708.734401309614,
+            "seed": 318669120923412090023820299742405220149
+          },
+          {
+            "readout": "7d6be960d436241f",
+            "shots": 20000000000000,
+            "accepted": 19826884963199,
+            "failures": 263956061,
+            "discarded": 0,
+            "flagged": 173115036801,
+            "per_billion": 13313.037397953995,
+            "seed": 266886025047525307128355161732839264127
+          }
+        ]
+      },
+      "timing_no_idle_gain_pct": 0,
+      "basis_memory": {
+        "baseline": 10280.306054948338,
+        "candidate": 9035.9366645243,
+        "gain": 12.104400236460577,
+        "ci": [
+          12.094202585588132,
+          12.114596704338432
+        ],
+        "baseline_route": "critical_path_first",
+        "route": "sa_sequence_distance",
+        "policy": "reverse-ready",
+        "winner": "3fb2a6fdf82b2840",
+        "group": "native-logicals",
+        "winner_counts": {
+          "readout": "1a233109a5c4b955",
+          "shots": 200000000000000,
+          "accepted": 195713672932556,
+          "failures": 1768456353,
+          "discarded": 0,
+          "flagged": 4286327067444,
+          "per_billion": 9035.9366645243,
+          "seed": 215355818569908676005385253802596537075
+        },
+        "parent_counts": [
+          {
+            "readout": "5357bca2bbddcee5",
+            "shots": 200000000000000,
+            "accepted": 198266218274672,
+            "failures": 2110096145,
+            "discarded": 0,
+            "flagged": 1733781725328,
+            "per_billion": 10642.74168016226,
+            "seed": 300913025631953099637772778532613310273
+          },
+          {
+            "readout": "9db492707c64a853",
+            "shots": 200000000000000,
+            "accepted": 198253057360970,
+            "failures": 2038102106,
+            "discarded": 0,
+            "flagged": 1746942639030,
+            "per_billion": 10280.306054948338,
+            "seed": 199421899224240554795406763460510610730
+          },
+          {
+            "readout": "46995f0fcc565ca8",
+            "shots": 200000000000000,
+            "accepted": 198266217559462,
+            "failures": 2182587495,
+            "discarded": 0,
+            "flagged": 1733782440538,
+            "per_billion": 11008.368051130145,
+            "seed": 326338417994098593322933813645220998727
+          },
+          {
+            "readout": "c0e6fb313ae50442",
+            "shots": 200000000000000,
+            "accepted": 198253058263987,
+            "failures": 3114536273,
+            "discarded": 0,
+            "flagged": 1746941736013,
+            "per_billion": 15709.902789256294,
+            "seed": 108256259277665124134253527721021553091
+          },
+          {
+            "readout": "7d6be960d436241f",
+            "shots": 200000000000000,
+            "accepted": 198268850255854,
+            "failures": 2639323194,
+            "discarded": 0,
+            "flagged": 1731149744146,
+            "per_billion": 13311.839911282646,
+            "seed": 193558009939841037233566625910743507589
+          }
+        ]
+      },
+      "basis_no_idle": {
+        "baseline": 9690.930212070292,
+        "candidate": 7617.906770936943,
+        "gain": 21.39137725449047,
+        "ci": [
+          21.387046488047833,
+          21.395707782352357
+        ],
+        "baseline_route": "critical_path_first",
+        "route": "sa_sequence_distance",
+        "policy": "original",
+        "winner": "49727c89f9ae1448",
+        "group": "native-logicals",
+        "winner_counts": {
+          "readout": "530d57c914f09cc1",
+          "shots": 1000000000000000,
+          "accepted": 979114295078545,
+          "failures": 7458801418,
+          "discarded": 0,
+          "flagged": 20885704921455,
+          "per_billion": 7617.906770936943,
+          "seed": 247311706854829934826241527404541247680
+        },
+        "parent_counts": [
+          {
+            "readout": "f84f1e9457f43737",
+            "shots": 1000000000000000,
+            "accepted": 991383726628590,
+            "failures": 9888078871,
+            "discarded": 0,
+            "flagged": 8616273371410,
+            "per_billion": 9974.017734410976,
+            "seed": 73484278393922011135160534638947159284
+          },
+          {
+            "readout": "b4f6180ea1a9f22e",
+            "shots": 1000000000000000,
+            "accepted": 991383730432163,
+            "failures": 9607430545,
+            "discarded": 0,
+            "flagged": 8616269567837,
+            "per_billion": 9690.930212070292,
+            "seed": 309424444275889384282762362786165915942
+          },
+          {
+            "readout": "3d310b003a1e8a14",
+            "shots": 1000000000000000,
+            "accepted": 991383728267149,
+            "failures": 10168681057,
+            "discarded": 0,
+            "flagged": 8616271732851,
+            "per_billion": 10257.05866160821,
+            "seed": 226735199332319222221231442062535116674
+          },
+          {
+            "readout": "b9a6c93b0a081872",
+            "shots": 1000000000000000,
+            "accepted": 991383733975965,
+            "failures": 14850401615,
+            "discarded": 0,
+            "flagged": 8616266024035,
+            "per_billion": 14979.468702237182,
+            "seed": 40368103067963445517791806865418722596
+          },
+          {
+            "readout": "fd7e347c2e1c8188",
+            "shots": 1000000000000000,
+            "accepted": 991383730675106,
+            "failures": 12509801437,
+            "discarded": 0,
+            "flagged": 8616269324894,
+            "per_billion": 12618.526055981529,
+            "seed": 21773986073554539479048747353056426600
+          }
+        ]
+      },
+      "old_memory_gain_pct": 14.943926925374518,
+      "old_memory_ft_pass": true,
+      "old_gate_gain_pct": 21.39193002141113
+    },
+    {
+      "code": "17_1_5",
+      "reference": "deposited",
+      "timing_memory": {
+        "baseline": 747.2697041480699,
+        "candidate": 729.3213620234857,
+        "gain": 2.401855986527157,
+        "ci": [
+          2.2673264577613983,
+          2.53620033470332
+        ],
+        "baseline_route": "sa_sequence_distance",
+        "route": "earliest_start_first",
+        "policy": "ancillas-first",
+        "winner": "be689133972e3afc",
+        "group": "deposited",
+        "winner_counts": {
+          "readout": "30f924dc57ec2926",
+          "shots": 20000000000000,
+          "accepted": 18192432980693,
+          "failures": 13268130,
+          "discarded": 0,
+          "flagged": 1807567019307,
+          "per_billion": 729.3213620234857,
+          "seed": 161163171855684026701983859541238284613
+        },
+        "parent_counts": [
+          {
+            "readout": "26a9bb1b97a4fa2e",
+            "shots": 20000000000000,
+            "accepted": 18215266545101,
+            "failures": 14771396,
+            "discarded": 0,
+            "flagged": 1784733454899,
+            "per_billion": 810.9349354524143,
+            "seed": 61506065291932939658845421559494897385
+          },
+          {
+            "readout": "8a5e4eeea9717d75",
+            "shots": 20000000000000,
+            "accepted": 18210186776892,
+            "failures": 14012200,
+            "discarded": 0,
+            "flagged": 1789813223108,
+            "per_billion": 769.4704162936386,
+            "seed": 194759381454464366634546069959959824954
+          },
+          {
+            "readout": "ef91e3cd660809d8",
+            "shots": 20000000000000,
+            "accepted": 18188960383949,
+            "failures": 13611449,
+            "discarded": 0,
+            "flagged": 1811039616051,
+            "per_billion": 748.3357329213569,
+            "seed": 2974908892477044911632616683306801481
+          },
+          {
+            "readout": "8d4836bcc0aa64c0",
+            "shots": 20000000000000,
+            "accepted": 18213932246523,
+            "failures": 14879590,
+            "discarded": 0,
+            "flagged": 1786067753477,
+            "per_billion": 816.9345201578029,
+            "seed": 285859434019498408183342409587416132279
+          },
+          {
+            "readout": "2f81258f85e9ea03",
+            "shots": 20000000000000,
+            "accepted": 18203172060224,
+            "failures": 13602679,
+            "discarded": 0,
+            "flagged": 1796827939776,
+            "per_billion": 747.2697041480699,
+            "seed": 84028529666735020693614932892225225216
+          }
+        ]
+      },
+      "timing_no_idle_gain_pct": 0,
+      "basis_memory": {
+        "baseline": 747.1721333453963,
+        "candidate": 697.2814939676323,
+        "gain": 6.677261791654776,
+        "ci": [
+          6.636161779947014,
+          6.71834371058706
+        ],
+        "baseline_route": "sa_sequence_distance",
+        "route": "sa_sequence_distance",
+        "policy": "original",
+        "winner": "5771277fbfe13d33",
+        "group": "pivot-cnot-2",
+        "winner_counts": {
+          "readout": "3c1d0dff43305557",
+          "shots": 200000000000000,
+          "accepted": 182451608282473,
+          "failures": 127220130,
+          "discarded": 0,
+          "flagged": 17548391717527,
+          "per_billion": 697.2814939676323,
+          "seed": 76098782806484666741131634993779156027
+        },
+        "parent_counts": [
+          {
+            "readout": "26a9bb1b97a4fa2e",
+            "shots": 200000000000000,
+            "accepted": 182152669712709,
+            "failures": 147722592,
+            "discarded": 0,
+            "flagged": 17847330287291,
+            "per_billion": 810.9823052991094,
+            "seed": 79641475436336299199842407125985585841
+          },
+          {
+            "readout": "8a5e4eeea9717d75",
+            "shots": 200000000000000,
+            "accepted": 182101869582236,
+            "failures": 140145346,
+            "discarded": 0,
+            "flagged": 17898130417764,
+            "per_billion": 769.5986115986101,
+            "seed": 47084923000935705123782800157512580626
+          },
+          {
+            "readout": "ef91e3cd660809d8",
+            "shots": 200000000000000,
+            "accepted": 181889612038869,
+            "failures": 136068901,
+            "discarded": 0,
+            "flagged": 18110387961131,
+            "per_billion": 748.0850581556174,
+            "seed": 46609116616287566633697450525107518918
+          },
+          {
+            "readout": "8d4836bcc0aa64c0",
+            "shots": 200000000000000,
+            "accepted": 182139321184473,
+            "failures": 148786985,
+            "discarded": 0,
+            "flagged": 17860678815527,
+            "per_billion": 816.8855798540429,
+            "seed": 285881458839385043185774826018993226785
+          },
+          {
+            "readout": "2f81258f85e9ea03",
+            "shots": 200000000000000,
+            "accepted": 182031699162858,
+            "failures": 136009013,
+            "discarded": 0,
+            "flagged": 17968300837142,
+            "per_billion": 747.1721333453963,
+            "seed": 192750359897306095709563804252241591482
+          }
+        ]
+      },
+      "basis_no_idle": {
+        "baseline": 440.00909569760216,
+        "candidate": 440.00909569760216,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "baseline_route": "sa_sequence_distance",
+        "route": "sa_sequence_distance",
+        "policy": "original",
+        "winner": "b11de73da88963da",
+        "group": "deposited",
+        "winner_counts": {
+          "readout": "e99e414f4c5bc5a3",
+          "shots": 1000000000000000,
+          "accepted": 918450100126424,
+          "failures": 404126398,
+          "discarded": 0,
+          "flagged": 81549899873576,
+          "per_billion": 440.00909569760216,
+          "seed": 45781052497772591127667654790823502401
+        },
+        "parent_counts": [
+          {
+            "readout": "32cc09ec41c98e16",
+            "shots": 1000000000000000,
+            "accepted": 918450108375385,
+            "failures": 427008609,
+            "discarded": 0,
+            "flagged": 81549891624615,
+            "per_billion": 464.92303186214536,
+            "seed": 207687427397495461361903924840178739309
+          },
+          {
+            "readout": "cbb792ed4412a325",
+            "shots": 1000000000000000,
+            "accepted": 918450113571864,
+            "failures": 426885396,
+            "discarded": 0,
+            "flagged": 81549886428136,
+            "per_billion": 464.788876055377,
+            "seed": 164495732069514084635882429077899552789
+          },
+          {
+            "readout": "9edef6e4454ec4ec",
+            "shots": 1000000000000000,
+            "accepted": 918450115277267,
+            "failures": 412011229,
+            "discarded": 0,
+            "flagged": 81549884722733,
+            "per_billion": 448.5940195844166,
+            "seed": 150126536431938056794506826200620344828
+          },
+          {
+            "readout": "05d34b2eda9dde82",
+            "shots": 1000000000000000,
+            "accepted": 918450114807650,
+            "failures": 421550009,
+            "discarded": 0,
+            "flagged": 81549885192350,
+            "per_billion": 458.97975535479657,
+            "seed": 279574964208893175351074815862539901691
+          },
+          {
+            "readout": "e99e414f4c5bc5a3",
+            "shots": 1000000000000000,
+            "accepted": 918450100126424,
+            "failures": 404126398,
+            "discarded": 0,
+            "flagged": 81549899873576,
+            "per_billion": 440.00909569760216,
+            "seed": 45781052497772591127667654790823502401
+          }
+        ]
+      },
+      "old_memory_gain_pct": 10.94184845356473,
+      "old_memory_ft_pass": true,
+      "old_gate_gain_pct": 2.8428721574265237
+    },
+    {
+      "code": "25_1_5",
+      "reference": "deposited",
+      "timing_memory": {
+        "baseline": 511.5583723539373,
+        "candidate": 483.85283074702426,
+        "gain": 5.415910110008737,
+        "ci": [
+          5.2571913709761775,
+          5.57436295405166
+        ],
+        "baseline_route": "active_spider_first",
+        "route": "active_spider_first",
+        "policy": "ancillas-first",
+        "winner": "17fad9a62e68f6e4",
+        "group": "deposited",
+        "winner_counts": {
+          "readout": "5866d6dabe0ae974",
+          "shots": 20000000000000,
+          "accepted": 18230129988868,
+          "failures": 8820700,
+          "discarded": 0,
+          "flagged": 1769870011132,
+          "per_billion": 483.85283074702426,
+          "seed": 80614644698861175841462847625718435573
+        },
+        "parent_counts": [
+          {
+            "readout": "3e200500ad5e426e",
+            "shots": 20000000000000,
+            "accepted": 18223116568130,
+            "failures": 9787291,
+            "discarded": 0,
+            "flagged": 1776883431870,
+            "per_billion": 537.0810730101334,
+            "seed": 246970324048894008480838076252663340303
+          },
+          {
+            "readout": "32c0930d195418ad",
+            "shots": 20000000000000,
+            "accepted": 18201832454250,
+            "failures": 10386815,
+            "discarded": 0,
+            "flagged": 1798167545750,
+            "per_billion": 570.6466657193491,
+            "seed": 245413885971887544621675821603616202194
+          },
+          {
+            "readout": "3c9c2f163eb4448f",
+            "shots": 20000000000000,
+            "accepted": 18220594710127,
+            "failures": 10138966,
+            "discarded": 0,
+            "flagged": 1779405289873,
+            "per_billion": 556.4563704589053,
+            "seed": 44700955625277931504458847666289455746
+          },
+          {
+            "readout": "7f60b3f5ea52fb94",
+            "shots": 20000000000000,
+            "accepted": 18231829452978,
+            "failures": 9326645,
+            "discarded": 0,
+            "flagged": 1768170547022,
+            "per_billion": 511.5583723539373,
+            "seed": 58218744931970103332797477773923835370
+          },
+          {
+            "readout": "1a0437035c439d72",
+            "shots": 20000000000000,
+            "accepted": 18194440074419,
+            "failures": 9442672,
+            "discarded": 0,
+            "flagged": 1805559925581,
+            "per_billion": 518.9866773243656,
+            "seed": 233586256713034915042486196494610292446
+          }
+        ]
+      },
+      "timing_no_idle_gain_pct": 0,
+      "basis_memory": {
+        "baseline": 511.4901966038263,
+        "candidate": 441.2367373953691,
+        "gain": 13.735054879824382,
+        "ci": [
+          13.687931040181534,
+          13.782152991243024
+        ],
+        "baseline_route": "active_spider_first",
+        "route": "earliest_start_first",
+        "policy": "reverse-ready",
+        "winner": "a7bd3aec75cdc8a0",
+        "group": "native-logicals",
+        "winner_counts": {
+          "readout": "a3a224934110785a",
+          "shots": 200000000000000,
+          "accepted": 178743017785780,
+          "failures": 78867986,
+          "discarded": 0,
+          "flagged": 21256982214220,
+          "per_billion": 441.2367373953691,
+          "seed": 314666500394402224377444587007932996133
+        },
+        "parent_counts": [
+          {
+            "readout": "3e200500ad5e426e",
+            "shots": 200000000000000,
+            "accepted": 182231182536508,
+            "failures": 97881415,
+            "discarded": 0,
+            "flagged": 17768817463492,
+            "per_billion": 537.1276948191374,
+            "seed": 160847939331685771478861844978732001767
+          },
+          {
+            "readout": "32c0930d195418ad",
+            "shots": 200000000000000,
+            "accepted": 182018348712271,
+            "failures": 103869120,
+            "discarded": 0,
+            "flagged": 17981651287729,
+            "per_billion": 570.6519190776371,
+            "seed": 257313433568867241218416512811431389329
+          },
+          {
+            "readout": "3c9c2f163eb4448f",
+            "shots": 200000000000000,
+            "accepted": 182205915574032,
+            "failures": 101415924,
+            "discarded": 0,
+            "flagged": 17794084425968,
+            "per_billion": 556.6006113494913,
+            "seed": 223138113515340639955168951697441328335
+          },
+          {
+            "readout": "7f60b3f5ea52fb94",
+            "shots": 200000000000000,
+            "accepted": 182318303692201,
+            "failures": 93254025,
+            "discarded": 0,
+            "flagged": 17681696307799,
+            "per_billion": 511.4901966038263,
+            "seed": 125762075199247972411942800738979200808
+          },
+          {
+            "readout": "1a0437035c439d72",
+            "shots": 200000000000000,
+            "accepted": 181944411659542,
+            "failures": 94460018,
+            "discarded": 0,
+            "flagged": 18055588340458,
+            "per_billion": 519.1696581302836,
+            "seed": 330685068878200179754778998182617451925
+          }
+        ]
+      },
+      "basis_no_idle": {
+        "baseline": 256.2082552842371,
+        "candidate": 197.28811364819256,
+        "gain": 22.996972353868383,
+        "ci": [
+          22.96963115341767,
+          23.02430384981873
+        ],
+        "baseline_route": "active_spider_first",
+        "route": "earliest_start_first",
+        "policy": "original",
+        "winner": "d9ce99eb6b6f7345",
+        "group": "native-logicals",
+        "winner_counts": {
+          "readout": "addc43d90a095f85",
+          "shots": 1000000000000000,
+          "accepted": 899505741721738,
+          "failures": 177461791,
+          "discarded": 0,
+          "flagged": 100494258278262,
+          "per_billion": 197.28811364819256,
+          "seed": 77669911854640014278334694988315867842
+        },
+        "parent_counts": [
+          {
+            "readout": "3f3cc6c94ef590d7",
+            "shots": 1000000000000000,
+            "accepted": 917483343002668,
+            "failures": 245001689,
+            "discarded": 0,
+            "flagged": 82516656997332,
+            "per_billion": 267.03666161194553,
+            "seed": 44605891761487645477822611908150649313
+          },
+          {
+            "readout": "5889d07e94142545",
+            "shots": 1000000000000000,
+            "accepted": 917483365085807,
+            "failures": 258729602,
+            "discarded": 0,
+            "flagged": 82516634914193,
+            "per_billion": 281.99922946374346,
+            "seed": 254750612184994264604259640634458972395
+          },
+          {
+            "readout": "4e0800ccda686f06",
+            "shots": 1000000000000000,
+            "accepted": 917482934941329,
+            "failures": 243203853,
+            "discarded": 0,
+            "flagged": 82517065058671,
+            "per_billion": 265.07724965538716,
+            "seed": 297061166440064431696886957971275984997
+          },
+          {
+            "readout": "93bb4dc089a2247c",
+            "shots": 1000000000000000,
+            "accepted": 917483356417291,
+            "failures": 235066810,
+            "discarded": 0,
+            "flagged": 82516643582709,
+            "per_billion": 256.2082552842371,
+            "seed": 110256755540322478469691360116626010019
+          },
+          {
+            "readout": "276eeff2b1f07d38",
+            "shots": 1000000000000000,
+            "accepted": 917482147344236,
+            "failures": 262557922,
+            "discarded": 0,
+            "flagged": 82517852655764,
+            "per_billion": 286.17224080054956,
+            "seed": 168870187467697728949040271077489475196
+          }
+        ]
+      },
+      "old_memory_gain_pct": 21.785574345512572,
+      "old_memory_ft_pass": true,
+      "old_gate_gain_pct": 32.33010117472165
+    },
+    {
+      "code": "49_1_5",
+      "reference": "deposited",
+      "timing_memory": {
+        "baseline": 80552.67060383578,
+        "candidate": 71397.24555657608,
+        "gain": 11.36576227532764,
+        "ci": [
+          11.350040935458583,
+          11.381480827146607
+        ],
+        "baseline_route": "earliest_start_first",
+        "route": "earliest_start_first",
+        "policy": "ancillas-first",
+        "winner": "74c3a26445b9dab8",
+        "group": "deposited",
+        "winner_counts": {
+          "readout": "73e0a7837340d449",
+          "shots": 20000000000000,
+          "accepted": 10829050700385,
+          "failures": 773164392,
+          "discarded": 0,
+          "flagged": 9170949299615,
+          "per_billion": 71397.24555657608,
+          "seed": 255994201061659679912506791859352496827
+        },
+        "parent_counts": [
+          {
+            "readout": "e00f37e5ebddf907",
+            "shots": 20000000000000,
+            "accepted": 10857883827837,
+            "failures": 1080642883,
+            "discarded": 0,
+            "flagged": 9142116172163,
+            "per_billion": 99526.10473041642,
+            "seed": 34542060907605389981851013119787946339
+          },
+          {
+            "readout": "644c27793d94d34f",
+            "shots": 20000000000000,
+            "accepted": 10975676735898,
+            "failures": 1331026670,
+            "discarded": 0,
+            "flagged": 9024323264102,
+            "per_billion": 121270.57875589837,
+            "seed": 305860334806519737197362568958917447882
+          },
+          {
+            "readout": "a51e56622c49c0c4",
+            "shots": 20000000000000,
+            "accepted": 10564730984344,
+            "failures": 851017295,
+            "discarded": 0,
+            "flagged": 9435269015656,
+            "per_billion": 80552.67060383578,
+            "seed": 181137381066123374267328344461671536201
+          },
+          {
+            "readout": "440c64322df3ab61",
+            "shots": 20000000000000,
+            "accepted": 11060081117055,
+            "failures": 1249735720,
+            "discarded": 0,
+            "flagged": 8939918882945,
+            "per_billion": 112995.16764600102,
+            "seed": 323562769535198183677911213422307921759
+          },
+          {
+            "readout": "51272b363ae00d55",
+            "shots": 20000000000000,
+            "accepted": 10960843960848,
+            "failures": 1236655817,
+            "discarded": 0,
+            "flagged": 9039156039152,
+            "per_billion": 112824.87200961162,
+            "seed": 70784019693206960882048852026228297958
+          }
+        ]
+      },
+      "timing_no_idle_gain_pct": 0,
+      "basis_memory": {
+        "baseline": 80555.34460524266,
+        "candidate": 62225.96271810121,
+        "gain": 22.753775031270294,
+        "ci": [
+          22.749339585272786,
+          22.758210222600972
+        ],
+        "baseline_route": "earliest_start_first",
+        "route": "active_spider_first",
+        "policy": "reverse-ready",
+        "winner": "55664f751b8acf9c",
+        "group": "pivot-cnot-2",
+        "winner_counts": {
+          "readout": "d163f079040d7a61",
+          "shots": 200000000000000,
+          "accepted": 113805060615639,
+          "failures": 7081629459,
+          "discarded": 0,
+          "flagged": 86194939384361,
+          "per_billion": 62225.96271810121,
+          "seed": 89890444812059945453546870475581198559
+        },
+        "parent_counts": [
+          {
+            "readout": "e00f37e5ebddf907",
+            "shots": 200000000000000,
+            "accepted": 108578851315850,
+            "failures": 10806227494,
+            "discarded": 0,
+            "flagged": 91421148684150,
+            "per_billion": 99524.23849618073,
+            "seed": 95304048356372367354464860428350491231
+          },
+          {
+            "readout": "644c27793d94d34f",
+            "shots": 200000000000000,
+            "accepted": 109756748085831,
+            "failures": 13310071924,
+            "discarded": 0,
+            "flagged": 90243251914169,
+            "per_billion": 121268.82543560215,
+            "seed": 285160074668576760654481929528264361491
+          },
+          {
+            "readout": "a51e56622c49c0c4",
+            "shots": 200000000000000,
+            "accepted": 105647311717243,
+            "failures": 8510455602,
+            "discarded": 0,
+            "flagged": 94352688282757,
+            "per_billion": 80555.34460524266,
+            "seed": 14067407308094776753123522296982637697
+          },
+          {
+            "readout": "440c64322df3ab61",
+            "shots": 200000000000000,
+            "accepted": 110600795714463,
+            "failures": 12497544932,
+            "discarded": 0,
+            "flagged": 89399204285537,
+            "per_billion": 112996.88082050323,
+            "seed": 179706998786291083898714900874493414042
+          },
+          {
+            "readout": "51272b363ae00d55",
+            "shots": 200000000000000,
+            "accepted": 109608411939483,
+            "failures": 12366437871,
+            "discarded": 0,
+            "flagged": 90391588060517,
+            "per_billion": 112823.80295617966,
+            "seed": 235144969223284682927250438811140805985
+          }
+        ]
+      },
+      "basis_no_idle": {
+        "baseline": 10214.125023809596,
+        "candidate": 9178.000054495535,
+        "gain": 10.144040403840826,
+        "ci": [
+          10.138256441844728,
+          10.14982399355151
+        ],
+        "baseline_route": "sa_sequence_distance",
+        "route": "sa_sequence_distance",
+        "policy": "original",
+        "winner": "7e05f691b18ee6a7",
+        "group": "native-logicals",
+        "winner_counts": {
+          "readout": "31ea5fad3ef74231",
+          "shots": 1000000000000000,
+          "accepted": 628085155128804,
+          "failures": 5764565588,
+          "discarded": 0,
+          "flagged": 371914844871196,
+          "per_billion": 9178.000054495535,
+          "seed": 200095090479971761000396526488823350724
+        },
+        "parent_counts": [
+          {
+            "readout": "0ff36fa97c95f97e",
+            "shots": 1000000000000000,
+            "accepted": 645661984511274,
+            "failures": 6635746616,
+            "discarded": 0,
+            "flagged": 354338015488726,
+            "per_billion": 10277.43118719131,
+            "seed": 254592421356952263904955047076354157030
+          },
+          {
+            "readout": "4d3594e1d7417412",
+            "shots": 1000000000000000,
+            "accepted": 645661973745629,
+            "failures": 6635994204,
+            "discarded": 0,
+            "flagged": 354338026254371,
+            "per_billion": 10277.814822364586,
+            "seed": 127007275557912743274349890715916524148
+          },
+          {
+            "readout": "c41aebcf223b38d4",
+            "shots": 1000000000000000,
+            "accepted": 645661951741977,
+            "failures": 6625895600,
+            "discarded": 0,
+            "flagged": 354338048258023,
+            "per_billion": 10262.174474000718,
+            "seed": 258394067005374144507225412404292702344
+          },
+          {
+            "readout": "ee6870dc8645cc1d",
+            "shots": 1000000000000000,
+            "accepted": 645661975906227,
+            "failures": 6678821795,
+            "discarded": 0,
+            "flagged": 354338024093773,
+            "per_billion": 10344.146076785544,
+            "seed": 254556631357580754982890820536656351174
+          },
+          {
+            "readout": "9b5d0a58a6b09d8a",
+            "shots": 1000000000000000,
+            "accepted": 645661976099475,
+            "failures": 6594872147,
+            "discarded": 0,
+            "flagged": 354338023900525,
+            "per_billion": 10214.125023809596,
+            "seed": 49960823713698109267377488345048216496
+          }
+        ]
+      },
+      "old_memory_gain_pct": 24.008519402535743,
+      "old_memory_ft_pass": false,
+      "old_gate_gain_pct": 12.165028256324916
+    },
+    {
+      "code": "20_2_6",
+      "reference": "deposited",
+      "timing_memory": {
+        "baseline": 25.80665708049257,
+        "candidate": 24.032314859939806,
+        "gain": 6.875521362640969,
+        "ci": [
+          6.133375249302109,
+          7.6117997796073755
+        ],
+        "baseline_route": "critical_path_first",
+        "route": "critical_path_first",
+        "policy": "ancillas-first",
+        "winner": "b16084aae1eab0a2",
+        "group": "deposited",
+        "winner_counts": {
+          "readout": "ea912f8943922465",
+          "shots": 20000000000000,
+          "accepted": 16251201861999,
+          "failures": 390554,
+          "discarded": 79337875,
+          "flagged": 3748718800126,
+          "per_billion": 24.032314859939806,
+          "seed": 150013139766567402900627899669744208608
+        },
+        "parent_counts": [
+          {
+            "readout": "0ebb8d555c5b15cd",
+            "shots": 20000000000000,
+            "accepted": 16178290671774,
+            "failures": 530822,
+            "discarded": 100577722,
+            "flagged": 3821608750504,
+            "per_billion": 32.810759230956116,
+            "seed": 192334443698992135675368553707656510820
+          },
+          {
+            "readout": "de90c08c4ac4cbfa",
+            "shots": 20000000000000,
+            "accepted": 16256038071553,
+            "failures": 419514,
+            "discarded": 83975319,
+            "flagged": 3743877953128,
+            "per_billion": 25.80665708049257,
+            "seed": 274018145028982400081866974478391285454
+          },
+          {
+            "readout": "06ae032e3226b241",
+            "shots": 20000000000000,
+            "accepted": 16153544608459,
+            "failures": 466712,
+            "discarded": 90003855,
+            "flagged": 3846365387686,
+            "per_billion": 28.89223457219418,
+            "seed": 30613551505361202164494323667603661790
+          },
+          {
+            "readout": "9ee39d66abda1987",
+            "shots": 20000000000000,
+            "accepted": 16197377790662,
+            "failures": 452761,
+            "discarded": 88086184,
+            "flagged": 3802534123154,
+            "per_billion": 27.952734439584574,
+            "seed": 301045218960419236791288310117126124724
+          },
+          {
+            "readout": "e1ea7c1cef031717",
+            "shots": 20000000000000,
+            "accepted": 16130153653583,
+            "failures": 488318,
+            "discarded": 93434580,
+            "flagged": 3869752911837,
+            "per_billion": 30.273611181101778,
+            "seed": 22342348329944387888529784092038101474
+          }
+        ]
+      },
+      "timing_no_idle_gain_pct": 0,
+      "basis_memory": {
+        "baseline": 25.85993839344449,
+        "candidate": 19.14510226909503,
+        "gain": 25.966172162466073,
+        "ci": [
+          25.768211390972763,
+          26.163605013673685
+        ],
+        "baseline_route": "critical_path_first",
+        "route": "active_spider_first",
+        "policy": "original",
+        "winner": "85f00ee66fcdb1bc",
+        "group": "pivot-cnot-1",
+        "winner_counts": {
+          "readout": "9afad0c65bbae0d8",
+          "shots": 200000000000000,
+          "accepted": 162385238600606,
+          "failures": 3108882,
+          "discarded": 661572192,
+          "flagged": 37614099827202,
+          "per_billion": 19.14510226909503,
+          "seed": 307865006271571070385189765809951513284
+        },
+        "parent_counts": [
+          {
+            "readout": "0ebb8d555c5b15cd",
+            "shots": 200000000000000,
+            "accepted": 161782908827628,
+            "failures": 5310080,
+            "discarded": 1005744525,
+            "flagged": 38216085427847,
+            "per_billion": 32.822255691159796,
+            "seed": 86626702677269721759510613054830883280
+          },
+          {
+            "readout": "de90c08c4ac4cbfa",
+            "shots": 200000000000000,
+            "accepted": 162560402737296,
+            "failures": 4203802,
+            "discarded": 839696887,
+            "flagged": 37438757565817,
+            "per_billion": 25.85993839344449,
+            "seed": 338164296091976325082223032523898371402
+          },
+          {
+            "readout": "06ae032e3226b241",
+            "shots": 200000000000000,
+            "accepted": 161535457038271,
+            "failures": 4678810,
+            "discarded": 900047810,
+            "flagged": 38463642913919,
+            "per_billion": 28.964600625678706,
+            "seed": 40580087513888305073553309790613503400
+          },
+          {
+            "readout": "9ee39d66abda1987",
+            "shots": 200000000000000,
+            "accepted": 161973735824800,
+            "failures": 4530897,
+            "discarded": 880748329,
+            "flagged": 38025383426871,
+            "per_billion": 27.97303511540214,
+            "seed": 300678122585122603303642734813725799174
+          },
+          {
+            "readout": "e1ea7c1cef031717",
+            "shots": 200000000000000,
+            "accepted": 161301547510959,
+            "failures": 4880823,
+            "discarded": 934325401,
+            "flagged": 38697518163640,
+            "per_billion": 30.25899673819553,
+            "seed": 28149586329730469838172308215242459720
+          }
+        ]
+      },
+      "basis_no_idle": {
+        "baseline": 7.7362769073009305,
+        "candidate": 7.737244148619832,
+        "gain": -0.012502671898784179,
+        "ci": [
+          -0.21168051555686684,
+          0.0
+        ],
+        "baseline_route": "sa_sequence_distance",
+        "route": "joint_resource",
+        "policy": "original",
+        "winner": "ec151672274ed254",
+        "group": "deposited",
+        "winner_counts": {
+          "readout": "354a02dcff48bf46",
+          "shots": 1000000000000000,
+          "accepted": 832279410641150,
+          "failures": 6439549,
+          "discarded": 1710501122,
+          "flagged": 167718878857728,
+          "per_billion": 7.737244148619832,
+          "seed": 51420576824335256646747800307534641498
+        },
+        "parent_counts": [
+          {
+            "readout": "354a02dcff48bf46",
+            "shots": 1000000000000000,
+            "accepted": 832279410641150,
+            "failures": 6439549,
+            "discarded": 1710501122,
+            "flagged": 167718878857728,
+            "per_billion": 7.737244148619832,
+            "seed": 51420576824335256646747800307534641498
+          },
+          {
+            "readout": "b50d30f88637aed1",
+            "shots": 1000000000000000,
+            "accepted": 832279433263552,
+            "failures": 6443566,
+            "discarded": 1710582905,
+            "flagged": 167718856153543,
+            "per_billion": 7.742070442295264,
+            "seed": 145008905333782645591966953811540507339
+          },
+          {
+            "readout": "61ecb86e8e29b9ac",
+            "shots": 1000000000000000,
+            "accepted": 832279401317026,
+            "failures": 6456053,
+            "discarded": 1710585108,
+            "flagged": 167718888097866,
+            "per_billion": 7.7570741145145865,
+            "seed": 138360107335147397970611035925618875686
+          },
+          {
+            "readout": "d72e7b21e3817298",
+            "shots": 1000000000000000,
+            "accepted": 832279410364923,
+            "failures": 6462125,
+            "discarded": 1710510679,
+            "flagged": 167718879124398,
+            "per_billion": 7.764369657020114,
+            "seed": 327721936781372289460970821445857513143
+          },
+          {
+            "readout": "da3bb55c55cac3b1",
+            "shots": 1000000000000000,
+            "accepted": 832279412584571,
+            "failures": 6438744,
+            "discarded": 1710551424,
+            "flagged": 167718876864005,
+            "per_billion": 7.7362769073009305,
+            "seed": 324027576143756090181781213927720064453
+          }
+        ]
+      },
+      "old_memory_gain_pct": 26.266555880383923,
+      "old_memory_ft_pass": false,
+      "old_gate_gain_pct": 0.24573605383718666
+    },
+    {
+      "code": "23_1_7",
+      "reference": "deposited",
+      "timing_memory": {
+        "baseline": 273.30540054194176,
+        "candidate": 250.4245255560386,
+        "gain": 8.371907375607035,
+        "ci": [
+          8.126173854489526,
+          8.616983637024633
+        ],
+        "baseline_route": "earliest_start_first",
+        "route": "active_spider_first",
+        "policy": "reverse-ready",
+        "winner": "5abcde03a5042be2",
+        "group": "deposited",
+        "winner_counts": {
+          "readout": "8a2960ae77189a54",
+          "shots": 20000000000000,
+          "accepted": 13618897719492,
+          "failures": 3410506,
+          "discarded": 0,
+          "flagged": 6381102280508,
+          "per_billion": 250.4245255560386,
+          "seed": 170686966543485513792463231020171931362
+        },
+        "parent_counts": [
+          {
+            "readout": "86ded8a074355352",
+            "shots": 20000000000000,
+            "accepted": 13569574872811,
+            "failures": 3916290,
+            "discarded": 0,
+            "flagged": 6430425127189,
+            "per_billion": 288.6081573452214,
+            "seed": 185950974075177168552485181242494231034
+          },
+          {
+            "readout": "87fc836ea0c81165",
+            "shots": 20000000000000,
+            "accepted": 13604788007928,
+            "failures": 3829138,
+            "discarded": 0,
+            "flagged": 6395211992072,
+            "per_billion": 281.4551757637549,
+            "seed": 125169635133812449586526006372737917911
+          },
+          {
+            "readout": "66f9f08e18fc7943",
+            "shots": 20000000000000,
+            "accepted": 13569175701052,
+            "failures": 3708529,
+            "discarded": 0,
+            "flagged": 6430824298948,
+            "per_billion": 273.30540054194176,
+            "seed": 39309688184953870411427086058067011121
+          },
+          {
+            "readout": "59fbadb408504a55",
+            "shots": 20000000000000,
+            "accepted": 13558280451997,
+            "failures": 4388873,
+            "discarded": 0,
+            "flagged": 6441719548003,
+            "per_billion": 323.7042496309746,
+            "seed": 12429805572380446371075749329168760193
+          },
+          {
+            "readout": "c7b5b63bb4e5917d",
+            "shots": 20000000000000,
+            "accepted": 13642237693909,
+            "failures": 4259185,
+            "discarded": 0,
+            "flagged": 6357762306091,
+            "per_billion": 312.2057462685645,
+            "seed": 274818683655989458429755149987851819747
+          }
+        ]
+      },
+      "timing_no_idle_gain_pct": 0,
+      "basis_memory": {
+        "baseline": 273.4862945450347,
+        "candidate": 143.72560036302818,
+        "gain": 47.44687275750813,
+        "ci": [
+          47.39471235202652,
+          47.49898144370407
+        ],
+        "baseline_route": "earliest_start_first",
+        "route": "joint_resource",
+        "policy": "original",
+        "winner": "a3daea89d904f0de",
+        "group": "pivot-cnot-2",
+        "winner_counts": {
+          "readout": "8a277f09a5f3278e",
+          "shots": 200000000000000,
+          "accepted": 138390355996151,
+          "failures": 19890237,
+          "discarded": 0,
+          "flagged": 61609644003849,
+          "per_billion": 143.72560036302818,
+          "seed": 227829650200610461547647676100013180071
+        },
+        "parent_counts": [
+          {
+            "readout": "86ded8a074355352",
+            "shots": 200000000000000,
+            "accepted": 135695785289525,
+            "failures": 39168052,
+            "discarded": 0,
+            "flagged": 64304214710475,
+            "per_billion": 288.6460468645342,
+            "seed": 6220535872180723825504715656828576728
+          },
+          {
+            "readout": "87fc836ea0c81165",
+            "shots": 200000000000000,
+            "accepted": 136047889556839,
+            "failures": 38299083,
+            "discarded": 0,
+            "flagged": 63952110443161,
+            "per_billion": 281.51177592504405,
+            "seed": 5474033863452422254723804406012118594
+          },
+          {
+            "readout": "66f9f08e18fc7943",
+            "shots": 200000000000000,
+            "accepted": 135691757649995,
+            "failures": 37109836,
+            "discarded": 0,
+            "flagged": 64308242350005,
+            "per_billion": 273.4862945450347,
+            "seed": 273299456437759686100973293803519515754
+          },
+          {
+            "readout": "59fbadb408504a55",
+            "shots": 200000000000000,
+            "accepted": 135582797121572,
+            "failures": 43860400,
+            "discarded": 0,
+            "flagged": 64417202878428,
+            "per_billion": 323.4953174824386,
+            "seed": 271782531256738656527370277270419601338
+          },
+          {
+            "readout": "c7b5b63bb4e5917d",
+            "shots": 200000000000000,
+            "accepted": 136422335548803,
+            "failures": 42580811,
+            "discarded": 0,
+            "flagged": 63577664451197,
+            "per_billion": 312.1249231564971,
+            "seed": 499952534074814694259228241299876867
+          }
+        ]
+      },
+      "basis_no_idle": {
+        "baseline": 35.174894569185064,
+        "candidate": 35.17996179000222,
+        "gain": -0.014405788216897975,
+        "ci": [
+          -0.11389148715963415,
+          0.0
+        ],
+        "baseline_route": "sa_sequence_distance",
+        "route": "earliest_start_first",
+        "policy": "original",
+        "winner": "21514292ce6761b6",
+        "group": "deposited",
+        "winner_counts": {
+          "readout": "db481675c24c0e21",
+          "shots": 1000000000000000,
+          "accepted": 733008669933475,
+          "failures": 25787217,
+          "discarded": 0,
+          "flagged": 266991330066525,
+          "per_billion": 35.17996179000222,
+          "seed": 301746606271279361383347789776276577900
+        },
+        "parent_counts": [
+          {
+            "readout": "a3f7923f76597b34",
+            "shots": 1000000000000000,
+            "accepted": 733008668002184,
+            "failures": 25791363,
+            "discarded": 0,
+            "flagged": 266991331997816,
+            "per_billion": 35.18561802317344,
+            "seed": 294314603317318678532884300934170003817
+          },
+          {
+            "readout": "48ebb876b540d53f",
+            "shots": 1000000000000000,
+            "accepted": 733008677247700,
+            "failures": 25786682,
+            "discarded": 0,
+            "flagged": 266991322752300,
+            "per_billion": 35.17923157038713,
+            "seed": 62197030107660755865395461468828597771
+          },
+          {
+            "readout": "db481675c24c0e21",
+            "shots": 1000000000000000,
+            "accepted": 733008669933475,
+            "failures": 25787217,
+            "discarded": 0,
+            "flagged": 266991330066525,
+            "per_billion": 35.17996179000222,
+            "seed": 301746606271279361383347789776276577900
+          },
+          {
+            "readout": "6efd0f41a5462401",
+            "shots": 1000000000000000,
+            "accepted": 733008637813556,
+            "failures": 25788534,
+            "discarded": 0,
+            "flagged": 266991362186444,
+            "per_billion": 35.18176003617494,
+            "seed": 143088121615916339622169691939146691349
+          },
+          {
+            "readout": "34798122132ac48e",
+            "shots": 1000000000000000,
+            "accepted": 733008650510288,
+            "failures": 25783502,
+            "discarded": 0,
+            "flagged": 266991349489712,
+            "per_billion": 35.174894569185064,
+            "seed": 23641491030675955365372565939897128475
+          }
+        ]
+      },
+      "old_memory_gain_pct": 48.46483602065865,
+      "old_memory_ft_pass": true,
+      "old_gate_gain_pct": 0.004211513132401645
+    },
+    {
+      "code": "31_1_7",
+      "reference": "deposited",
+      "timing_memory": {
+        "baseline": 123.58120591704224,
+        "candidate": 98.3491468076306,
+        "gain": 20.417391885906543,
+        "ci": [
+          20.09709609234136,
+          20.736403753727384
+        ],
+        "baseline_route": "joint_resource",
+        "route": "joint_resource",
+        "policy": "ancillas-first",
+        "winner": "4ddbc3ca9fbce50c",
+        "group": "deposited",
+        "winner_counts": {
+          "readout": "1a69d6e07487731f",
+          "shots": 20000000000000,
+          "accepted": 14483277651469,
+          "failures": 1424418,
+          "discarded": 0,
+          "flagged": 5516722348531,
+          "per_billion": 98.3491468076306,
+          "seed": 214713047273179153628904266161503093275
+        },
+        "parent_counts": [
+          {
+            "readout": "c4bfe6c1f1722cdf",
+            "shots": 20000000000000,
+            "accepted": 14349779052896,
+            "failures": 1773363,
+            "discarded": 0,
+            "flagged": 5650220947104,
+            "per_billion": 123.58120591704224,
+            "seed": 282877901808870017218958911702891843235
+          },
+          {
+            "readout": "3fb084bdbe6442a5",
+            "shots": 20000000000000,
+            "accepted": 14295640222866,
+            "failures": 1866717,
+            "discarded": 0,
+            "flagged": 5704359777134,
+            "per_billion": 130.57946135313128,
+            "seed": 15256407437267340773118285189073460693
+          },
+          {
+            "readout": "dfe254e9d668ce8a",
+            "shots": 20000000000000,
+            "accepted": 14378616024142,
+            "failures": 1901439,
+            "discarded": 0,
+            "flagged": 5621383975858,
+            "per_billion": 132.24075229545346,
+            "seed": 305623953894399404574888854939363184134
+          },
+          {
+            "readout": "bd780257d22e6115",
+            "shots": 20000000000000,
+            "accepted": 14425462350501,
+            "failures": 1873709,
+            "discarded": 0,
+            "flagged": 5574537649499,
+            "per_billion": 129.88900837101596,
+            "seed": 59881249405036150404455758871224325936
+          },
+          {
+            "readout": "f3aee1bdfd4148b7",
+            "shots": 20000000000000,
+            "accepted": 14355358207510,
+            "failures": 1902726,
+            "discarded": 0,
+            "flagged": 5644641792490,
+            "per_billion": 132.54465492923677,
+            "seed": 140805208150537559496801474125577610698
+          }
+        ]
+      },
+      "timing_no_idle_gain_pct": 0,
+      "basis_memory": {
+        "baseline": 123.56635029989994,
+        "candidate": 83.9338803803284,
+        "gain": 32.07383711130265,
+        "ci": [
+          31.983669603515917,
+          32.16388508633287
+        ],
+        "baseline_route": "joint_resource",
+        "route": "earliest_start_first",
+        "policy": "original",
+        "winner": "052e4a00b4439151",
+        "group": "pivot-cnot-3",
+        "winner_counts": {
+          "readout": "fcf0f90d3127a58d",
+          "shots": 200000000000000,
+          "accepted": 145851400465802,
+          "failures": 12241874,
+          "discarded": 0,
+          "flagged": 54148599534198,
+          "per_billion": 83.9338803803284,
+          "seed": 323488812480190846733679496207538522330
+        },
+        "parent_counts": [
+          {
+            "readout": "c4bfe6c1f1722cdf",
+            "shots": 200000000000000,
+            "accepted": 143497804677123,
+            "failures": 17731500,
+            "discarded": 0,
+            "flagged": 56502195322877,
+            "per_billion": 123.56635029989994,
+            "seed": 224625687055294289094626250139301277851
+          },
+          {
+            "readout": "3fb084bdbe6442a5",
+            "shots": 200000000000000,
+            "accepted": 142956406653509,
+            "failures": 18659552,
+            "discarded": 0,
+            "flagged": 57043593346491,
+            "per_billion": 130.52616833903878,
+            "seed": 333216439113108371777789699609289195842
+          },
+          {
+            "readout": "dfe254e9d668ce8a",
+            "shots": 200000000000000,
+            "accepted": 143786212413819,
+            "failures": 19007869,
+            "discarded": 0,
+            "flagged": 56213787586181,
+            "per_billion": 132.19535225877604,
+            "seed": 307280534862402229498480070147188208293
+          },
+          {
+            "readout": "bd780257d22e6115",
+            "shots": 200000000000000,
+            "accepted": 144254657327353,
+            "failures": 18733187,
+            "discarded": 0,
+            "flagged": 55745342672647,
+            "per_billion": 129.86192159806188,
+            "seed": 126851743755251869918894298441773759676
+          },
+          {
+            "readout": "f3aee1bdfd4148b7",
+            "shots": 200000000000000,
+            "accepted": 143553583265621,
+            "failures": 19032215,
+            "discarded": 0,
+            "flagged": 56446416734379,
+            "per_billion": 132.57917055810574,
+            "seed": 292036024505613072128428822619945292731
+          }
+        ]
+      },
+      "basis_no_idle": {
+        "baseline": 15.714000456007865,
+        "candidate": 15.38033405505164,
+        "gain": 2.1233701875619904,
+        "ci": [
+          1.9800263349591951,
+          2.266504414929138
+        ],
+        "baseline_route": "earliest_start_first",
+        "route": "sa_sequence_distance",
+        "policy": "original",
+        "winner": "2b372cb04c329300",
+        "group": "pivot-cnot-3",
+        "winner_counts": {
+          "readout": "6680876a2b9f6981",
+          "shots": 1000000000000000,
+          "accepted": 765546961324467,
+          "failures": 11774368,
+          "discarded": 0,
+          "flagged": 234453038675533,
+          "per_billion": 15.38033405505164,
+          "seed": 131909565319478578236161668788501919397
+        },
+        "parent_counts": [
+          {
+            "readout": "216e0f926e560df5",
+            "shots": 1000000000000000,
+            "accepted": 765546964003411,
+            "failures": 12163276,
+            "discarded": 0,
+            "flagged": 234453035996589,
+            "per_billion": 15.888347249648037,
+            "seed": 120138831419958899263060105314138645350
+          },
+          {
+            "readout": "594d07c2320aca34",
+            "shots": 1000000000000000,
+            "accepted": 765546934174303,
+            "failures": 12151330,
+            "discarded": 0,
+            "flagged": 234453065825697,
+            "per_billion": 15.872743338860179,
+            "seed": 14941348093970732505955280418117770041
+          },
+          {
+            "readout": "4d3392975631215d",
+            "shots": 1000000000000000,
+            "accepted": 765546942274696,
+            "failures": 12029805,
+            "discarded": 0,
+            "flagged": 234453057725304,
+            "per_billion": 15.714000456007865,
+            "seed": 287692026536501241071912480232905714986
+          },
+          {
+            "readout": "6497af65edbaca7c",
+            "shots": 1000000000000000,
+            "accepted": 765546960120412,
+            "failures": 12249245,
+            "discarded": 0,
+            "flagged": 234453039879588,
+            "per_billion": 16.000644817495363,
+            "seed": 287899880147046710620311307480111011607
+          },
+          {
+            "readout": "08d6fa3667b2977b",
+            "shots": 1000000000000000,
+            "accepted": 765546956175180,
+            "failures": 12510790,
+            "discarded": 0,
+            "flagged": 234453043824820,
+            "per_billion": 16.34228952134604,
+            "seed": 41275164661374166694182850412596612095
+          }
+        ]
+      },
+      "old_memory_gain_pct": 33.43912674081135,
+      "old_memory_ft_pass": true,
+      "old_gate_gain_pct": 7.685358629515648
+    },
+    {
+      "code": "41_1_9",
+      "reference": "catalog",
+      "timing_memory": {
+        "baseline": 97.57320308996043,
+        "candidate": 97.57320308996043,
+        "gain": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "baseline_route": "critical_path_first",
+        "route": "critical_path_first",
+        "policy": "original",
+        "winner": "726f9b155602f75f",
+        "group": "catalog",
+        "winner_counts": {
+          "readout": "bb332bd63336d9ac",
+          "shots": 20000000000000,
+          "accepted": 5224088006315,
+          "failures": 509731,
+          "discarded": 0,
+          "flagged": 14775911993685,
+          "per_billion": 97.57320308996043,
+          "seed": 336816660513496835700064319636280649850
+        },
+        "parent_counts": [
+          {
+            "readout": "277662908c278a87",
+            "shots": 20000000000000,
+            "accepted": 5212953248413,
+            "failures": 776989,
+            "discarded": 0,
+            "flagged": 14787046751587,
+            "per_billion": 149.0496774043661,
+            "seed": 73674814408482007892606735666882709941
+          },
+          {
+            "readout": "bb332bd63336d9ac",
+            "shots": 20000000000000,
+            "accepted": 5224088006315,
+            "failures": 509731,
+            "discarded": 0,
+            "flagged": 14775911993685,
+            "per_billion": 97.57320308996043,
+            "seed": 336816660513496835700064319636280649850
+          },
+          {
+            "readout": "cdf83f40379d3c74",
+            "shots": 20000000000000,
+            "accepted": 5092344934026,
+            "failures": 2241371,
+            "discarded": 0,
+            "flagged": 14907655065974,
+            "per_billion": 440.1451647596809,
+            "seed": 91841364580187248486318161995331621143
+          },
+          {
+            "readout": "d27c29dc59812d1d",
+            "shots": 20000000000000,
+            "accepted": 5162180922424,
+            "failures": 2213651,
+            "discarded": 0,
+            "flagged": 14837819077576,
+            "per_billion": 428.8208866109517,
+            "seed": 265977882263236753423483583357036300036
+          },
+          {
+            "readout": "5b336524798e8471",
+            "shots": 20000000000000,
+            "accepted": 5017132776766,
+            "failures": 1939707,
+            "discarded": 0,
+            "flagged": 14982867223234,
+            "per_billion": 386.6166366939003,
+            "seed": 185666137024488179180810235411958332032
+          }
+        ]
+      },
+      "timing_no_idle_gain_pct": 0
+    },
+    {
+      "code": "42_2_9",
+      "reference": "catalog",
+      "timing_memory": {
+        "baseline": 204.27114811116098,
+        "candidate": 201.2785908769174,
+        "gain": 1.4649926149213566,
+        "ci": [
+          1.0163263715848636,
+          1.9116251754238034
+        ],
+        "baseline_route": "joint_resource",
+        "route": "joint_resource",
+        "policy": "ancillas-first",
+        "winner": "344d24623b8f7bf4",
+        "group": "catalog",
+        "winner_counts": {
+          "readout": "1b1ec1ed1b40aadb",
+          "shots": 20000000000000,
+          "accepted": 6072732299420,
+          "failures": 1222311,
+          "discarded": 0,
+          "flagged": 13927267700580,
+          "per_billion": 201.2785908769174,
+          "seed": 50426451289612183198492056959004893514
+        },
+        "parent_counts": [
+          {
+            "readout": "3cc5177afd123f92",
+            "shots": 20000000000000,
+            "accepted": 6108699204652,
+            "failures": 1247831,
+            "discarded": 0,
+            "flagged": 13891300795348,
+            "per_billion": 204.27114811116098,
+            "seed": 292291121332892239728506996549027459350
+          },
+          {
+            "readout": "6486e3c77d6f9a82",
+            "shots": 20000000000000,
+            "accepted": 6000441877502,
+            "failures": 1524367,
+            "discarded": 0,
+            "flagged": 13999558122498,
+            "per_billion": 254.04245739225425,
+            "seed": 208253541979226267222912824908323295695
+          },
+          {
+            "readout": "32fcd18e37872f7f",
+            "shots": 20000000000000,
+            "accepted": 5932215487969,
+            "failures": 4277035,
+            "discarded": 0,
+            "flagged": 14067784512031,
+            "per_billion": 720.984429624002,
+            "seed": 282092027894555375808971700185823012818
+          },
+          {
+            "readout": "c2fb965d05d7e01c",
+            "shots": 20000000000000,
+            "accepted": 5993943176706,
+            "failures": 9642098,
+            "discarded": 0,
+            "flagged": 14006056823294,
+            "per_billion": 1608.6402082474965,
+            "seed": 301254787960975636067122015204138950416
+          },
+          {
+            "readout": "5c74139c6b69518b",
+            "shots": 20000000000000,
+            "accepted": 5847702187914,
+            "failures": 5956447,
+            "discarded": 0,
+            "flagged": 14152297812086,
+            "per_billion": 1018.5961611230396,
+            "seed": 45530648822834844176619560546120327754
+          }
+        ]
+      },
+      "timing_no_idle_gain_pct": 0
+    },
+    {
+      "code": "49_1_9",
+      "reference": "deposited",
+      "timing_memory": {
+        "baseline": 19.309641791435922,
+        "candidate": 14.844006912636596,
+        "gain": 23.126451163790584,
+        "ci": [
+          22.14987709597649,
+          24.090774808941863
+        ],
+        "baseline_route": "sa_sequence_distance",
+        "route": "sa_sequence_distance",
+        "policy": "ancillas-first",
+        "winner": "83bb5ea89e002cd2",
+        "group": "deposited",
+        "winner_counts": {
+          "readout": "9d4234f44f2a697c",
+          "shots": 20000000000000,
+          "accepted": 9666123227001,
+          "failures": 143484,
+          "discarded": 0,
+          "flagged": 10333876772999,
+          "per_billion": 14.844006912636596,
+          "seed": 44274846105254470051759239257570493424
+        },
+        "parent_counts": [
+          {
+            "readout": "685cc86bddb1e53f",
+            "shots": 20000000000000,
+            "accepted": 9688440510769,
+            "failures": 312408,
+            "discarded": 0,
+            "flagged": 10311559489231,
+            "per_billion": 32.24543719422635,
+            "seed": 207834886793955883487011919310506318442
+          },
+          {
+            "readout": "88a2444c95b9554a",
+            "shots": 20000000000000,
+            "accepted": 9268170205396,
+            "failures": 236873,
+            "discarded": 0,
+            "flagged": 10731829794604,
+            "per_billion": 25.557687736689463,
+            "seed": 28831880590842471811015864330639316179
+          },
+          {
+            "readout": "d935ffd6f5d23d48",
+            "shots": 20000000000000,
+            "accepted": 9458263317842,
+            "failures": 183188,
+            "discarded": 0,
+            "flagged": 10541736682158,
+            "per_billion": 19.368037645392626,
+            "seed": 273766724846292120392843811339305850492
+          },
+          {
+            "readout": "14e4bc9f646576cb",
+            "shots": 20000000000000,
+            "accepted": 9821303866585,
+            "failures": 398233,
+            "discarded": 0,
+            "flagged": 10178696133415,
+            "per_billion": 40.54787484530514,
+            "seed": 245727680810836234588655702258208247567
+          },
+          {
+            "readout": "2e5742875f1f36f8",
+            "shots": 20000000000000,
+            "accepted": 9356517430589,
+            "failures": 180671,
+            "discarded": 0,
+            "flagged": 10643482569411,
+            "per_billion": 19.309641791435922,
+            "seed": 59901140699621904693887820640260373883
+          }
+        ]
+      },
+      "timing_no_idle_gain_pct": 0
+    },
+    {
+      "code": "81_1_9",
+      "reference": "deposited",
+      "timing_memory": {
+        "baseline": 24.663221572196903,
+        "candidate": 21.17856898043443,
+        "gain": 14.128943299486696,
+        "ci": [
+          13.09747762759218,
+          15.148166272282825
+        ],
+        "baseline_route": "active_spider_first",
+        "route": "active_spider_first",
+        "policy": "critical-path",
+        "winner": "b262d064588e1af0",
+        "group": "deposited",
+        "winner_counts": {
+          "readout": "6feb8ca931be75a1",
+          "shots": 20000000000000,
+          "accepted": 8027454553566,
+          "failures": 170010,
+          "discarded": 0,
+          "flagged": 11972545446434,
+          "per_billion": 21.17856898043443,
+          "seed": 3590772743463394503520956218004062098
+        },
+        "parent_counts": [
+          {
+            "readout": "67ca472f85d206af",
+            "shots": 20000000000000,
+            "accepted": 7890165708549,
+            "failures": 285466,
+            "discarded": 0,
+            "flagged": 12109834291451,
+            "per_billion": 36.179975243193866,
+            "seed": 58463690900022963826722382811603248718
+          },
+          {
+            "readout": "2e08cfae74c3617f",
+            "shots": 20000000000000,
+            "accepted": 7895661040480,
+            "failures": 277700,
+            "discarded": 0,
+            "flagged": 12104338959520,
+            "per_billion": 35.171216010447914,
+            "seed": 13932061807948602283005301029710113110
+          },
+          {
+            "readout": "e5bd341c6e559ce4",
+            "shots": 20000000000000,
+            "accepted": 8090613219057,
+            "failures": 295764,
+            "discarded": 0,
+            "flagged": 11909386780943,
+            "per_billion": 36.556437935179495,
+            "seed": 215299701548418476780901913179319794810
+          },
+          {
+            "readout": "91530e84920b6d5f",
+            "shots": 20000000000000,
+            "accepted": 7642878260985,
+            "failures": 188498,
+            "discarded": 0,
+            "flagged": 12357121739015,
+            "per_billion": 24.663221572196903,
+            "seed": 88347518701410232908519489627795575607
+          },
+          {
+            "readout": "1df39f162bd093bd",
+            "shots": 20000000000000,
+            "accepted": 7856079990847,
+            "failures": 194755,
+            "discarded": 0,
+            "flagged": 12143920009153,
+            "per_billion": 24.790353487605284,
+            "seed": 508560659027163196253972359370684272
+          }
+        ]
+      },
+      "timing_no_idle_gain_pct": 0
+    }
+  ]
+}

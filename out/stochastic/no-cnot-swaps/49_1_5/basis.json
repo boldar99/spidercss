@@ -1,0 +1,4211 @@
+{
+  "gate_only": {
+    "screened": [
+      {
+        "route": "joint_resource",
+        "group": "deposited",
+        "policy": "original",
+        "circuit": "311e29c452312b40",
+        "parent": "311e29c452312b40",
+        "screen": {
+          "readout": "0ff36fa97c95f97e",
+          "shots": 300000000000,
+          "accepted": 193698472865,
+          "failures": 1991643,
+          "discarded": 0,
+          "flagged": 106301527135,
+          "per_billion": 10282.182252351027,
+          "seed": 65652121245499429410335002376737438912
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "deposited",
+        "policy": "original",
+        "circuit": "71043a01d87e141f",
+        "parent": "71043a01d87e141f",
+        "screen": {
+          "readout": "4d3594e1d7417412",
+          "shots": 300000000000,
+          "accepted": 193697981084,
+          "failures": 1988206,
+          "discarded": 0,
+          "flagged": 106302018916,
+          "per_billion": 10264.464238983395,
+          "seed": 244198517649217593399066936389355425678
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "deposited",
+        "policy": "original",
+        "circuit": "26993fc320d1c6d0",
+        "parent": "26993fc320d1c6d0",
+        "screen": {
+          "readout": "c41aebcf223b38d4",
+          "shots": 300000000000,
+          "accepted": 193698046798,
+          "failures": 1989511,
+          "discarded": 0,
+          "flagged": 106301953202,
+          "per_billion": 10271.198047106702,
+          "seed": 429427147177309177852853214132528503
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "deposited",
+        "policy": "original",
+        "circuit": "f01312c7ca01f7f2",
+        "parent": "f01312c7ca01f7f2",
+        "screen": {
+          "readout": "ee6870dc8645cc1d",
+          "shots": 300000000000,
+          "accepted": 193698844358,
+          "failures": 2000805,
+          "discarded": 0,
+          "flagged": 106301155642,
+          "per_billion": 10329.462762834311,
+          "seed": 108665959794745608867537147646019285218
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "deposited",
+        "policy": "original",
+        "circuit": "2f6b01daf6f08c5f",
+        "parent": "2f6b01daf6f08c5f",
+        "screen": {
+          "readout": "9b5d0a58a6b09d8a",
+          "shots": 300000000000,
+          "accepted": 193698439559,
+          "failures": 1978854,
+          "discarded": 0,
+          "flagged": 106301560441,
+          "per_billion": 10216.15870786221,
+          "seed": 175660928256114139162049451309052447548
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "native-cnot",
+        "policy": "original",
+        "circuit": "adb7c4c626188972",
+        "parent": "adb7c4c626188972",
+        "screen": {
+          "readout": "4dcf72e4a78c8a44",
+          "shots": 300000000000,
+          "accepted": 193698379678,
+          "failures": 1992766,
+          "discarded": 0,
+          "flagged": 106301620322,
+          "per_billion": 10287.98487273219,
+          "seed": 191632342138732893483226029620381885889
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "native-cnot",
+        "policy": "original",
+        "circuit": "cc561499a9a6ffe9",
+        "parent": "cc561499a9a6ffe9",
+        "screen": {
+          "readout": "7c201a93a0a624c4",
+          "shots": 300000000000,
+          "accepted": 193698677559,
+          "failures": 1991451,
+          "discarded": 0,
+          "flagged": 106301322441,
+          "per_billion": 10281.180156190847,
+          "seed": 72940040596327096516456703543596841993
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "native-cnot",
+        "policy": "original",
+        "circuit": "90e66da64ba9bf6b",
+        "parent": "90e66da64ba9bf6b",
+        "screen": {
+          "readout": "7b1ea97ee6447ae8",
+          "shots": 300000000000,
+          "accepted": 193698483616,
+          "failures": 1971127,
+          "discarded": 0,
+          "flagged": 106301516384,
+          "per_billion": 10176.26448696256,
+          "seed": 7563895644938328133502458609448381312
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "native-cnot",
+        "policy": "original",
+        "circuit": "fa1ff193f1b2644b",
+        "parent": "fa1ff193f1b2644b",
+        "screen": {
+          "readout": "2fba742d32b518b5",
+          "shots": 300000000000,
+          "accepted": 193698758267,
+          "failures": 2009247,
+          "discarded": 0,
+          "flagged": 106301241733,
+          "per_billion": 10373.050493335613,
+          "seed": 95395103893709688486389784787775451189
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "native-cnot",
+        "policy": "original",
+        "circuit": "7f2399a065a64013",
+        "parent": "7f2399a065a64013",
+        "screen": {
+          "readout": "178da62c00a969ce",
+          "shots": 300000000000,
+          "accepted": 193698432964,
+          "failures": 1974738,
+          "discarded": 0,
+          "flagged": 106301567036,
+          "per_billion": 10194.909529118477,
+          "seed": 319232251383887871070104059115448004891
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-cnot-1",
+        "policy": "original",
+        "circuit": "a5b0c899808aa890",
+        "parent": "a5b0c899808aa890",
+        "screen": {
+          "readout": "567c68756687e05d",
+          "shots": 300000000000,
+          "accepted": 193698430518,
+          "failures": 1988548,
+          "discarded": 0,
+          "flagged": 106301569482,
+          "per_billion": 10266.20605382349,
+          "seed": 248486072372189701784993598825888074564
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-cnot-1",
+        "policy": "original",
+        "circuit": "5e79a7e9de576ca0",
+        "parent": "5e79a7e9de576ca0",
+        "screen": {
+          "readout": "1a9397c09da2cb04",
+          "shots": 300000000000,
+          "accepted": 193699158494,
+          "failures": 1987565,
+          "discarded": 0,
+          "flagged": 106300841506,
+          "per_billion": 10261.092590454215,
+          "seed": 97470213857597605611860995059073333739
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-cnot-1",
+        "policy": "original",
+        "circuit": "b80e65e2215e7571",
+        "parent": "b80e65e2215e7571",
+        "screen": {
+          "readout": "8d4a469253ef56d7",
+          "shots": 300000000000,
+          "accepted": 193698765334,
+          "failures": 1992374,
+          "discarded": 0,
+          "flagged": 106301234666,
+          "per_billion": 10285.940628297221,
+          "seed": 199067651180012166620697528038367614341
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-cnot-1",
+        "policy": "original",
+        "circuit": "3907c837767e7968",
+        "parent": "3907c837767e7968",
+        "screen": {
+          "readout": "546617371b8fef13",
+          "shots": 300000000000,
+          "accepted": 193698382737,
+          "failures": 1996527,
+          "discarded": 0,
+          "flagged": 106301617263,
+          "per_billion": 10307.401496019957,
+          "seed": 227510049361708903881181807320121995487
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-cnot-1",
+        "policy": "original",
+        "circuit": "9c55813a316184cb",
+        "parent": "9c55813a316184cb",
+        "screen": {
+          "readout": "57465097bb6b59fc",
+          "shots": 300000000000,
+          "accepted": 193698418139,
+          "failures": 1988880,
+          "discarded": 0,
+          "flagged": 106301581861,
+          "per_billion": 10267.920714627411,
+          "seed": 692046697195336145456091297415555988
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-cnot-2",
+        "policy": "original",
+        "circuit": "71249ee70c25db37",
+        "parent": "71249ee70c25db37",
+        "screen": {
+          "readout": "6b8b2cfd42a066d3",
+          "shots": 300000000000,
+          "accepted": 193698440056,
+          "failures": 1989220,
+          "discarded": 0,
+          "flagged": 106301559944,
+          "per_billion": 10269.674858635404,
+          "seed": 236231656559596253598729441779132588596
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-cnot-2",
+        "policy": "original",
+        "circuit": "0af0e82fa8ef4a0b",
+        "parent": "0af0e82fa8ef4a0b",
+        "screen": {
+          "readout": "66fbb8d23c20a7ed",
+          "shots": 300000000000,
+          "accepted": 193698562818,
+          "failures": 1988865,
+          "discarded": 0,
+          "flagged": 106301437182,
+          "per_billion": 10267.835605309814,
+          "seed": 202075521094635330548220964971108396573
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-cnot-2",
+        "policy": "original",
+        "circuit": "65af039ba1e91563",
+        "parent": "65af039ba1e91563",
+        "screen": {
+          "readout": "12eced3a2776f49f",
+          "shots": 300000000000,
+          "accepted": 193698720684,
+          "failures": 1984897,
+          "discarded": 0,
+          "flagged": 106301279316,
+          "per_billion": 10247.341815117923,
+          "seed": 96628482896255537483210032675276785472
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-cnot-2",
+        "policy": "original",
+        "circuit": "ad88c8b2383bd4da",
+        "parent": "ad88c8b2383bd4da",
+        "screen": {
+          "readout": "e49d811642c836ff",
+          "shots": 300000000000,
+          "accepted": 193698837304,
+          "failures": 1999467,
+          "discarded": 0,
+          "flagged": 106301162696,
+          "per_billion": 10322.555508487349,
+          "seed": 1335173335414649044890058348860108878
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-cnot-2",
+        "policy": "original",
+        "circuit": "d8f64c902271aaf9",
+        "parent": "d8f64c902271aaf9",
+        "screen": {
+          "readout": "8375e6838b755942",
+          "shots": 300000000000,
+          "accepted": 193698558012,
+          "failures": 1982681,
+          "discarded": 0,
+          "flagged": 106301441988,
+          "per_billion": 10235.909964167979,
+          "seed": 235164605132422243790852009043053169640
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-cnot-3",
+        "policy": "original",
+        "circuit": "f662ecb143dcc96b",
+        "parent": "f662ecb143dcc96b",
+        "screen": {
+          "readout": "b430e8d0655bed9c",
+          "shots": 300000000000,
+          "accepted": 193699000179,
+          "failures": 1989389,
+          "discarded": 0,
+          "flagged": 106300999821,
+          "per_billion": 10270.51764935068,
+          "seed": 127938011691180262104295823187834757261
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-cnot-3",
+        "policy": "original",
+        "circuit": "221ae2d10606371c",
+        "parent": "221ae2d10606371c",
+        "screen": {
+          "readout": "83de910b5638aa33",
+          "shots": 300000000000,
+          "accepted": 193698516117,
+          "failures": 1986837,
+          "discarded": 0,
+          "flagged": 106301483883,
+          "per_billion": 10257.368202035621,
+          "seed": 53201870030905506211230853460951311344
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-cnot-3",
+        "policy": "original",
+        "circuit": "3a508acbf870543b",
+        "parent": "3a508acbf870543b",
+        "screen": {
+          "readout": "d144a3f64520ded5",
+          "shots": 300000000000,
+          "accepted": 193698407701,
+          "failures": 1980892,
+          "discarded": 0,
+          "flagged": 106301592299,
+          "per_billion": 10226.681899511419,
+          "seed": 256464130529974352605124611032493312132
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-cnot-3",
+        "policy": "original",
+        "circuit": "0bc80935f9ac0594",
+        "parent": "0bc80935f9ac0594",
+        "screen": {
+          "readout": "83bc0cdfbfff1684",
+          "shots": 300000000000,
+          "accepted": 193698843471,
+          "failures": 2013215,
+          "discarded": 0,
+          "flagged": 106301156529,
+          "per_billion": 10393.531339289655,
+          "seed": 286869676255768695505911435638348370564
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-cnot-3",
+        "policy": "original",
+        "circuit": "d6084c2371f11f80",
+        "parent": "d6084c2371f11f80",
+        "screen": {
+          "readout": "52285fdbd7385d93",
+          "shots": 300000000000,
+          "accepted": 193698436913,
+          "failures": 1975320,
+          "discarded": 0,
+          "flagged": 106301563087,
+          "per_billion": 10197.913991878098,
+          "seed": 306015331523522838322244710278010892805
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "native-logicals",
+        "policy": "original",
+        "circuit": "f3a32ea3ff3dc446",
+        "parent": "f3a32ea3ff3dc446",
+        "screen": {
+          "readout": "920d74070115ef6e",
+          "shots": 300000000000,
+          "accepted": 188425471792,
+          "failures": 1745845,
+          "discarded": 0,
+          "flagged": 111574528208,
+          "per_billion": 9265.440512879339,
+          "seed": 257486435015339219910908553771083703557
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "native-logicals",
+        "policy": "original",
+        "circuit": "12e6718cbeacec5e",
+        "parent": "12e6718cbeacec5e",
+        "screen": {
+          "readout": "78e6c1860c73cf11",
+          "shots": 300000000000,
+          "accepted": 188425738108,
+          "failures": 1745768,
+          "discarded": 0,
+          "flagged": 111574261892,
+          "per_billion": 9265.018768292568,
+          "seed": 260005615398110815209151846613955010067
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "native-logicals",
+        "policy": "original",
+        "circuit": "b6617a2e1b017d8d",
+        "parent": "b6617a2e1b017d8d",
+        "screen": {
+          "readout": "00d7dc884d454ce6",
+          "shots": 300000000000,
+          "accepted": 188425690826,
+          "failures": 1737215,
+          "discarded": 0,
+          "flagged": 111574309174,
+          "per_billion": 9219.629193792982,
+          "seed": 115731237199833440886996119945244208458
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "native-logicals",
+        "policy": "original",
+        "circuit": "2eeafa342df01620",
+        "parent": "2eeafa342df01620",
+        "screen": {
+          "readout": "d50b51339c32cf94",
+          "shots": 300000000000,
+          "accepted": 188425430427,
+          "failures": 1745189,
+          "discarded": 0,
+          "flagged": 111574569573,
+          "per_billion": 9261.961063563143,
+          "seed": 37927863565727304564899856500992698089
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "native-logicals",
+        "policy": "original",
+        "circuit": "7e05f691b18ee6a7",
+        "parent": "7e05f691b18ee6a7",
+        "screen": {
+          "readout": "31ea5fad3ef74231",
+          "shots": 300000000000,
+          "accepted": 188425594947,
+          "failures": 1730242,
+          "discarded": 0,
+          "flagged": 111574405053,
+          "per_billion": 9182.627235364067,
+          "seed": 84384942030036237228928974914546751951
+        },
+        "tune": {
+          "readout": "31ea5fad3ef74231",
+          "shots": 1000000000000000,
+          "accepted": 628085133426841,
+          "failures": 5764697477,
+          "discarded": 0,
+          "flagged": 371914866573159,
+          "per_billion": 9178.210357484075,
+          "seed": 8399451664092351741191805335444476616
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-logicals-1",
+        "policy": "original",
+        "circuit": "63dbfa38609d2671",
+        "parent": "63dbfa38609d2671",
+        "screen": {
+          "readout": "7567c07462409726",
+          "shots": 300000000000,
+          "accepted": 193698912110,
+          "failures": 1980376,
+          "discarded": 0,
+          "flagged": 106301087890,
+          "per_billion": 10223.991340102937,
+          "seed": 87981843557025233374967039769686999243
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-logicals-1",
+        "policy": "original",
+        "circuit": "b67c6e11d6ca7d38",
+        "parent": "b67c6e11d6ca7d38",
+        "screen": {
+          "readout": "5fc756df450a28ee",
+          "shots": 300000000000,
+          "accepted": 193699097099,
+          "failures": 1980896,
+          "discarded": 0,
+          "flagged": 106300902901,
+          "per_billion": 10226.666152127493,
+          "seed": 150511753701183630001921552225477218319
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-logicals-1",
+        "policy": "original",
+        "circuit": "04028040e2203d4b",
+        "parent": "04028040e2203d4b",
+        "screen": {
+          "readout": "624ab6e47f81aa2f",
+          "shots": 300000000000,
+          "accepted": 193698551691,
+          "failures": 1992025,
+          "discarded": 0,
+          "flagged": 106301448309,
+          "per_billion": 10284.150204580788,
+          "seed": 253401041020376703313911535214120786761
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-logicals-1",
+        "policy": "original",
+        "circuit": "b3aabf17ee68378e",
+        "parent": "b3aabf17ee68378e",
+        "screen": {
+          "readout": "35de0f759adda6e8",
+          "shots": 300000000000,
+          "accepted": 193698166031,
+          "failures": 1996343,
+          "discarded": 0,
+          "flagged": 106301833969,
+          "per_billion": 10306.46309619937,
+          "seed": 153029980775954416489118266825556591016
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-logicals-1",
+        "policy": "original",
+        "circuit": "27e7f155fbdbc703",
+        "parent": "27e7f155fbdbc703",
+        "screen": {
+          "readout": "d7e5ffe483437faa",
+          "shots": 300000000000,
+          "accepted": 193698533373,
+          "failures": 1976562,
+          "discarded": 0,
+          "flagged": 106301466627,
+          "per_billion": 10204.320939249386,
+          "seed": 66718625322829367530192328244749232073
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-logicals-2",
+        "policy": "original",
+        "circuit": "e3f5c6cd605172a9",
+        "parent": "e3f5c6cd605172a9",
+        "screen": {
+          "readout": "f6622506077db057",
+          "shots": 300000000000,
+          "accepted": 193698735958,
+          "failures": 1967723,
+          "discarded": 0,
+          "flagged": 106301264042,
+          "per_billion": 10158.677547728883,
+          "seed": 152344732036166383710502551469267896902
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-logicals-2",
+        "policy": "original",
+        "circuit": "1b3e176aa9a2d9d6",
+        "parent": "1b3e176aa9a2d9d6",
+        "screen": {
+          "readout": "b95a523eb2da3c61",
+          "shots": 300000000000,
+          "accepted": 193698385390,
+          "failures": 1966493,
+          "discarded": 0,
+          "flagged": 106301614610,
+          "per_billion": 10152.345854822615,
+          "seed": 6943193815891733478678639112214786137
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-logicals-2",
+        "policy": "original",
+        "circuit": "5506b161ee53d8d5",
+        "parent": "5506b161ee53d8d5",
+        "screen": {
+          "readout": "5c1860fcf3b2e83d",
+          "shots": 300000000000,
+          "accepted": 193698581388,
+          "failures": 2001671,
+          "discarded": 0,
+          "flagged": 106301418612,
+          "per_billion": 10333.947650295013,
+          "seed": 33397872006476580661022915556442281267
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-logicals-2",
+        "policy": "original",
+        "circuit": "df829a252504b36a",
+        "parent": "df829a252504b36a",
+        "screen": {
+          "readout": "4506d3773ce2b50d",
+          "shots": 300000000000,
+          "accepted": 193698637809,
+          "failures": 1989846,
+          "discarded": 0,
+          "flagged": 106301362191,
+          "per_billion": 10272.896198486038,
+          "seed": 120150966747235704139502939528687863803
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-logicals-2",
+        "policy": "original",
+        "circuit": "41cc9527e6d152ef",
+        "parent": "41cc9527e6d152ef",
+        "screen": {
+          "readout": "af9201cd30200493",
+          "shots": 300000000000,
+          "accepted": 193698601283,
+          "failures": 2001797,
+          "discarded": 0,
+          "flagged": 106301398717,
+          "per_billion": 10334.597084030096,
+          "seed": 74880016477451696858695443251055879824
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-logicals-3",
+        "policy": "original",
+        "circuit": "7cca6db12adace75",
+        "parent": "7cca6db12adace75",
+        "screen": {
+          "readout": "27ce092d4d7e3100",
+          "shots": 300000000000,
+          "accepted": 193698249879,
+          "failures": 1994834,
+          "discarded": 0,
+          "flagged": 106301750121,
+          "per_billion": 10298.668166832374,
+          "seed": 13278412902490946525614854756842397511
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-logicals-3",
+        "policy": "original",
+        "circuit": "0646cd91828fd850",
+        "parent": "0646cd91828fd850",
+        "screen": {
+          "readout": "c2270d45bdc82955",
+          "shots": 300000000000,
+          "accepted": 193698396817,
+          "failures": 1996710,
+          "discarded": 0,
+          "flagged": 106301603183,
+          "per_billion": 10308.345514529101,
+          "seed": 97757062712462848894901071063113080298
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-logicals-3",
+        "policy": "original",
+        "circuit": "09a0dc2b3a1aeb03",
+        "parent": "09a0dc2b3a1aeb03",
+        "screen": {
+          "readout": "f9685f87a1eba301",
+          "shots": 300000000000,
+          "accepted": 193698319718,
+          "failures": 1989745,
+          "discarded": 0,
+          "flagged": 106301680282,
+          "per_billion": 10272.391639208923,
+          "seed": 69141935817453019310486919292891806043
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-logicals-3",
+        "policy": "original",
+        "circuit": "24828e0848556130",
+        "parent": "24828e0848556130",
+        "screen": {
+          "readout": "a5a791f1f635cda3",
+          "shots": 300000000000,
+          "accepted": 193698339164,
+          "failures": 1981805,
+          "discarded": 0,
+          "flagged": 106301660836,
+          "per_billion": 10231.399032916077,
+          "seed": 239580733995420297068101523659821568688
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-logicals-3",
+        "policy": "original",
+        "circuit": "b5d362ac941a42bc",
+        "parent": "b5d362ac941a42bc",
+        "screen": {
+          "readout": "792b25d3cde624bd",
+          "shots": 300000000000,
+          "accepted": 193698801576,
+          "failures": 1990908,
+          "discarded": 0,
+          "flagged": 106301198424,
+          "per_billion": 10278.370252171353,
+          "seed": 191237486419821098754398106631916205874
+        }
+      }
+    ],
+    "holdout": [
+      {
+        "route": "joint_resource",
+        "circuit": "311e29c452312b40",
+        "result": {
+          "readout": "0ff36fa97c95f97e",
+          "shots": 1000000000000000,
+          "accepted": 645661984511274,
+          "failures": 6635746616,
+          "discarded": 0,
+          "flagged": 354338015488726,
+          "per_billion": 10277.43118719131,
+          "seed": 254592421356952263904955047076354157030
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "circuit": "71043a01d87e141f",
+        "result": {
+          "readout": "4d3594e1d7417412",
+          "shots": 1000000000000000,
+          "accepted": 645661973745629,
+          "failures": 6635994204,
+          "discarded": 0,
+          "flagged": 354338026254371,
+          "per_billion": 10277.814822364586,
+          "seed": 127007275557912743274349890715916524148
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "circuit": "26993fc320d1c6d0",
+        "result": {
+          "readout": "c41aebcf223b38d4",
+          "shots": 1000000000000000,
+          "accepted": 645661951741977,
+          "failures": 6625895600,
+          "discarded": 0,
+          "flagged": 354338048258023,
+          "per_billion": 10262.174474000718,
+          "seed": 258394067005374144507225412404292702344
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "circuit": "f01312c7ca01f7f2",
+        "result": {
+          "readout": "ee6870dc8645cc1d",
+          "shots": 1000000000000000,
+          "accepted": 645661975906227,
+          "failures": 6678821795,
+          "discarded": 0,
+          "flagged": 354338024093773,
+          "per_billion": 10344.146076785544,
+          "seed": 254556631357580754982890820536656351174
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "circuit": "2f6b01daf6f08c5f",
+        "result": {
+          "readout": "9b5d0a58a6b09d8a",
+          "shots": 1000000000000000,
+          "accepted": 645661976099475,
+          "failures": 6594872147,
+          "discarded": 0,
+          "flagged": 354338023900525,
+          "per_billion": 10214.125023809596,
+          "seed": 49960823713698109267377488345048216496
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "native-logicals",
+        "policy": "original",
+        "circuit": "7e05f691b18ee6a7",
+        "parent": "7e05f691b18ee6a7",
+        "screen": {
+          "readout": "31ea5fad3ef74231",
+          "shots": 300000000000,
+          "accepted": 188425594947,
+          "failures": 1730242,
+          "discarded": 0,
+          "flagged": 111574405053,
+          "per_billion": 9182.627235364067,
+          "seed": 84384942030036237228928974914546751951
+        },
+        "tune": {
+          "readout": "31ea5fad3ef74231",
+          "shots": 1000000000000000,
+          "accepted": 628085133426841,
+          "failures": 5764697477,
+          "discarded": 0,
+          "flagged": 371914866573159,
+          "per_billion": 9178.210357484075,
+          "seed": 8399451664092351741191805335444476616
+        },
+        "result": {
+          "readout": "31ea5fad3ef74231",
+          "shots": 1000000000000000,
+          "accepted": 628085155128804,
+          "failures": 5764565588,
+          "discarded": 0,
+          "flagged": 371914844871196,
+          "per_billion": 9178.000054495535,
+          "seed": 200095090479971761000396526488823350724
+        }
+      }
+    ],
+    "comparison": {
+      "baseline": 10214.125023809596,
+      "candidate": 9178.000054495535,
+      "gain": 10.144040403840826,
+      "ci": [
+        10.138256441844728,
+        10.14982399355151
+      ]
+    }
+  },
+  "memory": {
+    "screened": [
+      {
+        "route": "joint_resource",
+        "group": "deposited",
+        "policy": "original",
+        "circuit": "311e29c452312b40",
+        "parent": "311e29c452312b40",
+        "screen": {
+          "readout": "e00f37e5ebddf907",
+          "shots": 300000000000,
+          "accepted": 162868289441,
+          "failures": 16211301,
+          "discarded": 0,
+          "flagged": 137131710559,
+          "per_billion": 99536.26366213319,
+          "seed": 190955169289573689063684616570309007257
+        },
+        "tune": {
+          "readout": "e00f37e5ebddf907",
+          "shots": 20000000000000,
+          "accepted": 10857882886750,
+          "failures": 1080569452,
+          "discarded": 0,
+          "flagged": 9142117113250,
+          "per_billion": 99519.35043604416,
+          "seed": 291023503018377168260034604086420928545
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "deposited",
+        "policy": "critical-path",
+        "circuit": "3994f173f467161f",
+        "parent": "311e29c452312b40",
+        "screen": {
+          "readout": "49e14b904ed197c6",
+          "shots": 300000000000,
+          "accepted": 165736907441,
+          "failures": 15949904,
+          "discarded": 0,
+          "flagged": 134263092559,
+          "per_billion": 96236.28343420093,
+          "seed": 32466898643986447772748714556487959079
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "deposited",
+        "policy": "ancillas-first",
+        "circuit": "57ccf670df1677af",
+        "parent": "311e29c452312b40",
+        "screen": {
+          "readout": "ac42d9a9929881cc",
+          "shots": 300000000000,
+          "accepted": 164230007744,
+          "failures": 15410947,
+          "discarded": 0,
+          "flagged": 135769992256,
+          "per_billion": 93837.58310492453,
+          "seed": 139060994562328202526172803969858746257
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "deposited",
+        "policy": "reverse-ready",
+        "circuit": "85ee4b44d44ab3eb",
+        "parent": "311e29c452312b40",
+        "screen": {
+          "readout": "929a3c864083137b",
+          "shots": 300000000000,
+          "accepted": 162999609471,
+          "failures": 17284837,
+          "discarded": 0,
+          "flagged": 137000390529,
+          "per_billion": 106042.19885002376,
+          "seed": 236595540612108840492642244810832727629
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "deposited",
+        "policy": "original",
+        "circuit": "71043a01d87e141f",
+        "parent": "71043a01d87e141f",
+        "screen": {
+          "readout": "644c27793d94d34f",
+          "shots": 300000000000,
+          "accepted": 164635504447,
+          "failures": 19970791,
+          "discarded": 0,
+          "flagged": 135364495553,
+          "per_billion": 121303.06319454357,
+          "seed": 142331602229112950543267802092340356088
+        },
+        "tune": {
+          "readout": "644c27793d94d34f",
+          "shots": 20000000000000,
+          "accepted": 10975673681049,
+          "failures": 1331127758,
+          "discarded": 0,
+          "flagged": 9024326318951,
+          "per_billion": 121279.8226953826,
+          "seed": 220812430283629174497940103623470174669
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "deposited",
+        "policy": "critical-path",
+        "circuit": "4271894ffa844d82",
+        "parent": "71043a01d87e141f",
+        "screen": {
+          "readout": "59d9712f11e48f7e",
+          "shots": 300000000000,
+          "accepted": 168015798425,
+          "failures": 22229889,
+          "discarded": 0,
+          "flagged": 131984201575,
+          "per_billion": 132308.32581451038,
+          "seed": 135430850573015369699122015495650887017
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "deposited",
+        "policy": "ancillas-first",
+        "circuit": "f01051f66bc0d643",
+        "parent": "71043a01d87e141f",
+        "screen": {
+          "readout": "9d8e5651fe5f270d",
+          "shots": 300000000000,
+          "accepted": 166394412768,
+          "failures": 21593199,
+          "discarded": 0,
+          "flagged": 133605587232,
+          "per_billion": 129771.1782552874,
+          "seed": 92822526484991280246604320139239847430
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "deposited",
+        "policy": "reverse-ready",
+        "circuit": "d336f8c12d24b68c",
+        "parent": "71043a01d87e141f",
+        "screen": {
+          "readout": "0d9c021dc50d8bda",
+          "shots": 300000000000,
+          "accepted": 162302220550,
+          "failures": 14395354,
+          "discarded": 0,
+          "flagged": 137697779450,
+          "per_billion": 88694.74460187847,
+          "seed": 150704482474654365211793813453004657876
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "deposited",
+        "policy": "original",
+        "circuit": "26993fc320d1c6d0",
+        "parent": "26993fc320d1c6d0",
+        "screen": {
+          "readout": "a51e56622c49c0c4",
+          "shots": 300000000000,
+          "accepted": 158470756629,
+          "failures": 12768939,
+          "discarded": 0,
+          "flagged": 141529243371,
+          "per_billion": 80575.99567025287,
+          "seed": 54158129171495777347179928266996723379
+        },
+        "tune": {
+          "readout": "a51e56622c49c0c4",
+          "shots": 20000000000000,
+          "accepted": 10564729841792,
+          "failures": 851087624,
+          "discarded": 0,
+          "flagged": 9435270158208,
+          "per_billion": 80559.33627694522,
+          "seed": 77703104746334225439107595027252833046
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "deposited",
+        "policy": "critical-path",
+        "circuit": "9486e94f3ac07e34",
+        "parent": "26993fc320d1c6d0",
+        "screen": {
+          "readout": "914920abe1873ece",
+          "shots": 300000000000,
+          "accepted": 161664370059,
+          "failures": 12005174,
+          "discarded": 0,
+          "flagged": 138335629941,
+          "per_billion": 74259.86316971802,
+          "seed": 280702033292793495609861920102052074906
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "deposited",
+        "policy": "ancillas-first",
+        "circuit": "74c3a26445b9dab8",
+        "parent": "26993fc320d1c6d0",
+        "screen": {
+          "readout": "73e0a7837340d449",
+          "shots": 300000000000,
+          "accepted": 162435658837,
+          "failures": 11597892,
+          "discarded": 0,
+          "flagged": 137564341163,
+          "per_billion": 71399.91355985563,
+          "seed": 42340073814361337801275813921115673329
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "deposited",
+        "policy": "reverse-ready",
+        "circuit": "3518aa95bf2e9c83",
+        "parent": "26993fc320d1c6d0",
+        "screen": {
+          "readout": "e4372cc581cc0d12",
+          "shots": 300000000000,
+          "accepted": 161281458345,
+          "failures": 15801292,
+          "discarded": 0,
+          "flagged": 138718541655,
+          "per_billion": 97973.39484740508,
+          "seed": 243436162559315979552625855935019648245
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "deposited",
+        "policy": "original",
+        "circuit": "f01312c7ca01f7f2",
+        "parent": "f01312c7ca01f7f2",
+        "screen": {
+          "readout": "440c64322df3ab61",
+          "shots": 300000000000,
+          "accepted": 165901389621,
+          "failures": 18738895,
+          "discarded": 0,
+          "flagged": 134098610379,
+          "per_billion": 112952.00747147936,
+          "seed": 174521577335492112329406599909024621986
+        },
+        "tune": {
+          "readout": "440c64322df3ab61",
+          "shots": 20000000000000,
+          "accepted": 11060083873497,
+          "failures": 1249756797,
+          "discarded": 0,
+          "flagged": 8939916126503,
+          "per_billion": 112997.0451666068,
+          "seed": 20353078522019314996590160506850476675
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "deposited",
+        "policy": "critical-path",
+        "circuit": "2bd68a7b93617821",
+        "parent": "f01312c7ca01f7f2",
+        "screen": {
+          "readout": "2ae1318572ed21ef",
+          "shots": 300000000000,
+          "accepted": 170632784723,
+          "failures": 20060203,
+          "discarded": 0,
+          "flagged": 129367215277,
+          "per_billion": 117563.59150186241,
+          "seed": 16999743111430628671180742446620294680
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "deposited",
+        "policy": "ancillas-first",
+        "circuit": "d8e3184da40a3622",
+        "parent": "f01312c7ca01f7f2",
+        "screen": {
+          "readout": "5ca0673d6c73ba75",
+          "shots": 300000000000,
+          "accepted": 168111544939,
+          "failures": 19952227,
+          "discarded": 0,
+          "flagged": 131888455061,
+          "per_billion": 118684.45446289695,
+          "seed": 235288302625209608722697465792149388772
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "deposited",
+        "policy": "reverse-ready",
+        "circuit": "73e5d3025387907e",
+        "parent": "f01312c7ca01f7f2",
+        "screen": {
+          "readout": "301811009514492b",
+          "shots": 300000000000,
+          "accepted": 164223485065,
+          "failures": 13985543,
+          "discarded": 0,
+          "flagged": 135776514935,
+          "per_billion": 85161.65026253396,
+          "seed": 24797827054962373710380485473729576929
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "deposited",
+        "policy": "original",
+        "circuit": "2f6b01daf6f08c5f",
+        "parent": "2f6b01daf6f08c5f",
+        "screen": {
+          "readout": "51272b363ae00d55",
+          "shots": 300000000000,
+          "accepted": 164412752657,
+          "failures": 18548619,
+          "discarded": 0,
+          "flagged": 135587247343,
+          "per_billion": 112817.39828720201,
+          "seed": 102485502358816702783467579979030876034
+        },
+        "tune": {
+          "readout": "51272b363ae00d55",
+          "shots": 20000000000000,
+          "accepted": 10960840090119,
+          "failures": 1236690978,
+          "discarded": 0,
+          "flagged": 9039159909881,
+          "per_billion": 112828.11972732407,
+          "seed": 208817622779759195958107475538068890803
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "deposited",
+        "policy": "critical-path",
+        "circuit": "7c2344d4a5f72c01",
+        "parent": "2f6b01daf6f08c5f",
+        "screen": {
+          "readout": "bbf50427a468b13c",
+          "shots": 300000000000,
+          "accepted": 168539041548,
+          "failures": 20125364,
+          "discarded": 0,
+          "flagged": 131460958452,
+          "per_billion": 119410.69449044118,
+          "seed": 233540284433634722425719462161753617693
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "deposited",
+        "policy": "ancillas-first",
+        "circuit": "77810741e0f3c753",
+        "parent": "2f6b01daf6f08c5f",
+        "screen": {
+          "readout": "e885eb5f12787ad5",
+          "shots": 300000000000,
+          "accepted": 167127451045,
+          "failures": 19537216,
+          "discarded": 0,
+          "flagged": 132872548955,
+          "per_billion": 116900.10155626376,
+          "seed": 219467644955261199334548698986820918852
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "deposited",
+        "policy": "reverse-ready",
+        "circuit": "c474ccb846e1d901",
+        "parent": "2f6b01daf6f08c5f",
+        "screen": {
+          "readout": "b6bdaf80fcecc3f6",
+          "shots": 300000000000,
+          "accepted": 161410427550,
+          "failures": 15452045,
+          "discarded": 0,
+          "flagged": 138589572450,
+          "per_billion": 95731.39254100191,
+          "seed": 254886734334109276488657979254450251119
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "native-cnot",
+        "policy": "original",
+        "circuit": "adb7c4c626188972",
+        "parent": "adb7c4c626188972",
+        "screen": {
+          "readout": "aa078286d3ad6013",
+          "shots": 300000000000,
+          "accepted": 171559859839,
+          "failures": 16875585,
+          "discarded": 0,
+          "flagged": 128440140161,
+          "per_billion": 98365.57931346446,
+          "seed": 122194701704854348344301654155364072125
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "native-cnot",
+        "policy": "critical-path",
+        "circuit": "dbdd3f50dd9b5159",
+        "parent": "adb7c4c626188972",
+        "screen": {
+          "readout": "8f8f710e4492244b",
+          "shots": 300000000000,
+          "accepted": 172322204693,
+          "failures": 16245386,
+          "discarded": 0,
+          "flagged": 127677795307,
+          "per_billion": 94273.31799138659,
+          "seed": 193367955138682616083859625268065773195
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "native-cnot",
+        "policy": "ancillas-first",
+        "circuit": "5f0dd8137caa22f2",
+        "parent": "adb7c4c626188972",
+        "screen": {
+          "readout": "0a1497879f2082c2",
+          "shots": 300000000000,
+          "accepted": 171449457979,
+          "failures": 16358598,
+          "discarded": 0,
+          "flagged": 128550542021,
+          "per_billion": 95413.52998621718,
+          "seed": 147269389908084362235862639479282431198
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "native-cnot",
+        "policy": "reverse-ready",
+        "circuit": "6063357c989372c7",
+        "parent": "adb7c4c626188972",
+        "screen": {
+          "readout": "a041e47a73c9fddd",
+          "shots": 300000000000,
+          "accepted": 166595675596,
+          "failures": 13555684,
+          "discarded": 0,
+          "flagged": 133404324404,
+          "per_billion": 81368.76273351164,
+          "seed": 271226359059450567466373714716974428645
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "native-cnot",
+        "policy": "original",
+        "circuit": "cc561499a9a6ffe9",
+        "parent": "cc561499a9a6ffe9",
+        "screen": {
+          "readout": "dd2bed4c68d9d334",
+          "shots": 300000000000,
+          "accepted": 169083395643,
+          "failures": 19359876,
+          "discarded": 0,
+          "flagged": 130916604357,
+          "per_billion": 114498.9780124604,
+          "seed": 110627265201770624071750256480611822342
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "native-cnot",
+        "policy": "critical-path",
+        "circuit": "aa3953e14b49b70f",
+        "parent": "cc561499a9a6ffe9",
+        "screen": {
+          "readout": "a154a0a5450bfb83",
+          "shots": 300000000000,
+          "accepted": 172483248804,
+          "failures": 18991045,
+          "discarded": 0,
+          "flagged": 127516751196,
+          "per_billion": 110103.70648560967,
+          "seed": 219041417073260110465548454185429550834
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "native-cnot",
+        "policy": "ancillas-first",
+        "circuit": "d0197ff192409dfc",
+        "parent": "cc561499a9a6ffe9",
+        "screen": {
+          "readout": "58ba6c3ee6c087ff",
+          "shots": 300000000000,
+          "accepted": 171305287053,
+          "failures": 18935427,
+          "discarded": 0,
+          "flagged": 128694712947,
+          "per_billion": 110536.15055174324,
+          "seed": 307393463720439031095365275744014037569
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "native-cnot",
+        "policy": "reverse-ready",
+        "circuit": "b21caa5b8d9a240c",
+        "parent": "cc561499a9a6ffe9",
+        "screen": {
+          "readout": "294adf913f7b2844",
+          "shots": 300000000000,
+          "accepted": 166755134797,
+          "failures": 13867885,
+          "discarded": 0,
+          "flagged": 133244865203,
+          "per_billion": 83163.16626100973,
+          "seed": 124126831411496153517456942764016365600
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "native-cnot",
+        "policy": "original",
+        "circuit": "90e66da64ba9bf6b",
+        "parent": "90e66da64ba9bf6b",
+        "screen": {
+          "readout": "72b7c37dbf544a66",
+          "shots": 300000000000,
+          "accepted": 169366527843,
+          "failures": 15724320,
+          "discarded": 0,
+          "flagged": 130633472157,
+          "per_billion": 92841.95761854542,
+          "seed": 264855969490556136224025950176191439297
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "native-cnot",
+        "policy": "critical-path",
+        "circuit": "52036dcf5007b890",
+        "parent": "90e66da64ba9bf6b",
+        "screen": {
+          "readout": "715cef5d06bd5bda",
+          "shots": 300000000000,
+          "accepted": 170818975712,
+          "failures": 15773940,
+          "discarded": 0,
+          "flagged": 129181024288,
+          "per_billion": 92343.01946989069,
+          "seed": 294265606458051879762174217045114589165
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "native-cnot",
+        "policy": "ancillas-first",
+        "circuit": "3d1130b62c3e1c17",
+        "parent": "90e66da64ba9bf6b",
+        "screen": {
+          "readout": "24df89e2b67a49ae",
+          "shots": 300000000000,
+          "accepted": 170396194263,
+          "failures": 15509072,
+          "discarded": 0,
+          "flagged": 129603805737,
+          "per_billion": 91017.71355328712,
+          "seed": 149987988251399516571959685272567295218
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "native-cnot",
+        "policy": "reverse-ready",
+        "circuit": "fba03b6193fdb08c",
+        "parent": "90e66da64ba9bf6b",
+        "screen": {
+          "readout": "079f283bafccfb07",
+          "shots": 300000000000,
+          "accepted": 164957008388,
+          "failures": 14086499,
+          "discarded": 0,
+          "flagged": 135042991612,
+          "per_billion": 85394.97131802216,
+          "seed": 109092369639421422795756704055379874541
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "native-cnot",
+        "policy": "original",
+        "circuit": "fa1ff193f1b2644b",
+        "parent": "fa1ff193f1b2644b",
+        "screen": {
+          "readout": "bc002f7231716110",
+          "shots": 300000000000,
+          "accepted": 167685078968,
+          "failures": 19563796,
+          "discarded": 0,
+          "flagged": 132314921032,
+          "per_billion": 116669.86782845143,
+          "seed": 58423751327718425496186988948118805232
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "native-cnot",
+        "policy": "critical-path",
+        "circuit": "16494e42b42b5c28",
+        "parent": "fa1ff193f1b2644b",
+        "screen": {
+          "readout": "e67a45ef0e01c0e9",
+          "shots": 300000000000,
+          "accepted": 171607036998,
+          "failures": 18780895,
+          "discarded": 0,
+          "flagged": 128392963002,
+          "per_billion": 109441.28707390293,
+          "seed": 314727740766877578614737169535405077860
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "native-cnot",
+        "policy": "ancillas-first",
+        "circuit": "bcf84c69f36150fe",
+        "parent": "fa1ff193f1b2644b",
+        "screen": {
+          "readout": "72b21edf6e12bd1b",
+          "shots": 300000000000,
+          "accepted": 170184208972,
+          "failures": 18594345,
+          "discarded": 0,
+          "flagged": 129815791028,
+          "per_billion": 109260.10769341874,
+          "seed": 272242761295595231341130305314049704814
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "native-cnot",
+        "policy": "reverse-ready",
+        "circuit": "5684b3121d9d2d47",
+        "parent": "fa1ff193f1b2644b",
+        "screen": {
+          "readout": "15346936a79dd079",
+          "shots": 300000000000,
+          "accepted": 169532071955,
+          "failures": 12873811,
+          "discarded": 0,
+          "flagged": 130467928045,
+          "per_billion": 75937.31883025165,
+          "seed": 151325543560046961283392790500447617436
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "native-cnot",
+        "policy": "original",
+        "circuit": "7f2399a065a64013",
+        "parent": "7f2399a065a64013",
+        "screen": {
+          "readout": "8798eaeec782b834",
+          "shots": 300000000000,
+          "accepted": 165612430098,
+          "failures": 18035849,
+          "discarded": 0,
+          "flagged": 134387569902,
+          "per_billion": 108903.9572049478,
+          "seed": 139332489505816333066138677304789304812
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "native-cnot",
+        "policy": "critical-path",
+        "circuit": "4dfd2e00e32adfc8",
+        "parent": "7f2399a065a64013",
+        "screen": {
+          "readout": "67db092db1ec11f2",
+          "shots": 300000000000,
+          "accepted": 170941118987,
+          "failures": 17650743,
+          "discarded": 0,
+          "flagged": 129058881013,
+          "per_billion": 103256.27388306924,
+          "seed": 81929350860183960247476156550817582320
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "native-cnot",
+        "policy": "ancillas-first",
+        "circuit": "f3527d2e5ac341b6",
+        "parent": "7f2399a065a64013",
+        "screen": {
+          "readout": "b23bf6ab66a4dc70",
+          "shots": 300000000000,
+          "accepted": 169611309705,
+          "failures": 17202147,
+          "discarded": 0,
+          "flagged": 130388690295,
+          "per_billion": 101420.99032145434,
+          "seed": 339354341842919472676241332042472389043
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "native-cnot",
+        "policy": "reverse-ready",
+        "circuit": "56a23cecc068c7f4",
+        "parent": "7f2399a065a64013",
+        "screen": {
+          "readout": "b01014feb031048c",
+          "shots": 300000000000,
+          "accepted": 165764425818,
+          "failures": 14682946,
+          "discarded": 0,
+          "flagged": 134235574182,
+          "per_billion": 88577.18372047479,
+          "seed": 66882337147784958691256007602999010726
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-cnot-1",
+        "policy": "original",
+        "circuit": "a5b0c899808aa890",
+        "parent": "a5b0c899808aa890",
+        "screen": {
+          "readout": "996eb1d9ef004b6c",
+          "shots": 300000000000,
+          "accepted": 171322148459,
+          "failures": 19393885,
+          "discarded": 0,
+          "flagged": 128677851541,
+          "per_billion": 113201.2712567707,
+          "seed": 59362364273876406206740967891747199046
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-cnot-1",
+        "policy": "critical-path",
+        "circuit": "4daf62cffd4cbd6b",
+        "parent": "a5b0c899808aa890",
+        "screen": {
+          "readout": "b14aee55b371bc43",
+          "shots": 300000000000,
+          "accepted": 172184088476,
+          "failures": 19370853,
+          "discarded": 0,
+          "flagged": 127815911524,
+          "per_billion": 112500.83077624225,
+          "seed": 219904468115789334691331982610749077133
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-cnot-1",
+        "policy": "ancillas-first",
+        "circuit": "947d8a3c25009e8e",
+        "parent": "a5b0c899808aa890",
+        "screen": {
+          "readout": "ff0ca1333433aad1",
+          "shots": 300000000000,
+          "accepted": 171429652357,
+          "failures": 19104559,
+          "discarded": 0,
+          "flagged": 128570347643,
+          "per_billion": 111442.55814166272,
+          "seed": 95952332616487464795109608631775615066
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-cnot-1",
+        "policy": "reverse-ready",
+        "circuit": "068b6598ebe228ce",
+        "parent": "a5b0c899808aa890",
+        "screen": {
+          "readout": "0d27d730abb8a440",
+          "shots": 300000000000,
+          "accepted": 165534152420,
+          "failures": 14362182,
+          "discarded": 0,
+          "flagged": 134465847580,
+          "per_billion": 86762.65163432671,
+          "seed": 206303493508338886789451007506741863483
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-cnot-1",
+        "policy": "original",
+        "circuit": "5e79a7e9de576ca0",
+        "parent": "5e79a7e9de576ca0",
+        "screen": {
+          "readout": "03d17418243ee154",
+          "shots": 300000000000,
+          "accepted": 168903697427,
+          "failures": 19826687,
+          "discarded": 0,
+          "flagged": 131096302573,
+          "per_billion": 117384.56470776239,
+          "seed": 207752154567806657057630263460591193144
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-cnot-1",
+        "policy": "critical-path",
+        "circuit": "1f98ad096840e95b",
+        "parent": "5e79a7e9de576ca0",
+        "screen": {
+          "readout": "277b56975cceffd1",
+          "shots": 300000000000,
+          "accepted": 171630000200,
+          "failures": 19152723,
+          "discarded": 0,
+          "flagged": 128369999800,
+          "per_billion": 111593.09548261599,
+          "seed": 323576909839682550952524723866166697198
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-cnot-1",
+        "policy": "ancillas-first",
+        "circuit": "69077edc9b673dbf",
+        "parent": "5e79a7e9de576ca0",
+        "screen": {
+          "readout": "a724dc9a20a4fa1b",
+          "shots": 300000000000,
+          "accepted": 170369899776,
+          "failures": 19192241,
+          "discarded": 0,
+          "flagged": 129630100224,
+          "per_billion": 112650.421378622,
+          "seed": 96425684434034852438576404113611551292
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-cnot-1",
+        "policy": "reverse-ready",
+        "circuit": "9883656a3e53c7de",
+        "parent": "5e79a7e9de576ca0",
+        "screen": {
+          "readout": "45d1626f0fe24e2b",
+          "shots": 300000000000,
+          "accepted": 164622767120,
+          "failures": 13432336,
+          "discarded": 0,
+          "flagged": 135377232880,
+          "per_billion": 81594.64352952251,
+          "seed": 136137710362889970332663108787087022323
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-cnot-1",
+        "policy": "original",
+        "circuit": "b80e65e2215e7571",
+        "parent": "b80e65e2215e7571",
+        "screen": {
+          "readout": "1c5d0dbcc6bcba57",
+          "shots": 300000000000,
+          "accepted": 167199067230,
+          "failures": 17824685,
+          "discarded": 0,
+          "flagged": 132800932770,
+          "per_billion": 106607.56244220107,
+          "seed": 3520113351504253577175118066983574536
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-cnot-1",
+        "policy": "critical-path",
+        "circuit": "6b9dc2facadb4cc3",
+        "parent": "b80e65e2215e7571",
+        "screen": {
+          "readout": "26d45640c3aa12a1",
+          "shots": 300000000000,
+          "accepted": 169088403080,
+          "failures": 18198731,
+          "discarded": 0,
+          "flagged": 130911596920,
+          "per_billion": 107628.49887102973,
+          "seed": 203019691552356974738172369435587666331
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-cnot-1",
+        "policy": "ancillas-first",
+        "circuit": "a10aaba129fb40c5",
+        "parent": "b80e65e2215e7571",
+        "screen": {
+          "readout": "041ae0855e50632c",
+          "shots": 300000000000,
+          "accepted": 168697749619,
+          "failures": 17658771,
+          "discarded": 0,
+          "flagged": 131302250381,
+          "per_billion": 104676.98021984247,
+          "seed": 193794613373781973791433572942586715905
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-cnot-1",
+        "policy": "reverse-ready",
+        "circuit": "e3c1d8dab2835077",
+        "parent": "b80e65e2215e7571",
+        "screen": {
+          "readout": "c96ead7e72fe0239",
+          "shots": 300000000000,
+          "accepted": 164578266219,
+          "failures": 13266717,
+          "discarded": 0,
+          "flagged": 135421733781,
+          "per_billion": 80610.38255407507,
+          "seed": 264679955705183286624982764628011080050
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-cnot-1",
+        "policy": "original",
+        "circuit": "3907c837767e7968",
+        "parent": "3907c837767e7968",
+        "screen": {
+          "readout": "a6a132bbfbc8c35a",
+          "shots": 300000000000,
+          "accepted": 167830426252,
+          "failures": 17721612,
+          "discarded": 0,
+          "flagged": 132169573748,
+          "per_billion": 105592.36722303693,
+          "seed": 46828922735725591073111163993958500023
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-cnot-1",
+        "policy": "critical-path",
+        "circuit": "0d671b2cbee6d4c3",
+        "parent": "3907c837767e7968",
+        "screen": {
+          "readout": "cf20aa30f64c7852",
+          "shots": 300000000000,
+          "accepted": 170618923172,
+          "failures": 17021350,
+          "discarded": 0,
+          "flagged": 129381076828,
+          "per_billion": 99762.38088691294,
+          "seed": 30042638050376923002352508403848089721
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-cnot-1",
+        "policy": "ancillas-first",
+        "circuit": "340bae01a5647bf2",
+        "parent": "3907c837767e7968",
+        "screen": {
+          "readout": "a116acf767bc7c37",
+          "shots": 300000000000,
+          "accepted": 169393154321,
+          "failures": 16752947,
+          "discarded": 0,
+          "flagged": 130606845679,
+          "per_billion": 98899.78769893598,
+          "seed": 30977456489487574225400896947355908387
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-cnot-1",
+        "policy": "reverse-ready",
+        "circuit": "8995861163093701",
+        "parent": "3907c837767e7968",
+        "screen": {
+          "readout": "5456cc3ffa989260",
+          "shots": 300000000000,
+          "accepted": 170291109440,
+          "failures": 10709515,
+          "discarded": 0,
+          "flagged": 129708890560,
+          "per_billion": 62889.454624014696,
+          "seed": 67083838502475960970498549479374522722
+        },
+        "tune": {
+          "readout": "5456cc3ffa989260",
+          "shots": 20000000000000,
+          "accepted": 11352746788417,
+          "failures": 713852179,
+          "discarded": 0,
+          "flagged": 8647253211583,
+          "per_billion": 62879.247842322206,
+          "seed": 173920270731814070293193484701136093815
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-cnot-1",
+        "policy": "original",
+        "circuit": "9c55813a316184cb",
+        "parent": "9c55813a316184cb",
+        "screen": {
+          "readout": "b52351b498abc16c",
+          "shots": 300000000000,
+          "accepted": 165793331923,
+          "failures": 19958008,
+          "discarded": 0,
+          "flagged": 134206668077,
+          "per_billion": 120378.83410937883,
+          "seed": 268938537327597573124939531931757429758
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-cnot-1",
+        "policy": "critical-path",
+        "circuit": "02553238254e3572",
+        "parent": "9c55813a316184cb",
+        "screen": {
+          "readout": "30c30f06af9cea42",
+          "shots": 300000000000,
+          "accepted": 168785940243,
+          "failures": 19861357,
+          "discarded": 0,
+          "flagged": 131214059757,
+          "per_billion": 117671.86870781853,
+          "seed": 166930569490389811570990820501146905929
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-cnot-1",
+        "policy": "ancillas-first",
+        "circuit": "e321ee44338cc2ef",
+        "parent": "9c55813a316184cb",
+        "screen": {
+          "readout": "dcfb510dbdf4afed",
+          "shots": 300000000000,
+          "accepted": 167573078026,
+          "failures": 19066951,
+          "discarded": 0,
+          "flagged": 132426921974,
+          "per_billion": 113782.90131450378,
+          "seed": 310774510673159816692512621454019531017
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-cnot-1",
+        "policy": "reverse-ready",
+        "circuit": "1fde7a560ba3f2d6",
+        "parent": "9c55813a316184cb",
+        "screen": {
+          "readout": "1d16f17fbef9bcc9",
+          "shots": 300000000000,
+          "accepted": 163768070779,
+          "failures": 15162629,
+          "discarded": 0,
+          "flagged": 136231929221,
+          "per_billion": 92585.9902230973,
+          "seed": 217803970489000655563063404727481372280
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-cnot-2",
+        "policy": "original",
+        "circuit": "71249ee70c25db37",
+        "parent": "71249ee70c25db37",
+        "screen": {
+          "readout": "3a525a96fefd3c6a",
+          "shots": 300000000000,
+          "accepted": 169784341194,
+          "failures": 18800647,
+          "discarded": 0,
+          "flagged": 130215658806,
+          "per_billion": 110732.51436372388,
+          "seed": 18504573838699119002717456506762007020
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-cnot-2",
+        "policy": "critical-path",
+        "circuit": "72a58ecd24300a40",
+        "parent": "71249ee70c25db37",
+        "screen": {
+          "readout": "77d1dbf2adb29583",
+          "shots": 300000000000,
+          "accepted": 172619361186,
+          "failures": 19377046,
+          "discarded": 0,
+          "flagged": 127380638814,
+          "per_billion": 112253.02808947912,
+          "seed": 135993209249638179658266025464837669526
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-cnot-2",
+        "policy": "ancillas-first",
+        "circuit": "cab100f442eb6950",
+        "parent": "71249ee70c25db37",
+        "screen": {
+          "readout": "a82044796bb0999c",
+          "shots": 300000000000,
+          "accepted": 171533912944,
+          "failures": 19361564,
+          "discarded": 0,
+          "flagged": 128466087056,
+          "per_billion": 112873.09703196063,
+          "seed": 137590631367401699174747887873977977749
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-cnot-2",
+        "policy": "reverse-ready",
+        "circuit": "812a8af43ff48ec9",
+        "parent": "71249ee70c25db37",
+        "screen": {
+          "readout": "0a372c42927ad9f6",
+          "shots": 300000000000,
+          "accepted": 165190513167,
+          "failures": 14219400,
+          "discarded": 0,
+          "flagged": 134809486833,
+          "per_billion": 86078.79306982261,
+          "seed": 280137771367613533050016617653371474986
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-cnot-2",
+        "policy": "original",
+        "circuit": "0af0e82fa8ef4a0b",
+        "parent": "0af0e82fa8ef4a0b",
+        "screen": {
+          "readout": "db3d8ab6f88caaa3",
+          "shots": 300000000000,
+          "accepted": 168536076794,
+          "failures": 18673271,
+          "discarded": 0,
+          "flagged": 131463923206,
+          "per_billion": 110796.87717439962,
+          "seed": 183368578239615700293927709220196782197
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-cnot-2",
+        "policy": "critical-path",
+        "circuit": "9b5cf462115d2f90",
+        "parent": "0af0e82fa8ef4a0b",
+        "screen": {
+          "readout": "03aac8cd9f11b171",
+          "shots": 300000000000,
+          "accepted": 171279320394,
+          "failures": 18346957,
+          "discarded": 0,
+          "flagged": 128720679606,
+          "per_billion": 107117.17537059251,
+          "seed": 95977034170346885002615471962934866661
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-cnot-2",
+        "policy": "ancillas-first",
+        "circuit": "8d148220d64110d8",
+        "parent": "0af0e82fa8ef4a0b",
+        "screen": {
+          "readout": "f367f17981657f28",
+          "shots": 300000000000,
+          "accepted": 170062125865,
+          "failures": 18533175,
+          "discarded": 0,
+          "flagged": 129937874135,
+          "per_billion": 108978.85055672034,
+          "seed": 39825701494133682564579158887133685257
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-cnot-2",
+        "policy": "reverse-ready",
+        "circuit": "8eddbe717fc70b39",
+        "parent": "0af0e82fa8ef4a0b",
+        "screen": {
+          "readout": "726c3325b9226620",
+          "shots": 300000000000,
+          "accepted": 164112421135,
+          "failures": 14183380,
+          "discarded": 0,
+          "flagged": 135887578865,
+          "per_billion": 86424.78065894022,
+          "seed": 277056050755214138976542981949719724654
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-cnot-2",
+        "policy": "original",
+        "circuit": "65af039ba1e91563",
+        "parent": "65af039ba1e91563",
+        "screen": {
+          "readout": "9fbca24e3d8d9137",
+          "shots": 300000000000,
+          "accepted": 167379045923,
+          "failures": 18065868,
+          "discarded": 0,
+          "flagged": 132620954077,
+          "per_billion": 107933.86890442013,
+          "seed": 74048397158468649522196657121718040042
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-cnot-2",
+        "policy": "critical-path",
+        "circuit": "0a80a43e44776f80",
+        "parent": "65af039ba1e91563",
+        "screen": {
+          "readout": "274a921ca3efb713",
+          "shots": 300000000000,
+          "accepted": 169973200308,
+          "failures": 18837470,
+          "discarded": 0,
+          "flagged": 130026799692,
+          "per_billion": 110826.11826961872,
+          "seed": 142528295683222470469931335311954868278
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-cnot-2",
+        "policy": "ancillas-first",
+        "circuit": "64fd012e86cfe721",
+        "parent": "65af039ba1e91563",
+        "screen": {
+          "readout": "712b1252f63ffa39",
+          "shots": 300000000000,
+          "accepted": 169029808426,
+          "failures": 18682158,
+          "discarded": 0,
+          "flagged": 130970191574,
+          "per_billion": 110525.81893080065,
+          "seed": 299285111766334064042271695036771291867
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-cnot-2",
+        "policy": "reverse-ready",
+        "circuit": "168c649cc497ad29",
+        "parent": "65af039ba1e91563",
+        "screen": {
+          "readout": "38e01c6e88812468",
+          "shots": 300000000000,
+          "accepted": 164322669179,
+          "failures": 13459789,
+          "discarded": 0,
+          "flagged": 135677330821,
+          "per_billion": 81910.72520455459,
+          "seed": 235555475234201416676426219605071392968
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-cnot-2",
+        "policy": "original",
+        "circuit": "ad88c8b2383bd4da",
+        "parent": "ad88c8b2383bd4da",
+        "screen": {
+          "readout": "faff15712669af41",
+          "shots": 300000000000,
+          "accepted": 169889052305,
+          "failures": 20679987,
+          "discarded": 0,
+          "flagged": 130110947695,
+          "per_billion": 121726.42509579394,
+          "seed": 269819959827746249281945686320171934935
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-cnot-2",
+        "policy": "critical-path",
+        "circuit": "58a1702a6408d090",
+        "parent": "ad88c8b2383bd4da",
+        "screen": {
+          "readout": "010a10c01c06a29f",
+          "shots": 300000000000,
+          "accepted": 172195389778,
+          "failures": 20675444,
+          "discarded": 0,
+          "flagged": 127804610222,
+          "per_billion": 120069.67217098824,
+          "seed": 48169855265438864428141672773535447380
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-cnot-2",
+        "policy": "ancillas-first",
+        "circuit": "17c89e78374ac08e",
+        "parent": "ad88c8b2383bd4da",
+        "screen": {
+          "readout": "af33fd115c14384b",
+          "shots": 300000000000,
+          "accepted": 170950824001,
+          "failures": 20771211,
+          "discarded": 0,
+          "flagged": 129049175999,
+          "per_billion": 121504.01217064912,
+          "seed": 227759665089556580062562880183298311280
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-cnot-2",
+        "policy": "reverse-ready",
+        "circuit": "55664f751b8acf9c",
+        "parent": "ad88c8b2383bd4da",
+        "screen": {
+          "readout": "d163f079040d7a61",
+          "shots": 300000000000,
+          "accepted": 170707635757,
+          "failures": 10622018,
+          "discarded": 0,
+          "flagged": 129292364243,
+          "per_billion": 62223.44977655422,
+          "seed": 224027592421189839799073331521147135876
+        },
+        "tune": {
+          "readout": "d163f079040d7a61",
+          "shots": 20000000000000,
+          "accepted": 11380505578570,
+          "failures": 708175381,
+          "discarded": 0,
+          "flagged": 8619494421430,
+          "per_billion": 62227.05802574587,
+          "seed": 36470983978704364075689374711168764845
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-cnot-2",
+        "policy": "original",
+        "circuit": "d8f64c902271aaf9",
+        "parent": "d8f64c902271aaf9",
+        "screen": {
+          "readout": "9d127fbbc04de630",
+          "shots": 300000000000,
+          "accepted": 166473496314,
+          "failures": 19609804,
+          "discarded": 0,
+          "flagged": 133526503686,
+          "per_billion": 117795.35141745482,
+          "seed": 272293392721677094256942632832885277184
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-cnot-2",
+        "policy": "critical-path",
+        "circuit": "95ec69b16b16f7b9",
+        "parent": "d8f64c902271aaf9",
+        "screen": {
+          "readout": "d9859c9cae7fcb32",
+          "shots": 300000000000,
+          "accepted": 169101660326,
+          "failures": 20021395,
+          "discarded": 0,
+          "flagged": 130898339674,
+          "per_billion": 118398.57137654394,
+          "seed": 184951885337701905545740137891090886443
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-cnot-2",
+        "policy": "ancillas-first",
+        "circuit": "7927ccd02de59082",
+        "parent": "d8f64c902271aaf9",
+        "screen": {
+          "readout": "7e9e36fd6c6fed7b",
+          "shots": 300000000000,
+          "accepted": 167645602188,
+          "failures": 19929943,
+          "discarded": 0,
+          "flagged": 132354397812,
+          "per_billion": 118881.39467953533,
+          "seed": 290342158995563681029603850152784311795
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-cnot-2",
+        "policy": "reverse-ready",
+        "circuit": "0804301fe127b618",
+        "parent": "d8f64c902271aaf9",
+        "screen": {
+          "readout": "e177a3cc3eb75225",
+          "shots": 300000000000,
+          "accepted": 164201247015,
+          "failures": 13472069,
+          "discarded": 0,
+          "flagged": 135798752985,
+          "per_billion": 82046.0821394938,
+          "seed": 336976482268704113808216863830508058241
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-cnot-3",
+        "policy": "original",
+        "circuit": "f662ecb143dcc96b",
+        "parent": "f662ecb143dcc96b",
+        "screen": {
+          "readout": "8ff9393253bffa00",
+          "shots": 300000000000,
+          "accepted": 171461012353,
+          "failures": 18196180,
+          "discarded": 0,
+          "flagged": 128538987647,
+          "per_billion": 106124.30050592564,
+          "seed": 238679116505452493585622890765502830951
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-cnot-3",
+        "policy": "critical-path",
+        "circuit": "40e90eceef9282de",
+        "parent": "f662ecb143dcc96b",
+        "screen": {
+          "readout": "1f49f5f81e16bce2",
+          "shots": 300000000000,
+          "accepted": 171799472543,
+          "failures": 17879904,
+          "discarded": 0,
+          "flagged": 128200527457,
+          "per_billion": 104074.26597613568,
+          "seed": 93441820525081426040187858981790533310
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-cnot-3",
+        "policy": "ancillas-first",
+        "circuit": "10f1a12ba6b2e242",
+        "parent": "f662ecb143dcc96b",
+        "screen": {
+          "readout": "71e3a3e2e43eade3",
+          "shots": 300000000000,
+          "accepted": 171226727654,
+          "failures": 17720643,
+          "discarded": 0,
+          "flagged": 128773272346,
+          "per_billion": 103492.27157928479,
+          "seed": 234054491728488402596632483250593118872
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-cnot-3",
+        "policy": "reverse-ready",
+        "circuit": "fb11ee2abc772dbb",
+        "parent": "f662ecb143dcc96b",
+        "screen": {
+          "readout": "6423d68a6dead6c1",
+          "shots": 300000000000,
+          "accepted": 166729724782,
+          "failures": 13720433,
+          "discarded": 0,
+          "flagged": 133270275218,
+          "per_billion": 82291.46313256102,
+          "seed": 178694650701275934340672101527376187901
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-cnot-3",
+        "policy": "original",
+        "circuit": "221ae2d10606371c",
+        "parent": "221ae2d10606371c",
+        "screen": {
+          "readout": "11b5b4df972e8ca2",
+          "shots": 300000000000,
+          "accepted": 169296526779,
+          "failures": 16511743,
+          "discarded": 0,
+          "flagged": 130703473221,
+          "per_billion": 97531.492902713,
+          "seed": 27414934970082234918512893884368097038
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-cnot-3",
+        "policy": "critical-path",
+        "circuit": "eff4617028f715e6",
+        "parent": "221ae2d10606371c",
+        "screen": {
+          "readout": "10f4c98f0c60ab7e",
+          "shots": 300000000000,
+          "accepted": 170689458537,
+          "failures": 16012666,
+          "discarded": 0,
+          "flagged": 129310541463,
+          "per_billion": 93811.68665743331,
+          "seed": 298220808985068948408124954174450294670
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-cnot-3",
+        "policy": "ancillas-first",
+        "circuit": "3f2376d40e67c43f",
+        "parent": "221ae2d10606371c",
+        "screen": {
+          "readout": "f97c06b3f136ff1d",
+          "shots": 300000000000,
+          "accepted": 169823887152,
+          "failures": 15933600,
+          "discarded": 0,
+          "flagged": 130176112848,
+          "per_billion": 93824.25680633911,
+          "seed": 326922283796896136927655518435556185994
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-cnot-3",
+        "policy": "reverse-ready",
+        "circuit": "3941621b9b445f96",
+        "parent": "221ae2d10606371c",
+        "screen": {
+          "readout": "b71c975ac133c45f",
+          "shots": 300000000000,
+          "accepted": 165736918165,
+          "failures": 13724609,
+          "discarded": 0,
+          "flagged": 134263081835,
+          "per_billion": 82809.60664621757,
+          "seed": 33226682961224091301345855259998609531
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-cnot-3",
+        "policy": "original",
+        "circuit": "3a508acbf870543b",
+        "parent": "3a508acbf870543b",
+        "screen": {
+          "readout": "8889adbdcadd630c",
+          "shots": 300000000000,
+          "accepted": 166869843944,
+          "failures": 19014901,
+          "discarded": 0,
+          "flagged": 133130156056,
+          "per_billion": 113950.49309437377,
+          "seed": 132393858955008773622661088141383066294
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-cnot-3",
+        "policy": "critical-path",
+        "circuit": "1d3ed303b84c702f",
+        "parent": "3a508acbf870543b",
+        "screen": {
+          "readout": "c0ba05b068fc639d",
+          "shots": 300000000000,
+          "accepted": 169601464750,
+          "failures": 19796958,
+          "discarded": 0,
+          "flagged": 130398535250,
+          "per_billion": 116726.33859136526,
+          "seed": 136089944329430672706472813348100860080
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-cnot-3",
+        "policy": "ancillas-first",
+        "circuit": "d2533de7259d3de0",
+        "parent": "3a508acbf870543b",
+        "screen": {
+          "readout": "1fcfaa5d7db3b99b",
+          "shots": 300000000000,
+          "accepted": 168937157412,
+          "failures": 19194902,
+          "discarded": 0,
+          "flagged": 131062842588,
+          "per_billion": 113621.5519075411,
+          "seed": 112724541790937761180255259542903194455
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-cnot-3",
+        "policy": "reverse-ready",
+        "circuit": "20cf08845a12c29b",
+        "parent": "3a508acbf870543b",
+        "screen": {
+          "readout": "d655632f946ce3a7",
+          "shots": 300000000000,
+          "accepted": 164969449545,
+          "failures": 15727620,
+          "discarded": 0,
+          "flagged": 135030550455,
+          "per_billion": 95336.56106253694,
+          "seed": 267289020243735411544513696814833322665
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-cnot-3",
+        "policy": "original",
+        "circuit": "0bc80935f9ac0594",
+        "parent": "0bc80935f9ac0594",
+        "screen": {
+          "readout": "85ef4a3b2a43839f",
+          "shots": 300000000000,
+          "accepted": 167298882632,
+          "failures": 18746708,
+          "discarded": 0,
+          "flagged": 132701117368,
+          "per_billion": 112055.18952111778,
+          "seed": 330522584424331242195684472243484879154
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-cnot-3",
+        "policy": "critical-path",
+        "circuit": "196bd181e2e8952b",
+        "parent": "0bc80935f9ac0594",
+        "screen": {
+          "readout": "41b03ca8c5d1f90f",
+          "shots": 300000000000,
+          "accepted": 170603566445,
+          "failures": 18939465,
+          "discarded": 0,
+          "flagged": 129396433555,
+          "per_billion": 111014.47287800866,
+          "seed": 148642881165326894361859324990617891112
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-cnot-3",
+        "policy": "ancillas-first",
+        "circuit": "bf4254ef0f18b787",
+        "parent": "0bc80935f9ac0594",
+        "screen": {
+          "readout": "11e117d72d01152f",
+          "shots": 300000000000,
+          "accepted": 169481384247,
+          "failures": 18879977,
+          "discarded": 0,
+          "flagged": 130518615753,
+          "per_billion": 111398.52960183853,
+          "seed": 268613965144082375373112732218049996247
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-cnot-3",
+        "policy": "reverse-ready",
+        "circuit": "45b461c2b7185a56",
+        "parent": "0bc80935f9ac0594",
+        "screen": {
+          "readout": "869b7608d36c91ff",
+          "shots": 300000000000,
+          "accepted": 169411759416,
+          "failures": 12307268,
+          "discarded": 0,
+          "flagged": 130588240584,
+          "per_billion": 72647.07032396033,
+          "seed": 127850142413744364967313142528337250565
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-cnot-3",
+        "policy": "original",
+        "circuit": "d6084c2371f11f80",
+        "parent": "d6084c2371f11f80",
+        "screen": {
+          "readout": "39d589739dc3db58",
+          "shots": 300000000000,
+          "accepted": 168216319917,
+          "failures": 16934998,
+          "discarded": 0,
+          "flagged": 131783680083,
+          "per_billion": 100673.92990380444,
+          "seed": 165985314827968512843149611051766578898
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-cnot-3",
+        "policy": "critical-path",
+        "circuit": "9a8bb93b7c1139cd",
+        "parent": "d6084c2371f11f80",
+        "screen": {
+          "readout": "49b3cf8623ef142f",
+          "shots": 300000000000,
+          "accepted": 169579143944,
+          "failures": 16839944,
+          "discarded": 0,
+          "flagged": 130420856056,
+          "per_billion": 99304.33429691709,
+          "seed": 72921696412387642276537049760207860899
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-cnot-3",
+        "policy": "ancillas-first",
+        "circuit": "26b77aac4c471b7d",
+        "parent": "d6084c2371f11f80",
+        "screen": {
+          "readout": "72387fd50f10d846",
+          "shots": 300000000000,
+          "accepted": 168502951629,
+          "failures": 16802170,
+          "discarded": 0,
+          "flagged": 131497048371,
+          "per_billion": 99714.3957275837,
+          "seed": 337630485273281330528412387105469091969
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-cnot-3",
+        "policy": "reverse-ready",
+        "circuit": "e57461c87a97acd0",
+        "parent": "d6084c2371f11f80",
+        "screen": {
+          "readout": "e07e3c22a3434488",
+          "shots": 300000000000,
+          "accepted": 165824186211,
+          "failures": 14423367,
+          "discarded": 0,
+          "flagged": 134175813789,
+          "per_billion": 86979.8750686902,
+          "seed": 243107323097946209853286311850823667825
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "native-logicals",
+        "policy": "original",
+        "circuit": "f3a32ea3ff3dc446",
+        "parent": "f3a32ea3ff3dc446",
+        "screen": {
+          "readout": "cf0092e2ceaca804",
+          "shots": 300000000000,
+          "accepted": 164690438602,
+          "failures": 10490194,
+          "discarded": 0,
+          "flagged": 135309561398,
+          "per_billion": 63696.43610793448,
+          "seed": 195124650640314936765478954694434029171
+        },
+        "tune": {
+          "readout": "cf0092e2ceaca804",
+          "shots": 20000000000000,
+          "accepted": 10979395456797,
+          "failures": 699324745,
+          "discarded": 0,
+          "flagged": 9020604543203,
+          "per_billion": 63694.28515001434,
+          "seed": 196529248879940076696342785707560921314
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "native-logicals",
+        "policy": "critical-path",
+        "circuit": "3308db6eb689b942",
+        "parent": "f3a32ea3ff3dc446",
+        "screen": {
+          "readout": "73848c84f0e6b563",
+          "shots": 300000000000,
+          "accepted": 165039025812,
+          "failures": 10594855,
+          "discarded": 0,
+          "flagged": 134960974188,
+          "per_billion": 64196.05876775387,
+          "seed": 160740108994178590653513095459194517705
+        },
+        "tune": {
+          "readout": "73848c84f0e6b563",
+          "shots": 20000000000000,
+          "accepted": 11002590593131,
+          "failures": 706428311,
+          "discarded": 0,
+          "flagged": 8997409406869,
+          "per_billion": 64205.63457491807,
+          "seed": 11455180203548314784968263591264755357
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "native-logicals",
+        "policy": "ancillas-first",
+        "circuit": "18cb0a61dcdb6205",
+        "parent": "f3a32ea3ff3dc446",
+        "screen": {
+          "readout": "13637bba5ffb78a4",
+          "shots": 300000000000,
+          "accepted": 164708308537,
+          "failures": 10449577,
+          "discarded": 0,
+          "flagged": 135291691463,
+          "per_billion": 63442.92581726448,
+          "seed": 276041473402633627354533355865669487756
+        },
+        "tune": {
+          "readout": "13637bba5ffb78a4",
+          "shots": 20000000000000,
+          "accepted": 10980514048904,
+          "failures": 696384834,
+          "discarded": 0,
+          "flagged": 9019485951096,
+          "per_billion": 63420.05764925991,
+          "seed": 255369428207264346191868579691171935297
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "native-logicals",
+        "policy": "reverse-ready",
+        "circuit": "c379966b24218ece",
+        "parent": "f3a32ea3ff3dc446",
+        "screen": {
+          "readout": "6521a2cc8b599051",
+          "shots": 300000000000,
+          "accepted": 159638560167,
+          "failures": 17452818,
+          "discarded": 0,
+          "flagged": 140361439833,
+          "per_billion": 109327.08226472588,
+          "seed": 253718806036300189954814249111752930865
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "native-logicals",
+        "policy": "original",
+        "circuit": "12e6718cbeacec5e",
+        "parent": "12e6718cbeacec5e",
+        "screen": {
+          "readout": "498b554a9f6c44fd",
+          "shots": 300000000000,
+          "accepted": 164812740342,
+          "failures": 10560635,
+          "discarded": 0,
+          "flagged": 135187259658,
+          "per_billion": 64076.569433199234,
+          "seed": 160838332877027639147151958776155109891
+        },
+        "tune": {
+          "readout": "498b554a9f6c44fd",
+          "shots": 20000000000000,
+          "accepted": 10987499622243,
+          "failures": 703850059,
+          "discarded": 0,
+          "flagged": 9012500377757,
+          "per_billion": 64059.16570637527,
+          "seed": 285510407247361016797589658862127039083
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "native-logicals",
+        "policy": "critical-path",
+        "circuit": "df580ed535425f54",
+        "parent": "12e6718cbeacec5e",
+        "screen": {
+          "readout": "073bafcadcc2046a",
+          "shots": 300000000000,
+          "accepted": 165187381506,
+          "failures": 10673983,
+          "discarded": 0,
+          "flagged": 134812618494,
+          "per_billion": 64617.42357488907,
+          "seed": 118642215309816700822066413092441585146
+        },
+        "tune": {
+          "readout": "073bafcadcc2046a",
+          "shots": 20000000000000,
+          "accepted": 11012495396137,
+          "failures": 711514531,
+          "discarded": 0,
+          "flagged": 8987504603863,
+          "per_billion": 64609.74605715499,
+          "seed": 141610588260314797954822156060216119820
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "native-logicals",
+        "policy": "ancillas-first",
+        "circuit": "a6a98915da6f0fbe",
+        "parent": "12e6718cbeacec5e",
+        "screen": {
+          "readout": "c2f7dc2aa93353a6",
+          "shots": 300000000000,
+          "accepted": 164742112566,
+          "failures": 10509275,
+          "discarded": 0,
+          "flagged": 135257887434,
+          "per_billion": 63792.28016630969,
+          "seed": 228231573943835771291519488566005271336
+        },
+        "tune": {
+          "readout": "c2f7dc2aa93353a6",
+          "shots": 20000000000000,
+          "accepted": 10982749516095,
+          "failures": 700461313,
+          "discarded": 0,
+          "flagged": 9017250483905,
+          "per_billion": 63778.31998931488,
+          "seed": 180723406948448445507878039849109169898
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "native-logicals",
+        "policy": "reverse-ready",
+        "circuit": "0a5f3dad7a805ac5",
+        "parent": "12e6718cbeacec5e",
+        "screen": {
+          "readout": "c9ee17caff1242bd",
+          "shots": 300000000000,
+          "accepted": 160637822161,
+          "failures": 17895041,
+          "discarded": 0,
+          "flagged": 139362177839,
+          "per_billion": 111399.92287784263,
+          "seed": 308881850750669142985249254403252126798
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "native-logicals",
+        "policy": "original",
+        "circuit": "b6617a2e1b017d8d",
+        "parent": "b6617a2e1b017d8d",
+        "screen": {
+          "readout": "a759525176ac94c7",
+          "shots": 300000000000,
+          "accepted": 163976095061,
+          "failures": 19883560,
+          "discarded": 0,
+          "flagged": 136023904939,
+          "per_billion": 121258.89442972286,
+          "seed": 135946220264069503244931059101157855490
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "native-logicals",
+        "policy": "critical-path",
+        "circuit": "2d3e7c6212c73cf8",
+        "parent": "b6617a2e1b017d8d",
+        "screen": {
+          "readout": "0a58421ff6811c79",
+          "shots": 300000000000,
+          "accepted": 165920715814,
+          "failures": 20721132,
+          "discarded": 0,
+          "flagged": 134079284186,
+          "per_billion": 124885.74376227226,
+          "seed": 199615704191217162963454290575666453060
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "native-logicals",
+        "policy": "ancillas-first",
+        "circuit": "9001b94ef0db882b",
+        "parent": "b6617a2e1b017d8d",
+        "screen": {
+          "readout": "de658df662ba305d",
+          "shots": 300000000000,
+          "accepted": 164991268117,
+          "failures": 20505942,
+          "discarded": 0,
+          "flagged": 135008731883,
+          "per_billion": 124285.01358907463,
+          "seed": 170076492353003005990449520972714563901
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "native-logicals",
+        "policy": "reverse-ready",
+        "circuit": "6f712c9440ffa135",
+        "parent": "b6617a2e1b017d8d",
+        "screen": {
+          "readout": "184c6b3422a1a16d",
+          "shots": 300000000000,
+          "accepted": 161252365902,
+          "failures": 16913371,
+          "discarded": 0,
+          "flagged": 138747634098,
+          "per_billion": 104887.58354267487,
+          "seed": 164551993305212937980492779026868200417
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "native-logicals",
+        "policy": "original",
+        "circuit": "2eeafa342df01620",
+        "parent": "2eeafa342df01620",
+        "screen": {
+          "readout": "f23580b2fab9f0ea",
+          "shots": 300000000000,
+          "accepted": 163676044624,
+          "failures": 16417863,
+          "discarded": 0,
+          "flagged": 136323955376,
+          "per_billion": 100307.06104681021,
+          "seed": 91889807765981007087019060732242872987
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "native-logicals",
+        "policy": "critical-path",
+        "circuit": "a1e61d2ea0487290",
+        "parent": "2eeafa342df01620",
+        "screen": {
+          "readout": "5a9358ca1a059fe6",
+          "shots": 300000000000,
+          "accepted": 163509361365,
+          "failures": 16857997,
+          "discarded": 0,
+          "flagged": 136490638635,
+          "per_billion": 103101.11212756862,
+          "seed": 261711600496048674697524539431058962236
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "native-logicals",
+        "policy": "ancillas-first",
+        "circuit": "9c738be56b7c7c26",
+        "parent": "2eeafa342df01620",
+        "screen": {
+          "readout": "633f6a182fdcd477",
+          "shots": 300000000000,
+          "accepted": 163392221654,
+          "failures": 16415610,
+          "discarded": 0,
+          "flagged": 136607778346,
+          "per_billion": 100467.51206285547,
+          "seed": 82182651410459910920196613876547069989
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "native-logicals",
+        "policy": "reverse-ready",
+        "circuit": "b80eddd6e2bde703",
+        "parent": "2eeafa342df01620",
+        "screen": {
+          "readout": "cb19d22ef0487e39",
+          "shots": 300000000000,
+          "accepted": 160840121437,
+          "failures": 15659320,
+          "discarded": 0,
+          "flagged": 139159878563,
+          "per_billion": 97359.53852866028,
+          "seed": 142249741494012304586658780010010201452
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "native-logicals",
+        "policy": "original",
+        "circuit": "7e05f691b18ee6a7",
+        "parent": "7e05f691b18ee6a7",
+        "screen": {
+          "readout": "34ba7240aea19685",
+          "shots": 300000000000,
+          "accepted": 159911527375,
+          "failures": 18140137,
+          "discarded": 0,
+          "flagged": 140088472625,
+          "per_billion": 113438.58255734455,
+          "seed": 102421596487861882633939369539087286928
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "native-logicals",
+        "policy": "critical-path",
+        "circuit": "3f0c36a596c9f203",
+        "parent": "7e05f691b18ee6a7",
+        "screen": {
+          "readout": "989d8fae4b9c9c47",
+          "shots": 300000000000,
+          "accepted": 162764287031,
+          "failures": 18489036,
+          "discarded": 0,
+          "flagged": 137235712969,
+          "per_billion": 113593.93597490208,
+          "seed": 97823856705896334952008387611166653007
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "native-logicals",
+        "policy": "ancillas-first",
+        "circuit": "d627618945b2070a",
+        "parent": "7e05f691b18ee6a7",
+        "screen": {
+          "readout": "ebc3da5a2ea1e9ef",
+          "shots": 300000000000,
+          "accepted": 161336537572,
+          "failures": 18315003,
+          "discarded": 0,
+          "flagged": 138663462428,
+          "per_billion": 113520.49123916846,
+          "seed": 307422758344899422577070882009631863492
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "native-logicals",
+        "policy": "reverse-ready",
+        "circuit": "f94963149ed6aedb",
+        "parent": "7e05f691b18ee6a7",
+        "screen": {
+          "readout": "4af170cee1f7bff6",
+          "shots": 300000000000,
+          "accepted": 158704390117,
+          "failures": 15850450,
+          "discarded": 0,
+          "flagged": 141295609883,
+          "per_billion": 99874.04877908378,
+          "seed": 132904526717379109997055679677967842024
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-logicals-1",
+        "policy": "original",
+        "circuit": "63dbfa38609d2671",
+        "parent": "63dbfa38609d2671",
+        "screen": {
+          "readout": "c62ff25ad3535131",
+          "shots": 300000000000,
+          "accepted": 171675083306,
+          "failures": 17660399,
+          "discarded": 0,
+          "flagged": 128324916694,
+          "per_billion": 102871.0670174626,
+          "seed": 243997389716916086938135354734899026498
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-logicals-1",
+        "policy": "critical-path",
+        "circuit": "7bb5a84276e2eab1",
+        "parent": "63dbfa38609d2671",
+        "screen": {
+          "readout": "24f0b83a5130d57b",
+          "shots": 300000000000,
+          "accepted": 172364292643,
+          "failures": 17627790,
+          "discarded": 0,
+          "flagged": 127635707357,
+          "per_billion": 102270.54414634813,
+          "seed": 38233997869804082683668264063840544116
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-logicals-1",
+        "policy": "ancillas-first",
+        "circuit": "53ef425f2fef8ec9",
+        "parent": "63dbfa38609d2671",
+        "screen": {
+          "readout": "704a612b5d9ee80c",
+          "shots": 300000000000,
+          "accepted": 171723625393,
+          "failures": 17589551,
+          "discarded": 0,
+          "flagged": 128276374607,
+          "per_billion": 102429.41796590445,
+          "seed": 65660460667613706626074735120788363147
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-logicals-1",
+        "policy": "reverse-ready",
+        "circuit": "401b3c004009b09e",
+        "parent": "63dbfa38609d2671",
+        "screen": {
+          "readout": "394ee5803e7fdac7",
+          "shots": 300000000000,
+          "accepted": 168103034953,
+          "failures": 13568612,
+          "discarded": 0,
+          "flagged": 131896965047,
+          "per_billion": 80716.04420344734,
+          "seed": 237269469969726254556094571214179458867
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-logicals-1",
+        "policy": "original",
+        "circuit": "b67c6e11d6ca7d38",
+        "parent": "b67c6e11d6ca7d38",
+        "screen": {
+          "readout": "dcb5dfd98cff8c56",
+          "shots": 300000000000,
+          "accepted": 168936560326,
+          "failures": 16703201,
+          "discarded": 0,
+          "flagged": 131063439674,
+          "per_billion": 98872.62394692733,
+          "seed": 225718597036869040792758514416685524389
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-logicals-1",
+        "policy": "critical-path",
+        "circuit": "2dbe540a8564e0f1",
+        "parent": "b67c6e11d6ca7d38",
+        "screen": {
+          "readout": "f3cb32a52f233833",
+          "shots": 300000000000,
+          "accepted": 170744979793,
+          "failures": 17241385,
+          "discarded": 0,
+          "flagged": 129255020207,
+          "per_billion": 100977.4051389524,
+          "seed": 177742778122960206441844929133052013332
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-logicals-1",
+        "policy": "ancillas-first",
+        "circuit": "a0967181502a9e4f",
+        "parent": "b67c6e11d6ca7d38",
+        "screen": {
+          "readout": "03d0dbe41807c143",
+          "shots": 300000000000,
+          "accepted": 169700681130,
+          "failures": 17148824,
+          "discarded": 0,
+          "flagged": 130299318870,
+          "per_billion": 101053.35986756036,
+          "seed": 210148624408265503909249405507908855981
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-logicals-1",
+        "policy": "reverse-ready",
+        "circuit": "e89feb9f8b67c63e",
+        "parent": "b67c6e11d6ca7d38",
+        "screen": {
+          "readout": "47b147d40bf7916b",
+          "shots": 300000000000,
+          "accepted": 167695767201,
+          "failures": 13983568,
+          "discarded": 0,
+          "flagged": 132304232799,
+          "per_billion": 83386.52926903819,
+          "seed": 280001698737365968210727428317445873690
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-logicals-1",
+        "policy": "original",
+        "circuit": "04028040e2203d4b",
+        "parent": "04028040e2203d4b",
+        "screen": {
+          "readout": "6baff4bedb2c89af",
+          "shots": 300000000000,
+          "accepted": 170242346595,
+          "failures": 20904176,
+          "discarded": 0,
+          "flagged": 129757653405,
+          "per_billion": 122790.69466617628,
+          "seed": 138628928297575603377435060082770061493
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-logicals-1",
+        "policy": "critical-path",
+        "circuit": "33284cff43922b03",
+        "parent": "04028040e2203d4b",
+        "screen": {
+          "readout": "51d344c19128040e",
+          "shots": 300000000000,
+          "accepted": 172065146961,
+          "failures": 20771867,
+          "discarded": 0,
+          "flagged": 127934853039,
+          "per_billion": 120720.94417068738,
+          "seed": 317646280050123400140390355427440712932
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-logicals-1",
+        "policy": "ancillas-first",
+        "circuit": "3f3edaa5d16606b1",
+        "parent": "04028040e2203d4b",
+        "screen": {
+          "readout": "62d1d6aeb4ccdedb",
+          "shots": 300000000000,
+          "accepted": 170767474971,
+          "failures": 20608262,
+          "discarded": 0,
+          "flagged": 129232525029,
+          "per_billion": 120680.25251002703,
+          "seed": 260265028590475946356887956746477065895
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-logicals-1",
+        "policy": "reverse-ready",
+        "circuit": "feaef73928dc7eb5",
+        "parent": "04028040e2203d4b",
+        "screen": {
+          "readout": "8971cd977bdcce40",
+          "shots": 300000000000,
+          "accepted": 166174302473,
+          "failures": 16154763,
+          "discarded": 0,
+          "flagged": 133825697527,
+          "per_billion": 97215.7713893508,
+          "seed": 12772223514468945187246294476938291073
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-logicals-1",
+        "policy": "original",
+        "circuit": "b3aabf17ee68378e",
+        "parent": "b3aabf17ee68378e",
+        "screen": {
+          "readout": "e4df056ad2ab312b",
+          "shots": 300000000000,
+          "accepted": 169098338804,
+          "failures": 18912977,
+          "discarded": 0,
+          "flagged": 130901661196,
+          "per_billion": 111846.02482654677,
+          "seed": 102849353766383935178717405064329421459
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-logicals-1",
+        "policy": "critical-path",
+        "circuit": "34189c3089dc7520",
+        "parent": "b3aabf17ee68378e",
+        "screen": {
+          "readout": "6e6674779baf0171",
+          "shots": 300000000000,
+          "accepted": 171421304482,
+          "failures": 18922238,
+          "discarded": 0,
+          "flagged": 128578695518,
+          "per_billion": 110384.4009190055,
+          "seed": 210427064845543036124310573649332243501
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-logicals-1",
+        "policy": "ancillas-first",
+        "circuit": "a65ec51090d1c038",
+        "parent": "b3aabf17ee68378e",
+        "screen": {
+          "readout": "6907d2a6bddc6ead",
+          "shots": 300000000000,
+          "accepted": 170619343250,
+          "failures": 19032427,
+          "discarded": 0,
+          "flagged": 129380656750,
+          "per_billion": 111549.05790554319,
+          "seed": 292739639210570139832919689360327924390
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-logicals-1",
+        "policy": "reverse-ready",
+        "circuit": "38a58bd2dbeeb908",
+        "parent": "b3aabf17ee68378e",
+        "screen": {
+          "readout": "bd434e7932fab6dd",
+          "shots": 300000000000,
+          "accepted": 171649291991,
+          "failures": 13995942,
+          "discarded": 0,
+          "flagged": 128350708009,
+          "per_billion": 81538.01182432982,
+          "seed": 262388103093248637238054161375152669688
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-logicals-1",
+        "policy": "original",
+        "circuit": "27e7f155fbdbc703",
+        "parent": "27e7f155fbdbc703",
+        "screen": {
+          "readout": "7b9934350c6096d7",
+          "shots": 300000000000,
+          "accepted": 168578025358,
+          "failures": 21683447,
+          "discarded": 0,
+          "flagged": 131421974642,
+          "per_billion": 128625.58422992582,
+          "seed": 329943537699631352994562860534416562881
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-logicals-1",
+        "policy": "critical-path",
+        "circuit": "67d927fb13b70484",
+        "parent": "27e7f155fbdbc703",
+        "screen": {
+          "readout": "0a341993bd171b20",
+          "shots": 300000000000,
+          "accepted": 170176589033,
+          "failures": 21541415,
+          "discarded": 0,
+          "flagged": 129823410967,
+          "per_billion": 126582.71694364946,
+          "seed": 79211517370664694165248088371413461290
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-logicals-1",
+        "policy": "ancillas-first",
+        "circuit": "1c6cfa5676634b83",
+        "parent": "27e7f155fbdbc703",
+        "screen": {
+          "readout": "b2e94b4dc64acbe8",
+          "shots": 300000000000,
+          "accepted": 168858728505,
+          "failures": 21547595,
+          "discarded": 0,
+          "flagged": 131141271495,
+          "per_billion": 127607.23233422881,
+          "seed": 322633266321974238565559343178192146560
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-logicals-1",
+        "policy": "reverse-ready",
+        "circuit": "992677cb382d62c2",
+        "parent": "27e7f155fbdbc703",
+        "screen": {
+          "readout": "441ec67e829b1065",
+          "shots": 300000000000,
+          "accepted": 165911218568,
+          "failures": 16575513,
+          "discarded": 0,
+          "flagged": 134088781432,
+          "per_billion": 99905.92042578722,
+          "seed": 152992578734754595977318212178129926273
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-logicals-2",
+        "policy": "original",
+        "circuit": "e3f5c6cd605172a9",
+        "parent": "e3f5c6cd605172a9",
+        "screen": {
+          "readout": "c2fbdb76b1333e8c",
+          "shots": 300000000000,
+          "accepted": 169073195702,
+          "failures": 15562277,
+          "discarded": 0,
+          "flagged": 130926804298,
+          "per_billion": 92044.61378626389,
+          "seed": 157753445311330128275666929985402821750
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-logicals-2",
+        "policy": "critical-path",
+        "circuit": "42ea7df0de51b202",
+        "parent": "e3f5c6cd605172a9",
+        "screen": {
+          "readout": "6aba4c21ca30b026",
+          "shots": 300000000000,
+          "accepted": 170413615447,
+          "failures": 16267086,
+          "discarded": 0,
+          "flagged": 129586384553,
+          "per_billion": 95456.4924717485,
+          "seed": 163883587300027580839770701223943283486
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-logicals-2",
+        "policy": "ancillas-first",
+        "circuit": "b31a8652ec781b48",
+        "parent": "e3f5c6cd605172a9",
+        "screen": {
+          "readout": "8e5c4474a04dd6da",
+          "shots": 300000000000,
+          "accepted": 169886503780,
+          "failures": 16063677,
+          "discarded": 0,
+          "flagged": 130113496220,
+          "per_billion": 94555.34514267347,
+          "seed": 272514067789586980629259705582574571452
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-logicals-2",
+        "policy": "reverse-ready",
+        "circuit": "23a09a158af39938",
+        "parent": "e3f5c6cd605172a9",
+        "screen": {
+          "readout": "02215f4ba57532cc",
+          "shots": 300000000000,
+          "accepted": 166084917663,
+          "failures": 17448301,
+          "discarded": 0,
+          "flagged": 133915082337,
+          "per_billion": 105056.50510303436,
+          "seed": 254745047802026588870851497942166092621
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-logicals-2",
+        "policy": "original",
+        "circuit": "1b3e176aa9a2d9d6",
+        "parent": "1b3e176aa9a2d9d6",
+        "screen": {
+          "readout": "18813d119f573b99",
+          "shots": 300000000000,
+          "accepted": 167967361990,
+          "failures": 16417951,
+          "discarded": 0,
+          "flagged": 132032638010,
+          "per_billion": 97744.88808711212,
+          "seed": 282703031382808518963704836797867091659
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-logicals-2",
+        "policy": "critical-path",
+        "circuit": "e5c7d32521e9fece",
+        "parent": "1b3e176aa9a2d9d6",
+        "screen": {
+          "readout": "37c6dc4179577915",
+          "shots": 300000000000,
+          "accepted": 170218203465,
+          "failures": 17450770,
+          "discarded": 0,
+          "flagged": 129781796535,
+          "per_billion": 102519.99871205432,
+          "seed": 17654277470872427581323939454395157376
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-logicals-2",
+        "policy": "ancillas-first",
+        "circuit": "de36ad54a4ff7a20",
+        "parent": "1b3e176aa9a2d9d6",
+        "screen": {
+          "readout": "e4c6d87b3116affa",
+          "shots": 300000000000,
+          "accepted": 169786844801,
+          "failures": 17362534,
+          "discarded": 0,
+          "flagged": 130213155199,
+          "per_billion": 102260.77303191478,
+          "seed": 119802021635634678873191285134762435612
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-logicals-2",
+        "policy": "reverse-ready",
+        "circuit": "bdebf21ff50e9d18",
+        "parent": "1b3e176aa9a2d9d6",
+        "screen": {
+          "readout": "59e79073efb4b607",
+          "shots": 300000000000,
+          "accepted": 166424341601,
+          "failures": 18820096,
+          "discarded": 0,
+          "flagged": 133575658399,
+          "per_billion": 113084.99597445254,
+          "seed": 153423008991083265431417574944565071210
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-logicals-2",
+        "policy": "original",
+        "circuit": "5506b161ee53d8d5",
+        "parent": "5506b161ee53d8d5",
+        "screen": {
+          "readout": "ba113fcd1b75232e",
+          "shots": 300000000000,
+          "accepted": 169156981584,
+          "failures": 20720722,
+          "discarded": 0,
+          "flagged": 130843018416,
+          "per_billion": 122494.03959546595,
+          "seed": 212455795247463686456950912021919405069
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-logicals-2",
+        "policy": "critical-path",
+        "circuit": "e133433fba5e489c",
+        "parent": "5506b161ee53d8d5",
+        "screen": {
+          "readout": "7c2e6bc7bf5216fe",
+          "shots": 300000000000,
+          "accepted": 170306157467,
+          "failures": 20887709,
+          "discarded": 0,
+          "flagged": 129693842533,
+          "per_billion": 122647.99647098716,
+          "seed": 82492854723062946072255506124741714164
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-logicals-2",
+        "policy": "ancillas-first",
+        "circuit": "ac47e172ba05b6a6",
+        "parent": "5506b161ee53d8d5",
+        "screen": {
+          "readout": "35762d6e78a98e65",
+          "shots": 300000000000,
+          "accepted": 169726379745,
+          "failures": 20618940,
+          "discarded": 0,
+          "flagged": 130273620255,
+          "per_billion": 121483.41366249767,
+          "seed": 43191834293341223615215418196016127668
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-logicals-2",
+        "policy": "reverse-ready",
+        "circuit": "450473701d773033",
+        "parent": "5506b161ee53d8d5",
+        "screen": {
+          "readout": "3b4143188a126517",
+          "shots": 300000000000,
+          "accepted": 167876895978,
+          "failures": 13540837,
+          "discarded": 0,
+          "flagged": 132123104022,
+          "per_billion": 80659.32432878973,
+          "seed": 179710696677401490086747358860845596288
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-logicals-2",
+        "policy": "original",
+        "circuit": "df829a252504b36a",
+        "parent": "df829a252504b36a",
+        "screen": {
+          "readout": "b0ec052f91a321bf",
+          "shots": 300000000000,
+          "accepted": 168580365146,
+          "failures": 21193292,
+          "discarded": 0,
+          "flagged": 131419634854,
+          "per_billion": 125716.25397563605,
+          "seed": 14486710232130139299935981552757108966
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-logicals-2",
+        "policy": "critical-path",
+        "circuit": "5c0cf9ee6025d2ef",
+        "parent": "df829a252504b36a",
+        "screen": {
+          "readout": "7b05826009638464",
+          "shots": 300000000000,
+          "accepted": 170617172899,
+          "failures": 22484083,
+          "discarded": 0,
+          "flagged": 129382827101,
+          "per_billion": 131780.8906217774,
+          "seed": 198191435271169520684043527131884295812
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-logicals-2",
+        "policy": "ancillas-first",
+        "circuit": "bf43505b49daf35b",
+        "parent": "df829a252504b36a",
+        "screen": {
+          "readout": "6485b5697010bf5b",
+          "shots": 300000000000,
+          "accepted": 170128435184,
+          "failures": 22148222,
+          "discarded": 0,
+          "flagged": 129871564816,
+          "per_billion": 130185.30368568843,
+          "seed": 89477195043599891293283558544048596125
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-logicals-2",
+        "policy": "reverse-ready",
+        "circuit": "6ae372caed59ea8e",
+        "parent": "df829a252504b36a",
+        "screen": {
+          "readout": "992d591f4e331bee",
+          "shots": 300000000000,
+          "accepted": 167016515820,
+          "failures": 15036354,
+          "discarded": 0,
+          "flagged": 132983484180,
+          "per_billion": 90029.14428058868,
+          "seed": 99361177184703935853885700487967315684
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-logicals-2",
+        "policy": "original",
+        "circuit": "41cc9527e6d152ef",
+        "parent": "41cc9527e6d152ef",
+        "screen": {
+          "readout": "4d42b9851535f8e4",
+          "shots": 300000000000,
+          "accepted": 168563044663,
+          "failures": 21820933,
+          "discarded": 0,
+          "flagged": 131436955337,
+          "per_billion": 129452.65104593681,
+          "seed": 145650509827614303793428463592488832064
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-logicals-2",
+        "policy": "critical-path",
+        "circuit": "00d06c7bf66522b9",
+        "parent": "41cc9527e6d152ef",
+        "screen": {
+          "readout": "cce3b4746aae8427",
+          "shots": 300000000000,
+          "accepted": 170663496386,
+          "failures": 21897504,
+          "discarded": 0,
+          "flagged": 129336503614,
+          "per_billion": 128308.07093318354,
+          "seed": 218852013667416855699271744936014763287
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-logicals-2",
+        "policy": "ancillas-first",
+        "circuit": "5db7cb3b82f72b64",
+        "parent": "41cc9527e6d152ef",
+        "screen": {
+          "readout": "041504ed38075489",
+          "shots": 300000000000,
+          "accepted": 169422233515,
+          "failures": 21902277,
+          "discarded": 0,
+          "flagged": 130577766485,
+          "per_billion": 129276.2853233242,
+          "seed": 318738729338975028868741714820768869312
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-logicals-2",
+        "policy": "reverse-ready",
+        "circuit": "d23166ef7ae1d484",
+        "parent": "41cc9527e6d152ef",
+        "screen": {
+          "readout": "d45d5df961bcb50b",
+          "shots": 300000000000,
+          "accepted": 168687173656,
+          "failures": 14287902,
+          "discarded": 0,
+          "flagged": 131312826344,
+          "per_billion": 84700.58327693012,
+          "seed": 17479700138912443075072160205569287116
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-logicals-3",
+        "policy": "original",
+        "circuit": "7cca6db12adace75",
+        "parent": "7cca6db12adace75",
+        "screen": {
+          "readout": "3103c466325d85f7",
+          "shots": 300000000000,
+          "accepted": 172613208838,
+          "failures": 19660828,
+          "discarded": 0,
+          "flagged": 127386791162,
+          "per_billion": 113901.06314779173,
+          "seed": 304343284202299036738242052026214241861
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-logicals-3",
+        "policy": "critical-path",
+        "circuit": "48f96b5e66cc1cdf",
+        "parent": "7cca6db12adace75",
+        "screen": {
+          "readout": "dd50dd9dfbe16758",
+          "shots": 300000000000,
+          "accepted": 173444273471,
+          "failures": 19974369,
+          "discarded": 0,
+          "flagged": 126555726529,
+          "per_billion": 115163.03536732061,
+          "seed": 340126045097696921306254582604060065505
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-logicals-3",
+        "policy": "ancillas-first",
+        "circuit": "4708ce5b306c3f35",
+        "parent": "7cca6db12adace75",
+        "screen": {
+          "readout": "ce60db9a1aafec98",
+          "shots": 300000000000,
+          "accepted": 172658592490,
+          "failures": 19662856,
+          "discarded": 0,
+          "flagged": 127341407510,
+          "per_billion": 113882.86975140742,
+          "seed": 67077854856561552623530943763265494329
+        }
+      },
+      {
+        "route": "joint_resource",
+        "group": "pivot-logicals-3",
+        "policy": "reverse-ready",
+        "circuit": "b4551fc4ad4a7b06",
+        "parent": "7cca6db12adace75",
+        "screen": {
+          "readout": "0054408215efd35b",
+          "shots": 300000000000,
+          "accepted": 172022960898,
+          "failures": 13225700,
+          "discarded": 0,
+          "flagged": 127977039102,
+          "per_billion": 76883.34121770001,
+          "seed": 137834350626149221008989697891906363230
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-logicals-3",
+        "policy": "original",
+        "circuit": "0646cd91828fd850",
+        "parent": "0646cd91828fd850",
+        "screen": {
+          "readout": "e4468afacda06829",
+          "shots": 300000000000,
+          "accepted": 171086329538,
+          "failures": 18933548,
+          "discarded": 0,
+          "flagged": 128913670462,
+          "per_billion": 110666.6327527628,
+          "seed": 79388868306213090684806078516179657605
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-logicals-3",
+        "policy": "critical-path",
+        "circuit": "a10b07c1cf5993e9",
+        "parent": "0646cd91828fd850",
+        "screen": {
+          "readout": "e4416305eec5adb5",
+          "shots": 300000000000,
+          "accepted": 171881020456,
+          "failures": 19082846,
+          "discarded": 0,
+          "flagged": 128118979544,
+          "per_billion": 111023.5786904991,
+          "seed": 28236651635592502867995192629923501107
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-logicals-3",
+        "policy": "ancillas-first",
+        "circuit": "887175a8db32a540",
+        "parent": "0646cd91828fd850",
+        "screen": {
+          "readout": "2a8e1e1da1fe1979",
+          "shots": 300000000000,
+          "accepted": 171444519276,
+          "failures": 18726847,
+          "discarded": 0,
+          "flagged": 128555480724,
+          "per_billion": 109229.77928418103,
+          "seed": 244440507270372280491391903560346399070
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "group": "pivot-logicals-3",
+        "policy": "reverse-ready",
+        "circuit": "db4733ea9b36860a",
+        "parent": "0646cd91828fd850",
+        "screen": {
+          "readout": "b04a15885ff9df37",
+          "shots": 300000000000,
+          "accepted": 172035916734,
+          "failures": 13401462,
+          "discarded": 0,
+          "flagged": 127964083266,
+          "per_billion": 77899.20996974829,
+          "seed": 288708900307903000396876770521054437860
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-logicals-3",
+        "policy": "original",
+        "circuit": "09a0dc2b3a1aeb03",
+        "parent": "09a0dc2b3a1aeb03",
+        "screen": {
+          "readout": "d220aa151d6c1c93",
+          "shots": 300000000000,
+          "accepted": 170542728697,
+          "failures": 22068806,
+          "discarded": 0,
+          "flagged": 129457271303,
+          "per_billion": 129403.38276872082,
+          "seed": 195468026382835752443222148893881160669
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-logicals-3",
+        "policy": "critical-path",
+        "circuit": "b61026e495e990b8",
+        "parent": "09a0dc2b3a1aeb03",
+        "screen": {
+          "readout": "750ae998155e81e1",
+          "shots": 300000000000,
+          "accepted": 171391731964,
+          "failures": 21883247,
+          "discarded": 0,
+          "flagged": 128608268036,
+          "per_billion": 127679.71213801883,
+          "seed": 261393333945972406907791494532135953907
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-logicals-3",
+        "policy": "ancillas-first",
+        "circuit": "78757ecd7e50e97c",
+        "parent": "09a0dc2b3a1aeb03",
+        "screen": {
+          "readout": "e2592f69f8548f7f",
+          "shots": 300000000000,
+          "accepted": 171191550377,
+          "failures": 21472618,
+          "discarded": 0,
+          "flagged": 128808449623,
+          "per_billion": 125430.36121065995,
+          "seed": 239290826296750034065760488299897077821
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "group": "pivot-logicals-3",
+        "policy": "reverse-ready",
+        "circuit": "c7df77face3feadd",
+        "parent": "09a0dc2b3a1aeb03",
+        "screen": {
+          "readout": "d0608103f36d5516",
+          "shots": 300000000000,
+          "accepted": 167023665465,
+          "failures": 15348324,
+          "discarded": 0,
+          "flagged": 132976334535,
+          "per_billion": 91893.10962173955,
+          "seed": 20818728274648805937413833799283673763
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-logicals-3",
+        "policy": "original",
+        "circuit": "24828e0848556130",
+        "parent": "24828e0848556130",
+        "screen": {
+          "readout": "6cb7b3ff1f8907ef",
+          "shots": 300000000000,
+          "accepted": 169223262716,
+          "failures": 20441735,
+          "discarded": 0,
+          "flagged": 130776737284,
+          "per_billion": 120797.42862721227,
+          "seed": 127664244735993728679645058879120878601
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-logicals-3",
+        "policy": "critical-path",
+        "circuit": "6fbb0c9bc3a98234",
+        "parent": "24828e0848556130",
+        "screen": {
+          "readout": "39d1a8a3a80663a4",
+          "shots": 300000000000,
+          "accepted": 170822720321,
+          "failures": 21350542,
+          "discarded": 0,
+          "flagged": 129177279679,
+          "per_billion": 124986.54722205171,
+          "seed": 211461320248686176702813678323784534873
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-logicals-3",
+        "policy": "ancillas-first",
+        "circuit": "024fc7b7f3431f59",
+        "parent": "24828e0848556130",
+        "screen": {
+          "readout": "f9e568dca946d02e",
+          "shots": 300000000000,
+          "accepted": 170397374164,
+          "failures": 20771934,
+          "discarded": 0,
+          "flagged": 129602625836,
+          "per_billion": 121902.89963041288,
+          "seed": 34147041999190744715719523452208136396
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-logicals-3",
+        "policy": "reverse-ready",
+        "circuit": "80ad839fcdc0d027",
+        "parent": "24828e0848556130",
+        "screen": {
+          "readout": "c9734291e45fb7c0",
+          "shots": 300000000000,
+          "accepted": 166998258142,
+          "failures": 14957007,
+          "discarded": 0,
+          "flagged": 133001741858,
+          "per_billion": 89563.85034436667,
+          "seed": 226833727801126279689778957287628958832
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-logicals-3",
+        "policy": "original",
+        "circuit": "b5d362ac941a42bc",
+        "parent": "b5d362ac941a42bc",
+        "screen": {
+          "readout": "366be0600e55ecb9",
+          "shots": 300000000000,
+          "accepted": 167264157732,
+          "failures": 20990591,
+          "discarded": 0,
+          "flagged": 132735842268,
+          "per_billion": 125493.65796366429,
+          "seed": 42452742258904829659742267589433614727
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-logicals-3",
+        "policy": "critical-path",
+        "circuit": "332bc93c306f135d",
+        "parent": "b5d362ac941a42bc",
+        "screen": {
+          "readout": "b60dd5147179de02",
+          "shots": 300000000000,
+          "accepted": 168823326544,
+          "failures": 21323630,
+          "discarded": 0,
+          "flagged": 131176673456,
+          "per_billion": 126307.36780584925,
+          "seed": 251352004674199687542491712972316223259
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-logicals-3",
+        "policy": "ancillas-first",
+        "circuit": "52ea2ea8f14b16a1",
+        "parent": "b5d362ac941a42bc",
+        "screen": {
+          "readout": "08f0f17e958f2a42",
+          "shots": 300000000000,
+          "accepted": 167888436974,
+          "failures": 20511700,
+          "discarded": 0,
+          "flagged": 132111563026,
+          "per_billion": 122174.58432337744,
+          "seed": 34968941547538155317706468141987916217
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "group": "pivot-logicals-3",
+        "policy": "reverse-ready",
+        "circuit": "92be48d667722509",
+        "parent": "b5d362ac941a42bc",
+        "screen": {
+          "readout": "eea218d09526fb5a",
+          "shots": 300000000000,
+          "accepted": 165990701142,
+          "failures": 15216486,
+          "discarded": 0,
+          "flagged": 134009298858,
+          "per_billion": 91670.71345148882,
+          "seed": 1925655476934655938138153288849644583
+        }
+      }
+    ],
+    "holdout": [
+      {
+        "route": "joint_resource",
+        "circuit": "311e29c452312b40",
+        "result": {
+          "readout": "e00f37e5ebddf907",
+          "shots": 200000000000000,
+          "accepted": 108578851315850,
+          "failures": 10806227494,
+          "discarded": 0,
+          "flagged": 91421148684150,
+          "per_billion": 99524.23849618073,
+          "seed": 95304048356372367354464860428350491231
+        }
+      },
+      {
+        "route": "critical_path_first",
+        "circuit": "71043a01d87e141f",
+        "result": {
+          "readout": "644c27793d94d34f",
+          "shots": 200000000000000,
+          "accepted": 109756748085831,
+          "failures": 13310071924,
+          "discarded": 0,
+          "flagged": 90243251914169,
+          "per_billion": 121268.82543560215,
+          "seed": 285160074668576760654481929528264361491
+        }
+      },
+      {
+        "route": "earliest_start_first",
+        "circuit": "26993fc320d1c6d0",
+        "result": {
+          "readout": "a51e56622c49c0c4",
+          "shots": 200000000000000,
+          "accepted": 105647311717243,
+          "failures": 8510455602,
+          "discarded": 0,
+          "flagged": 94352688282757,
+          "per_billion": 80555.34460524266,
+          "seed": 14067407308094776753123522296982637697
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "circuit": "f01312c7ca01f7f2",
+        "result": {
+          "readout": "440c64322df3ab61",
+          "shots": 200000000000000,
+          "accepted": 110600795714463,
+          "failures": 12497544932,
+          "discarded": 0,
+          "flagged": 89399204285537,
+          "per_billion": 112996.88082050323,
+          "seed": 179706998786291083898714900874493414042
+        }
+      },
+      {
+        "route": "sa_sequence_distance",
+        "circuit": "2f6b01daf6f08c5f",
+        "result": {
+          "readout": "51272b363ae00d55",
+          "shots": 200000000000000,
+          "accepted": 109608411939483,
+          "failures": 12366437871,
+          "discarded": 0,
+          "flagged": 90391588060517,
+          "per_billion": 112823.80295617966,
+          "seed": 235144969223284682927250438811140805985
+        }
+      },
+      {
+        "route": "active_spider_first",
+        "group": "pivot-cnot-2",
+        "policy": "reverse-ready",
+        "circuit": "55664f751b8acf9c",
+        "parent": "ad88c8b2383bd4da",
+        "screen": {
+          "readout": "d163f079040d7a61",
+          "shots": 300000000000,
+          "accepted": 170707635757,
+          "failures": 10622018,
+          "discarded": 0,
+          "flagged": 129292364243,
+          "per_billion": 62223.44977655422,
+          "seed": 224027592421189839799073331521147135876
+        },
+        "tune": {
+          "readout": "d163f079040d7a61",
+          "shots": 20000000000000,
+          "accepted": 11380505578570,
+          "failures": 708175381,
+          "discarded": 0,
+          "flagged": 8619494421430,
+          "per_billion": 62227.05802574587,
+          "seed": 36470983978704364075689374711168764845
+        },
+        "result": {
+          "readout": "d163f079040d7a61",
+          "shots": 200000000000000,
+          "accepted": 113805060615639,
+          "failures": 7081629459,
+          "discarded": 0,
+          "flagged": 86194939384361,
+          "per_billion": 62225.96271810121,
+          "seed": 89890444812059945453546870475581198559
+        }
+      }
+    ],
+    "comparison": {
+      "baseline": 80555.34460524266,
+      "candidate": 62225.96271810121,
+      "gain": 22.753775031270294,
+      "ci": [
+        22.749339585272786,
+        22.758210222600972
+      ]
+    }
+  }
+}

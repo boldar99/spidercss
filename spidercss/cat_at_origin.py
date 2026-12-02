@@ -6,7 +6,7 @@ import stim
 from spidercss.circuit_extraction import CatStateExtractor, StimBuilder
 from spidercss.draw import draw_forest_on_graph, display_digraph
 from spidercss.hook_errors import characterize_stabilizer_splits, get_exact_partial_splits
-from spidercss.spider_leg_matcher import match_edges
+from spidercss.spider_leg_matcher import match_edges, match_edges_from_order
 from spidercss.utils import find_pivots_in_matrix, load_qecc, count_operations, get_conj_M, is_perfect_code as check_is_perfect_code
 from spidercss.well_ordered_cat_state import well_ordered_ft_cat_state_data, well_ordered_composite_cat_state_data
 from spidercss.optimize_parity_matrix import has_unique_ones_property, row_optimize_matrix
@@ -14,6 +14,10 @@ from spidercss.joint_extraction_planner import plan_joint_extraction, materializ
 from spidercss.resource_targets import ReuseTarget, normalize_reuse_target
 from spidercss.resource_scheduling import plan_resource_aware_reuse
 from spidercss.stim_utils import get_cnot_depth
+
+
+class CompositeOrderError(ValueError):
+    """An edge order visits a later group of a composite spider too early."""
 
 
 def row_optimized_cat_at_origin(H: np.ndarray, d: int, basis="Z", max_basis_tries: int = 10_000,
@@ -29,11 +33,13 @@ def row_optimized_cat_at_origin(H: np.ndarray, d: int, basis="Z", max_basis_trie
     )
 
 
-def cat_at_origin(H: np.ndarray, d: int, draw_solutions=False, basis="Z", *,
-                  analyze_hook_errors=False, _hook_results=None,
-                  reuse_target: ReuseTarget | str = ReuseTarget.NONE,
-                  routing_heuristic: str | None = None,
-                  is_perfect_code: bool | None = None) -> stim.Circuit:
+def prepare_cat_routing(H, d, *, basis="Z", analyze_hook_errors=False, _hook_results=None,
+                        is_perfect_code=None, reuse_target=ReuseTarget.NONE, draw_solutions=False):
+    """Prepare the fixed spiders once. Return their edge groups and a route compiler.
+
+    The compiler returns the extracted circuit and the ordered edges of its final
+    matching. Under the no-reuse target it also applies the usual naive schedule.
+    """
     if not has_unique_ones_property(H):
         raise ValueError(f"H is not representing a bipartite graph state.")
 
@@ -149,75 +155,88 @@ def cat_at_origin(H: np.ndarray, d: int, draw_solutions=False, basis="Z", *,
                 )
 
     reuse_target = normalize_reuse_target(reuse_target)
-    
-    def _generate_circuit_for_heuristic(heuristic: str) -> stim.Circuit:
+    # Build global graphs
+    z_node_mapping: dict[tuple[int, int], int] = {}
+    x_node_mapping: dict[tuple[int, int], int] = {}
+    global_G = nx.Graph()
+    global_F = nx.Graph()
+    global_roots = {}
+    global_D = nx.DiGraph()
+    global_primary_paths = {}
+    i_idx, j_idx = 0, 0
+    k = 0
+    non_pivots_set = set(non_pivots)
+
+    while i_idx + j_idx < N:
+        curr_col = i_idx + j_idx
+        is_non_pivot = curr_col in non_pivots_set
+
+        if is_non_pivot:
+            graph, trees, digraph = x_graphs[i_idx], x_trees[i_idx], x_digraphs[i_idx]
+            node_mapping, root, index = x_node_mapping, x_roots[i_idx], i_idx
+        else:
+            row = pivots_perm[j_idx]
+            graph, trees, digraph = z_graphs[row], z_trees[row], z_digraphs[row]
+            node_mapping, root, index = z_node_mapping, z_roots[row], row
+        for node, data in graph.nodes(data=True):
+            node_mapping[(index, node)] = k
+            global_G.add_node(k, **data)
+            global_F.add_node(k)
+            global_D.add_node(k)
+            k += 1
+        for u, v, data in graph.edges(data=True):
+            u_prime = node_mapping[(index, u)]
+            v_prime = node_mapping[(index, v)]
+            global_G.add_edge(u_prime, v_prime, **data)
+        for u, v, data in trees.edges(data=True):
+            u_prime = node_mapping[(index, u)]
+            v_prime = node_mapping[(index, v)]
+            global_F.add_edge(u_prime, v_prime, **data)
+        for u, v, data in digraph.edges(data=True):
+            u_prime = node_mapping[(index, u)]
+            v_prime = node_mapping[(index, v)]
+            global_D.add_edge(u_prime, v_prime, **data)
+
+        global_roots[i_idx + j_idx] = node_mapping[(index, root[0])]
+        global_primary_paths[i_idx + j_idx] = nx.shortest_path(
+            global_F,
+            source=global_roots[i_idx + j_idx],
+            target=node_mapping[(index, x_mains[i_idx] if i_idx + j_idx in non_pivots else z_mains[pivots_perm[j_idx]])]
+        )
+        if i_idx + j_idx in non_pivots:
+            i_idx += 1
+        else:
+            j_idx += 1
+
+    def compile_route(heuristic=None, *, edge_order=None, rng=None):
+        if edge_order is not None:
+            if heuristic is not None or reuse_target != ReuseTarget.NONE:
+                raise ValueError("An explicit edge order requires the fixed no-reuse extraction.")
+            if len(edge_order) != len(edge_groups) or set(edge_order) != edge_groups.keys():
+                raise ValueError("The edge order must cover every non-pivot edge exactly once.")
+            last_group = {}
+            for edge in edge_order:
+                col = edge[1]
+                if edge_groups[edge] < last_group.get(col, 0):
+                    raise CompositeOrderError("The edge order reverses composite spider groups.")
+                last_group[col] = edge_groups[edge]
         if heuristic == "joint_resource":
             seed_heuristic = "critical_path_first"
             max_trials = 64
-        elif heuristic.startswith("joint_resource_"):
+        elif heuristic and heuristic.startswith("joint_resource_"):
             seed_heuristic = heuristic[len("joint_resource_"):]
             max_trials = 64
         else:
-            seed_heuristic = heuristic
+            seed_heuristic = heuristic or "sa_sequence_distance"
             max_trials = 0
 
-        matched_edges = match_edges(
-            H, non_pivots, z_digraphs, x_digraphs, z_candidates, x_candidates,
-            edge_groups=edge_groups, routing_heuristic=seed_heuristic
-        )
-
-        # Build global graphs
-        z_node_mapping: dict[tuple[int, int], int] = {}
-        x_node_mapping: dict[tuple[int, int], int] = {}
-        global_G = nx.Graph()
-        global_F = nx.Graph()
-        global_roots = {}
-        global_D = nx.DiGraph()
-        global_primary_paths = {}
-        i_idx, j_idx = 0, 0
-        k = 0
-        non_pivots_set = set(non_pivots)
-
-        while i_idx + j_idx < N:
-            curr_col = i_idx + j_idx
-            is_non_pivot = curr_col in non_pivots_set
-
-            if is_non_pivot:
-                graph, trees, digraph = x_graphs[i_idx], x_trees[i_idx], x_digraphs[i_idx]
-                node_mapping, root, index = x_node_mapping, x_roots[i_idx], i_idx
-            else:
-                row = pivots_perm[j_idx]
-                graph, trees, digraph = z_graphs[row], z_trees[row], z_digraphs[row]
-                node_mapping, root, index = z_node_mapping, z_roots[row], row
-            for node, data in graph.nodes(data=True):
-                node_mapping[(index, node)] = k
-                global_G.add_node(k, **data)
-                global_F.add_node(k)
-                global_D.add_node(k)
-                k += 1
-            for u, v, data in graph.edges(data=True):
-                u_prime = node_mapping[(index, u)]
-                v_prime = node_mapping[(index, v)]
-                global_G.add_edge(u_prime, v_prime, **data)
-            for u, v, data in trees.edges(data=True):
-                u_prime = node_mapping[(index, u)]
-                v_prime = node_mapping[(index, v)]
-                global_F.add_edge(u_prime, v_prime, **data)
-            for u, v, data in digraph.edges(data=True):
-                u_prime = node_mapping[(index, u)]
-                v_prime = node_mapping[(index, v)]
-                global_D.add_edge(u_prime, v_prime, **data)
-
-            global_roots[i_idx + j_idx] = node_mapping[(index, root[0])]
-            global_primary_paths[i_idx + j_idx] = nx.shortest_path(
-                global_F,
-                source=global_roots[i_idx + j_idx],
-                target=node_mapping[(index, x_mains[i_idx] if i_idx + j_idx in non_pivots else z_mains[pivots_perm[j_idx]])]
+        if edge_order is None:
+            matched_edges = match_edges(
+                H, non_pivots, z_digraphs, x_digraphs, z_candidates, x_candidates,
+                edge_groups=edge_groups, routing_heuristic=seed_heuristic, rng=rng,
             )
-            if i_idx + j_idx in non_pivots:
-                i_idx += 1
-            else:
-                j_idx += 1
+        else:
+            matched_edges = match_edges_from_order(edge_order, z_candidates, x_candidates, edge_groups)
 
         joint_plan = plan_joint_extraction(
             initial_matching=matched_edges,
@@ -257,7 +276,34 @@ def cat_at_origin(H: np.ndarray, d: int, draw_solutions=False, basis="Z", *,
             loc_G, global_F, global_roots, loc_D, global_primary_paths,
             node_order=joint_plan.node_order
         )
-        return circ
+        if reuse_target == ReuseTarget.NONE:
+            circ = plan_resource_aware_reuse(circ, N, heuristic="naive", target=ReuseTarget.NONE).circuit
+        return circ, tuple(edge for edge, _ in final_matched_edges)
+
+    return edge_groups, compile_route
+
+
+def cat_at_origin(H: np.ndarray, d: int, draw_solutions=False, basis="Z", *,
+                  analyze_hook_errors=False, _hook_results=None,
+                  reuse_target: ReuseTarget | str = ReuseTarget.NONE,
+                  routing_heuristic: str | None = None,
+                  edge_order: list[tuple[int, int]] | None = None,
+                  is_perfect_code: bool | None = None) -> stim.Circuit:
+    reuse_target = normalize_reuse_target(reuse_target)
+    if edge_order is not None and (routing_heuristic is not None or reuse_target != ReuseTarget.NONE):
+        raise ValueError("An explicit edge order requires the fixed no-reuse extraction.")
+    N = H.shape[1]
+    _, compile_route = prepare_cat_routing(
+        H, d, basis=basis, analyze_hook_errors=analyze_hook_errors, _hook_results=_hook_results,
+        reuse_target=reuse_target, is_perfect_code=is_perfect_code, draw_solutions=draw_solutions,
+    )
+    if reuse_target == ReuseTarget.NONE:
+        circuit, _ = compile_route(routing_heuristic, edge_order=edge_order)
+        return circuit
+
+    def _generate_circuit_for_heuristic(heuristic):
+        circuit, _ = compile_route(heuristic)
+        return circuit
 
     BENCHMARK_ROUTING_HEURISTICS = (
         "joint_resource",
@@ -268,14 +314,7 @@ def cat_at_origin(H: np.ndarray, d: int, draw_solutions=False, basis="Z", *,
         "joint_resource_earliest_start_first",
     )
 
-    if reuse_target == ReuseTarget.NONE:
-        base_circ = _generate_circuit_for_heuristic(routing_heuristic or "sa_sequence_distance")
-        reuse_plan = plan_resource_aware_reuse(
-            base_circ, N, heuristic="naive", target=ReuseTarget.NONE
-        )
-        return reuse_plan.circuit
-
-    elif reuse_target == ReuseTarget.QUBITS:
+    if reuse_target == ReuseTarget.QUBITS:
         best_circ = None
         best_qubits = float('inf')
         best_depth = float('inf')

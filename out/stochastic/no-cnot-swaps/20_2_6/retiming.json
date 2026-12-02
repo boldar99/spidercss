@@ -1,0 +1,460 @@
+{
+  "code": "20_2_6",
+  "gate_only_change": 0,
+  "trials": [
+    {
+      "route": "joint_resource",
+      "source": "deposited",
+      "policy": "original",
+      "circuit": "ec151672274ed254",
+      "parent": "ec151672274ed254",
+      "screen": {
+        "readout": "0ebb8d555c5b15cd",
+        "shots": 300000000000,
+        "accepted": 242674494562,
+        "failures": 7898,
+        "discarded": 1506882,
+        "flagged": 57323998556,
+        "per_billion": 32.54565344518383,
+        "seed": 5939967579552230490256465712756859475
+      }
+    },
+    {
+      "route": "joint_resource",
+      "source": "deposited",
+      "policy": "critical-path",
+      "circuit": "ceca6d8f7578edf8",
+      "parent": "ec151672274ed254",
+      "screen": {
+        "readout": "bce6b298c4537cb6",
+        "shots": 300000000000,
+        "accepted": 243443954489,
+        "failures": 6764,
+        "discarded": 1328766,
+        "flagged": 56554716745,
+        "per_billion": 27.784629173470112,
+        "seed": 149077730022529995119422686379273291940
+      }
+    },
+    {
+      "route": "joint_resource",
+      "source": "deposited",
+      "policy": "ancillas-first",
+      "circuit": "733c9fdd368962d2",
+      "parent": "ec151672274ed254",
+      "screen": {
+        "readout": "9e010686935f597f",
+        "shots": 300000000000,
+        "accepted": 243364911352,
+        "failures": 6349,
+        "discarded": 1273405,
+        "flagged": 56633815243,
+        "per_billion": 26.088395260962187,
+        "seed": 93693087122136220622208038083656231545
+      }
+    },
+    {
+      "route": "joint_resource",
+      "source": "deposited",
+      "policy": "reverse-ready",
+      "circuit": "5148ec7cfa704f23",
+      "parent": "ec151672274ed254",
+      "screen": {
+        "readout": "dfe2538b2cdd81d9",
+        "shots": 300000000000,
+        "accepted": 241514870355,
+        "failures": 8627,
+        "discarded": 1571747,
+        "flagged": 58483557898,
+        "per_billion": 35.72036780724628,
+        "seed": 167619612754201619149968910834238617138
+      }
+    },
+    {
+      "route": "critical_path_first",
+      "source": "deposited",
+      "policy": "original",
+      "circuit": "320f26164d6e1860",
+      "parent": "320f26164d6e1860",
+      "screen": {
+        "readout": "de90c08c4ac4cbfa",
+        "shots": 300000000000,
+        "accepted": 243840622865,
+        "failures": 6314,
+        "discarded": 1260414,
+        "flagged": 56158116721,
+        "per_billion": 25.89396272784164,
+        "seed": 146357818846500399980571620931047909684
+      }
+    },
+    {
+      "route": "critical_path_first",
+      "source": "deposited",
+      "policy": "critical-path",
+      "circuit": "d9053db165941d4e",
+      "parent": "320f26164d6e1860",
+      "screen": {
+        "readout": "3ddb41609326b071",
+        "shots": 300000000000,
+        "accepted": 244017206087,
+        "failures": 6176,
+        "discarded": 1235140,
+        "flagged": 55981558773,
+        "per_billion": 25.309690652707733,
+        "seed": 260546213441624139477824746019204321744
+      }
+    },
+    {
+      "route": "critical_path_first",
+      "source": "deposited",
+      "policy": "ancillas-first",
+      "circuit": "b16084aae1eab0a2",
+      "parent": "320f26164d6e1860",
+      "screen": {
+        "readout": "ea912f8943922465",
+        "shots": 300000000000,
+        "accepted": 243768089706,
+        "failures": 5891,
+        "discarded": 1190517,
+        "flagged": 56230719777,
+        "per_billion": 24.166411637819063,
+        "seed": 134154517052771342905112180393487280131
+      }
+    },
+    {
+      "route": "critical_path_first",
+      "source": "deposited",
+      "policy": "reverse-ready",
+      "circuit": "9e162a3ad1d84325",
+      "parent": "320f26164d6e1860",
+      "screen": {
+        "readout": "0408f55f3930d309",
+        "shots": 300000000000,
+        "accepted": 241922883559,
+        "failures": 9582,
+        "discarded": 1741113,
+        "flagged": 58075375328,
+        "per_billion": 39.60766281815233,
+        "seed": 312325287581159077480111603092903745462
+      }
+    },
+    {
+      "route": "earliest_start_first",
+      "source": "deposited",
+      "policy": "original",
+      "circuit": "d6bf1fa0d806f705",
+      "parent": "d6bf1fa0d806f705",
+      "screen": {
+        "readout": "06ae032e3226b241",
+        "shots": 300000000000,
+        "accepted": 242302849346,
+        "failures": 6975,
+        "discarded": 1350304,
+        "flagged": 57695800350,
+        "per_billion": 28.786289632277267,
+        "seed": 301464707667214372080119415150332070468
+      }
+    },
+    {
+      "route": "earliest_start_first",
+      "source": "deposited",
+      "policy": "critical-path",
+      "circuit": "5eb3a8938caa9010",
+      "parent": "d6bf1fa0d806f705",
+      "screen": {
+        "readout": "6841daa42fff41d0",
+        "shots": 300000000000,
+        "accepted": 242605152533,
+        "failures": 6538,
+        "discarded": 1266755,
+        "flagged": 57393580712,
+        "per_billion": 26.949139091803413,
+        "seed": 247164383987915507350857300469229461407
+      }
+    },
+    {
+      "route": "earliest_start_first",
+      "source": "deposited",
+      "policy": "ancillas-first",
+      "circuit": "c5f2ac5b9fc72d07",
+      "parent": "d6bf1fa0d806f705",
+      "screen": {
+        "readout": "157d101eb9a58417",
+        "shots": 300000000000,
+        "accepted": 242175529739,
+        "failures": 6196,
+        "discarded": 1219127,
+        "flagged": 57823251134,
+        "per_billion": 25.58474841235041,
+        "seed": 126312689627989584103885942492363691802
+      }
+    },
+    {
+      "route": "earliest_start_first",
+      "source": "deposited",
+      "policy": "reverse-ready",
+      "circuit": "136dfbe8e08ee4f4",
+      "parent": "d6bf1fa0d806f705",
+      "screen": {
+        "readout": "481fa5e835e66355",
+        "shots": 300000000000,
+        "accepted": 241938651556,
+        "failures": 10032,
+        "discarded": 1778082,
+        "flagged": 58059570362,
+        "per_billion": 41.46505709393836,
+        "seed": 223686104083348860925363892563941849649
+      }
+    },
+    {
+      "route": "active_spider_first",
+      "source": "deposited",
+      "policy": "original",
+      "circuit": "45a9df25bc58adfb",
+      "parent": "45a9df25bc58adfb",
+      "screen": {
+        "readout": "9ee39d66abda1987",
+        "shots": 300000000000,
+        "accepted": 242960641866,
+        "failures": 6860,
+        "discarded": 1322550,
+        "flagged": 57038035584,
+        "per_billion": 28.235025835104164,
+        "seed": 313125049758870157948841115545937163820
+      }
+    },
+    {
+      "route": "active_spider_first",
+      "source": "deposited",
+      "policy": "critical-path",
+      "circuit": "662af1dc92556af0",
+      "parent": "45a9df25bc58adfb",
+      "screen": {
+        "readout": "bb8f36418bb76c97",
+        "shots": 300000000000,
+        "accepted": 243184198945,
+        "failures": 6550,
+        "discarded": 1309778,
+        "flagged": 56814491277,
+        "per_billion": 26.934315750841144,
+        "seed": 107943755715017094302093252054936248602
+      }
+    },
+    {
+      "route": "active_spider_first",
+      "source": "deposited",
+      "policy": "ancillas-first",
+      "circuit": "cb16924f742e0c97",
+      "parent": "45a9df25bc58adfb",
+      "screen": {
+        "readout": "db1e96720dadc720",
+        "shots": 300000000000,
+        "accepted": 242889849230,
+        "failures": 6237,
+        "discarded": 1248168,
+        "flagged": 57108902602,
+        "per_billion": 25.67830652360441,
+        "seed": 150003630811076149570579027527342128346
+      }
+    },
+    {
+      "route": "active_spider_first",
+      "source": "deposited",
+      "policy": "reverse-ready",
+      "circuit": "14bfb02fb1c4ea6f",
+      "parent": "45a9df25bc58adfb",
+      "screen": {
+        "readout": "d25d447f20876b68",
+        "shots": 300000000000,
+        "accepted": 242520614714,
+        "failures": 10279,
+        "discarded": 1820940,
+        "flagged": 57477564346,
+        "per_billion": 42.384025836821465,
+        "seed": 30943018068465152158817218009384085161
+      }
+    },
+    {
+      "route": "sa_sequence_distance",
+      "source": "deposited",
+      "policy": "original",
+      "circuit": "b4818357f17429f7",
+      "parent": "b4818357f17429f7",
+      "screen": {
+        "readout": "e1ea7c1cef031717",
+        "shots": 300000000000,
+        "accepted": 241952219912,
+        "failures": 7271,
+        "discarded": 1402261,
+        "flagged": 58046377827,
+        "per_billion": 30.051387842791947,
+        "seed": 87193462508746429549549446300002615712
+      }
+    },
+    {
+      "route": "sa_sequence_distance",
+      "source": "deposited",
+      "policy": "critical-path",
+      "circuit": "bb08754e8ed26875",
+      "parent": "b4818357f17429f7",
+      "screen": {
+        "readout": "bfacad90da4f5aa4",
+        "shots": 300000000000,
+        "accepted": 242365348322,
+        "failures": 6908,
+        "discarded": 1339779,
+        "flagged": 57633311899,
+        "per_billion": 28.50242432685641,
+        "seed": 291120770216375394107857489733556955742
+      }
+    },
+    {
+      "route": "sa_sequence_distance",
+      "source": "deposited",
+      "policy": "ancillas-first",
+      "circuit": "f7cf5ab5809d8de6",
+      "parent": "b4818357f17429f7",
+      "screen": {
+        "readout": "50742b174b4c5d8a",
+        "shots": 300000000000,
+        "accepted": 242136734264,
+        "failures": 6400,
+        "discarded": 1267298,
+        "flagged": 57861998438,
+        "per_billion": 26.431346815069062,
+        "seed": 200664995005671697899853789956920571958
+      }
+    },
+    {
+      "route": "sa_sequence_distance",
+      "source": "deposited",
+      "policy": "reverse-ready",
+      "circuit": "019a5a0e1e767322",
+      "parent": "b4818357f17429f7",
+      "screen": {
+        "readout": "ba3159589f2c6cc7",
+        "shots": 300000000000,
+        "accepted": 241637860873,
+        "failures": 9680,
+        "discarded": 1729987,
+        "flagged": 58360409140,
+        "per_billion": 40.059947414811845,
+        "seed": 280497469157819630895634384805395179678
+      }
+    }
+  ],
+  "holdout": [
+    {
+      "route": "joint_resource",
+      "source": "deposited",
+      "policy": "original",
+      "circuit": "ec151672274ed254",
+      "parent": "ec151672274ed254",
+      "result": {
+        "readout": "0ebb8d555c5b15cd",
+        "shots": 20000000000000,
+        "accepted": 16178290671774,
+        "failures": 530822,
+        "discarded": 100577722,
+        "flagged": 3821608750504,
+        "per_billion": 32.810759230956116,
+        "seed": 192334443698992135675368553707656510820
+      }
+    },
+    {
+      "route": "critical_path_first",
+      "source": "deposited",
+      "policy": "original",
+      "circuit": "320f26164d6e1860",
+      "parent": "320f26164d6e1860",
+      "result": {
+        "readout": "de90c08c4ac4cbfa",
+        "shots": 20000000000000,
+        "accepted": 16256038071553,
+        "failures": 419514,
+        "discarded": 83975319,
+        "flagged": 3743877953128,
+        "per_billion": 25.80665708049257,
+        "seed": 274018145028982400081866974478391285454
+      }
+    },
+    {
+      "route": "earliest_start_first",
+      "source": "deposited",
+      "policy": "original",
+      "circuit": "d6bf1fa0d806f705",
+      "parent": "d6bf1fa0d806f705",
+      "result": {
+        "readout": "06ae032e3226b241",
+        "shots": 20000000000000,
+        "accepted": 16153544608459,
+        "failures": 466712,
+        "discarded": 90003855,
+        "flagged": 3846365387686,
+        "per_billion": 28.89223457219418,
+        "seed": 30613551505361202164494323667603661790
+      }
+    },
+    {
+      "route": "active_spider_first",
+      "source": "deposited",
+      "policy": "original",
+      "circuit": "45a9df25bc58adfb",
+      "parent": "45a9df25bc58adfb",
+      "result": {
+        "readout": "9ee39d66abda1987",
+        "shots": 20000000000000,
+        "accepted": 16197377790662,
+        "failures": 452761,
+        "discarded": 88086184,
+        "flagged": 3802534123154,
+        "per_billion": 27.952734439584574,
+        "seed": 301045218960419236791288310117126124724
+      }
+    },
+    {
+      "route": "sa_sequence_distance",
+      "source": "deposited",
+      "policy": "original",
+      "circuit": "b4818357f17429f7",
+      "parent": "b4818357f17429f7",
+      "result": {
+        "readout": "e1ea7c1cef031717",
+        "shots": 20000000000000,
+        "accepted": 16130153653583,
+        "failures": 488318,
+        "discarded": 93434580,
+        "flagged": 3869752911837,
+        "per_billion": 30.273611181101778,
+        "seed": 22342348329944387888529784092038101474
+      }
+    },
+    {
+      "route": "critical_path_first",
+      "source": "deposited",
+      "policy": "ancillas-first",
+      "circuit": "b16084aae1eab0a2",
+      "parent": "320f26164d6e1860",
+      "screen": {
+        "readout": "ea912f8943922465",
+        "shots": 300000000000,
+        "accepted": 243768089706,
+        "failures": 5891,
+        "discarded": 1190517,
+        "flagged": 56230719777,
+        "per_billion": 24.166411637819063,
+        "seed": 134154517052771342905112180393487280131
+      },
+      "result": {
+        "readout": "ea912f8943922465",
+        "shots": 20000000000000,
+        "accepted": 16251201861999,
+        "failures": 390554,
+        "discarded": 79337875,
+        "flagged": 3748718800126,
+        "per_billion": 24.032314859939806,
+        "seed": 150013139766567402900627899669744208608
+      }
+    }
+  ]
+}

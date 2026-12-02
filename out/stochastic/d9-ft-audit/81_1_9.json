@@ -1,0 +1,1008 @@
+[
+  {
+    "code": "81_1_9",
+    "route": "joint_resource",
+    "source": "deposited",
+    "candidate": "parent",
+    "circuit": "438b40eb19750e54",
+    "parent": "438b40eb19750e54",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": "pass"
+      },
+      "memory": {
+        "Z": "pass",
+        "X": "pass"
+      }
+    },
+    "seconds": 1.3537
+  },
+  {
+    "code": "81_1_9",
+    "route": "joint_resource",
+    "source": "deposited",
+    "candidate": "swap-1",
+    "circuit": "25c53dc85699d244",
+    "parent": "438b40eb19750e54",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": "pass"
+      },
+      "memory": {
+        "Z": "pass",
+        "X": "pass"
+      }
+    },
+    "seconds": 0.3529
+  },
+  {
+    "code": "81_1_9",
+    "route": "joint_resource",
+    "source": "deposited",
+    "candidate": "swap-2",
+    "circuit": "c7dfcac50235d181",
+    "parent": "438b40eb19750e54",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": {
+          "fault_count": 1,
+          "output": "0x60000",
+          "data_weight_bound": 1,
+          "logical_difference": 0,
+          "data_representative": [
+            30,
+            31
+          ],
+          "replayed": true,
+          "locations": [
+            {
+              "flags": "0x0",
+              "output": "0x60000",
+              "instruction": 2078,
+              "target_range_start": 0,
+              "paulis": [
+                "Z31"
+              ]
+            }
+          ]
+        }
+      },
+      "memory": {
+        "Z": "pass",
+        "X": {
+          "fault_count": 1,
+          "output": "0x60000",
+          "data_weight_bound": 1,
+          "logical_difference": 0,
+          "data_representative": [
+            30,
+            31
+          ],
+          "replayed": true,
+          "locations": [
+            {
+              "flags": "0x0",
+              "output": "0x60000",
+              "instruction": 2502,
+              "target_range_start": 0,
+              "paulis": [
+                "Z31"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "seconds": 0.3011
+  },
+  {
+    "code": "81_1_9",
+    "route": "joint_resource",
+    "source": "deposited",
+    "candidate": "swap-3",
+    "circuit": "ae10f5d04a0530eb",
+    "parent": "438b40eb19750e54",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": "pass"
+      },
+      "memory": {
+        "Z": "pass",
+        "X": "pass"
+      }
+    },
+    "seconds": 0.3529
+  },
+  {
+    "code": "81_1_9",
+    "route": "joint_resource",
+    "source": "deposited",
+    "candidate": "swap-4",
+    "circuit": "55bda1870faebaf6",
+    "parent": "438b40eb19750e54",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": "pass"
+      },
+      "memory": {
+        "Z": "pass",
+        "X": "pass"
+      }
+    },
+    "seconds": 0.3176
+  },
+  {
+    "code": "81_1_9",
+    "route": "critical_path_first",
+    "source": "deposited",
+    "candidate": "parent",
+    "circuit": "5796c3b1878786f8",
+    "parent": "5796c3b1878786f8",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": "pass"
+      },
+      "memory": {
+        "Z": "pass",
+        "X": "pass"
+      }
+    },
+    "seconds": 0.3925
+  },
+  {
+    "code": "81_1_9",
+    "route": "critical_path_first",
+    "source": "deposited",
+    "candidate": "swap-1",
+    "circuit": "de85c8c8d89c5752",
+    "parent": "5796c3b1878786f8",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": "pass"
+      },
+      "memory": {
+        "Z": "pass",
+        "X": "pass"
+      }
+    },
+    "seconds": 0.3098
+  },
+  {
+    "code": "81_1_9",
+    "route": "critical_path_first",
+    "source": "deposited",
+    "candidate": "swap-2",
+    "circuit": "d3b0a71373f9f62f",
+    "parent": "5796c3b1878786f8",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": {
+          "fault_count": 1,
+          "output": "0xc0",
+          "data_weight_bound": 1,
+          "logical_difference": 0,
+          "data_representative": [
+            6,
+            7
+          ],
+          "replayed": true,
+          "locations": [
+            {
+              "flags": "0x0",
+              "output": "0xc0",
+              "instruction": 2284,
+              "target_range_start": 0,
+              "paulis": [
+                "Z7"
+              ]
+            }
+          ]
+        }
+      },
+      "memory": {
+        "Z": "pass",
+        "X": {
+          "fault_count": 1,
+          "output": "0xc0",
+          "data_weight_bound": 1,
+          "logical_difference": 0,
+          "data_representative": [
+            6,
+            7
+          ],
+          "replayed": true,
+          "locations": [
+            {
+              "flags": "0x0",
+              "output": "0xc0",
+              "instruction": 2750,
+              "target_range_start": 0,
+              "paulis": [
+                "Z7"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "seconds": 0.2958
+  },
+  {
+    "code": "81_1_9",
+    "route": "critical_path_first",
+    "source": "deposited",
+    "candidate": "swap-3",
+    "circuit": "a5c5d0adb465e678",
+    "parent": "5796c3b1878786f8",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": "pass"
+      },
+      "memory": {
+        "Z": "pass",
+        "X": "pass"
+      }
+    },
+    "seconds": 0.3547
+  },
+  {
+    "code": "81_1_9",
+    "route": "critical_path_first",
+    "source": "deposited",
+    "candidate": "swap-4",
+    "circuit": "e0fb78e420bc41df",
+    "parent": "5796c3b1878786f8",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": "pass"
+      },
+      "memory": {
+        "Z": "pass",
+        "X": "pass"
+      }
+    },
+    "seconds": 0.3564
+  },
+  {
+    "code": "81_1_9",
+    "route": "earliest_start_first",
+    "source": "deposited",
+    "candidate": "parent",
+    "circuit": "2b6b96e9cd700b65",
+    "parent": "2b6b96e9cd700b65",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": "pass"
+      },
+      "memory": {
+        "Z": "pass",
+        "X": "pass"
+      }
+    },
+    "seconds": 0.357
+  },
+  {
+    "code": "81_1_9",
+    "route": "earliest_start_first",
+    "source": "deposited",
+    "candidate": "swap-1",
+    "circuit": "945f1ac69663b540",
+    "parent": "2b6b96e9cd700b65",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": "pass"
+      },
+      "memory": {
+        "Z": "pass",
+        "X": "pass"
+      }
+    },
+    "seconds": 0.3161
+  },
+  {
+    "code": "81_1_9",
+    "route": "earliest_start_first",
+    "source": "deposited",
+    "candidate": "swap-2",
+    "circuit": "a7bb2e9d65522f54",
+    "parent": "2b6b96e9cd700b65",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": "pass"
+      },
+      "memory": {
+        "Z": "pass",
+        "X": "pass"
+      }
+    },
+    "seconds": 0.3544
+  },
+  {
+    "code": "81_1_9",
+    "route": "earliest_start_first",
+    "source": "deposited",
+    "candidate": "swap-3",
+    "circuit": "a90a1f2a27e069a7",
+    "parent": "2b6b96e9cd700b65",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": "pass"
+      },
+      "memory": {
+        "Z": "pass",
+        "X": "pass"
+      }
+    },
+    "seconds": 0.3544
+  },
+  {
+    "code": "81_1_9",
+    "route": "earliest_start_first",
+    "source": "deposited",
+    "candidate": "swap-4",
+    "circuit": "4f28aeca68aa7765",
+    "parent": "2b6b96e9cd700b65",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": "pass"
+      },
+      "memory": {
+        "Z": "pass",
+        "X": "pass"
+      }
+    },
+    "seconds": 0.36
+  },
+  {
+    "code": "81_1_9",
+    "route": "active_spider_first",
+    "source": "deposited",
+    "candidate": "parent",
+    "circuit": "9e1f2b10ca2f1205",
+    "parent": "9e1f2b10ca2f1205",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": "pass"
+      },
+      "memory": {
+        "Z": "pass",
+        "X": "pass"
+      }
+    },
+    "seconds": 0.3838
+  },
+  {
+    "code": "81_1_9",
+    "route": "active_spider_first",
+    "source": "deposited",
+    "candidate": "swap-1",
+    "circuit": "6b38f06a551eb2fa",
+    "parent": "9e1f2b10ca2f1205",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": "pass"
+      },
+      "memory": {
+        "Z": "pass",
+        "X": "pass"
+      }
+    },
+    "seconds": 0.3094
+  },
+  {
+    "code": "81_1_9",
+    "route": "active_spider_first",
+    "source": "deposited",
+    "candidate": "swap-2",
+    "circuit": "b491314bd5c5e4db",
+    "parent": "9e1f2b10ca2f1205",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": {
+          "fault_count": 1,
+          "output": "0x21210",
+          "data_weight_bound": 1,
+          "logical_difference": 0,
+          "data_representative": [
+            11,
+            29
+          ],
+          "replayed": true,
+          "locations": [
+            {
+              "flags": "0x0",
+              "output": "0x21210",
+              "instruction": 960,
+              "target_range_start": 0,
+              "paulis": [
+                "Z12"
+              ]
+            }
+          ]
+        }
+      },
+      "memory": {
+        "Z": "pass",
+        "X": {
+          "fault_count": 1,
+          "output": "0x21210",
+          "data_weight_bound": 1,
+          "logical_difference": 0,
+          "data_representative": [
+            11,
+            29
+          ],
+          "replayed": true,
+          "locations": [
+            {
+              "flags": "0x0",
+              "output": "0x21210",
+              "instruction": 1153,
+              "target_range_start": 0,
+              "paulis": [
+                "Z12"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "seconds": 0.2554
+  },
+  {
+    "code": "81_1_9",
+    "route": "active_spider_first",
+    "source": "deposited",
+    "candidate": "swap-3",
+    "circuit": "7e637c4d0cbb2177",
+    "parent": "9e1f2b10ca2f1205",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": {
+          "fault_count": 3,
+          "output": "0x836",
+          "data_weight_bound": 3,
+          "logical_difference": 0,
+          "data_representative": [
+            2,
+            4,
+            8,
+            16
+          ],
+          "replayed": true,
+          "locations": [
+            {
+              "flags": "0x20000",
+              "output": "0x8000",
+              "instruction": 919,
+              "target_range_start": 0,
+              "paulis": [
+                "Z170"
+              ]
+            },
+            {
+              "flags": "0x200000000000000000000000000000",
+              "output": "0x24",
+              "instruction": 2120,
+              "target_range_start": 0,
+              "paulis": [
+                "Z4"
+              ]
+            },
+            {
+              "flags": "0x200000000000000000000000020000",
+              "output": "0x8812",
+              "instruction": 902,
+              "target_range_start": 0,
+              "paulis": [
+                "Z169"
+              ]
+            }
+          ]
+        }
+      },
+      "memory": {
+        "Z": "pass",
+        "X": {
+          "fault_count": 3,
+          "output": "0x836",
+          "data_weight_bound": 3,
+          "logical_difference": 0,
+          "data_representative": [
+            2,
+            4,
+            8,
+            16
+          ],
+          "replayed": true,
+          "locations": [
+            {
+              "flags": "0x20000",
+              "output": "0x8000",
+              "instruction": 1102,
+              "target_range_start": 0,
+              "paulis": [
+                "Z170"
+              ]
+            },
+            {
+              "flags": "0x200000000000000000000000000000",
+              "output": "0x24",
+              "instruction": 2557,
+              "target_range_start": 0,
+              "paulis": [
+                "Z4"
+              ]
+            },
+            {
+              "flags": "0x200000000000000000000000020000",
+              "output": "0x8812",
+              "instruction": 1081,
+              "target_range_start": 0,
+              "paulis": [
+                "Z169"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "seconds": 0.3268
+  },
+  {
+    "code": "81_1_9",
+    "route": "active_spider_first",
+    "source": "deposited",
+    "candidate": "swap-4",
+    "circuit": "d32f2bb6193ea3e5",
+    "parent": "9e1f2b10ca2f1205",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": {
+          "fault_count": 3,
+          "output": "0x8054",
+          "data_weight_bound": 3,
+          "logical_difference": 0,
+          "data_representative": [
+            0,
+            1,
+            5,
+            26
+          ],
+          "replayed": true,
+          "locations": [
+            {
+              "flags": "0x28000",
+              "output": "0x0",
+              "instruction": 919,
+              "target_range_start": 0,
+              "paulis": [
+                "Z170"
+              ]
+            },
+            {
+              "flags": "0x300000000000000000000000000000",
+              "output": "0x24",
+              "instruction": 2114,
+              "target_range_start": 0,
+              "paulis": [
+                "Z4"
+              ]
+            },
+            {
+              "flags": "0x300000000000000000000000028000",
+              "output": "0x8070",
+              "instruction": 738,
+              "target_range_start": 0,
+              "paulis": [
+                "Z169"
+              ]
+            }
+          ]
+        }
+      },
+      "memory": {
+        "Z": "pass",
+        "X": {
+          "fault_count": 3,
+          "output": "0x8054",
+          "data_weight_bound": 3,
+          "logical_difference": 0,
+          "data_representative": [
+            0,
+            1,
+            5,
+            26
+          ],
+          "replayed": true,
+          "locations": [
+            {
+              "flags": "0x28000",
+              "output": "0x0",
+              "instruction": 1102,
+              "target_range_start": 0,
+              "paulis": [
+                "Z170"
+              ]
+            },
+            {
+              "flags": "0x300000000000000000000000000000",
+              "output": "0x24",
+              "instruction": 2550,
+              "target_range_start": 0,
+              "paulis": [
+                "Z4"
+              ]
+            },
+            {
+              "flags": "0x300000000000000000000000028000",
+              "output": "0x8070",
+              "instruction": 879,
+              "target_range_start": 0,
+              "paulis": [
+                "Z169"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "seconds": 0.29
+  },
+  {
+    "code": "81_1_9",
+    "route": "sa_sequence_distance",
+    "source": "deposited",
+    "candidate": "parent",
+    "circuit": "21bdc2d801480c11",
+    "parent": "21bdc2d801480c11",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": "pass"
+      },
+      "memory": {
+        "Z": "pass",
+        "X": "pass"
+      }
+    },
+    "seconds": 0.3551
+  },
+  {
+    "code": "81_1_9",
+    "route": "sa_sequence_distance",
+    "source": "deposited",
+    "candidate": "swap-1",
+    "circuit": "8a0674b2faff17e9",
+    "parent": "21bdc2d801480c11",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": {
+          "fault_count": 3,
+          "output": "0x5b2000000",
+          "data_weight_bound": 3,
+          "logical_difference": 0,
+          "data_representative": [
+            56,
+            62,
+            63,
+            67
+          ],
+          "replayed": true,
+          "locations": [
+            {
+              "flags": "0x40000000000000000000000000",
+              "output": "0x180000000",
+              "instruction": 1320,
+              "target_range_start": 0,
+              "paulis": [
+                "Z128"
+              ]
+            },
+            {
+              "flags": "0x80000000000000000000000000000",
+              "output": "0x0",
+              "instruction": 581,
+              "target_range_start": 0,
+              "paulis": [
+                "Z131"
+              ]
+            },
+            {
+              "flags": "0x80040000000000000000000000000",
+              "output": "0x432000000",
+              "instruction": 262,
+              "target_range_start": 0,
+              "paulis": [
+                "Z67"
+              ]
+            }
+          ]
+        }
+      },
+      "memory": {
+        "Z": "pass",
+        "X": {
+          "fault_count": 3,
+          "output": "0x5b2000000",
+          "data_weight_bound": 3,
+          "logical_difference": 0,
+          "data_representative": [
+            56,
+            62,
+            63,
+            67
+          ],
+          "replayed": true,
+          "locations": [
+            {
+              "flags": "0x40000000000000000000000000",
+              "output": "0x180000000",
+              "instruction": 1596,
+              "target_range_start": 0,
+              "paulis": [
+                "Z128"
+              ]
+            },
+            {
+              "flags": "0x80000000000000000000000000000",
+              "output": "0x0",
+              "instruction": 696,
+              "target_range_start": 0,
+              "paulis": [
+                "Z131"
+              ]
+            },
+            {
+              "flags": "0x80040000000000000000000000000",
+              "output": "0x432000000",
+              "instruction": 309,
+              "target_range_start": 0,
+              "paulis": [
+                "Z67"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "seconds": 0.3592
+  },
+  {
+    "code": "81_1_9",
+    "route": "sa_sequence_distance",
+    "source": "deposited",
+    "candidate": "swap-2",
+    "circuit": "027225fde541ce0f",
+    "parent": "21bdc2d801480c11",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": "pass"
+      },
+      "memory": {
+        "Z": "pass",
+        "X": "pass"
+      }
+    },
+    "seconds": 0.3745
+  },
+  {
+    "code": "81_1_9",
+    "route": "sa_sequence_distance",
+    "source": "deposited",
+    "candidate": "swap-3",
+    "circuit": "8ad435ad3c6c1fde",
+    "parent": "21bdc2d801480c11",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": {
+          "fault_count": 1,
+          "output": "0x10000010200",
+          "data_weight_bound": 7,
+          "logical_difference": 1,
+          "data_representative": [
+            4,
+            33,
+            41,
+            49,
+            57,
+            65,
+            73
+          ],
+          "replayed": true,
+          "locations": [
+            {
+              "flags": "0x0",
+              "output": "0x10000010200",
+              "instruction": 2056,
+              "target_range_start": 0,
+              "paulis": [
+                "X24"
+              ]
+            }
+          ]
+        },
+        "X": "pass"
+      },
+      "memory": {
+        "Z": {
+          "fault_count": 1,
+          "output": "0x10000010200",
+          "data_weight_bound": 7,
+          "logical_difference": 1,
+          "data_representative": [
+            4,
+            33,
+            41,
+            49,
+            57,
+            65,
+            73
+          ],
+          "replayed": true,
+          "locations": [
+            {
+              "flags": "0x0",
+              "output": "0x10000010200",
+              "instruction": 2480,
+              "target_range_start": 0,
+              "paulis": [
+                "X24"
+              ]
+            }
+          ]
+        },
+        "X": "pass"
+      }
+    },
+    "seconds": 0.2801
+  },
+  {
+    "code": "81_1_9",
+    "route": "sa_sequence_distance",
+    "source": "deposited",
+    "candidate": "swap-4",
+    "circuit": "bb6dcf90ce6abd75",
+    "parent": "21bdc2d801480c11",
+    "seed": 0,
+    "checks": {
+      "gate_only": {
+        "Z": "pass",
+        "X": {
+          "fault_count": 3,
+          "output": "0x860",
+          "data_weight_bound": 3,
+          "logical_difference": 0,
+          "data_representative": [
+            4,
+            5,
+            8,
+            16
+          ],
+          "replayed": true,
+          "locations": [
+            {
+              "flags": "0x80000000000000000",
+              "output": "0x0",
+              "instruction": 914,
+              "target_range_start": 0,
+              "paulis": [
+                "Z207"
+              ]
+            },
+            {
+              "flags": "0x20000000000000000000000000000000000000",
+              "output": "0x60",
+              "instruction": 2334,
+              "target_range_start": 0,
+              "paulis": [
+                "Z4"
+              ]
+            },
+            {
+              "flags": "0x20000000000000000000080000000000000000",
+              "output": "0x800",
+              "instruction": 855,
+              "target_range_start": 0,
+              "paulis": [
+                "Z207"
+              ]
+            }
+          ]
+        }
+      },
+      "memory": {
+        "Z": "pass",
+        "X": {
+          "fault_count": 3,
+          "output": "0x860",
+          "data_weight_bound": 3,
+          "logical_difference": 0,
+          "data_representative": [
+            4,
+            5,
+            8,
+            16
+          ],
+          "replayed": true,
+          "locations": [
+            {
+              "flags": "0x80000000000000000",
+              "output": "0x0",
+              "instruction": 1101,
+              "target_range_start": 0,
+              "paulis": [
+                "Z207"
+              ]
+            },
+            {
+              "flags": "0x20000000000000000000000000000000000000",
+              "output": "0x60",
+              "instruction": 2809,
+              "target_range_start": 0,
+              "paulis": [
+                "Z4"
+              ]
+            },
+            {
+              "flags": "0x20000000000000000000080000000000000000",
+              "output": "0x800",
+              "instruction": 1027,
+              "target_range_start": 0,
+              "paulis": [
+                "Z207"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "seconds": 0.3687
+  }
+]

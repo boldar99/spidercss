@@ -71,3 +71,40 @@ def test_cli_generates_all_routes_resumes_and_reports(tmp_path, capsys):
     assert all(s["num_samples"] == 12 and s["total_incorrect"] == 0 for s in saved)
     main([*args, "--report"])
     assert "Wilson interval" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("flips,expected", [
+    ([], (0, 0, 0)),
+    ([0], (0, 8, 0)),       # Nonzero final syndrome
+    ([0, 1], (0, 0, 8)),    # Zero syndrome with a logical flip
+    ([0, 2], (8, 0, 0)),    # A flag and a nonzero syndrome count as one rejection
+    ([0, 1, 2], (8, 0, 0)), # A logical flip on a flagged shot is excluded
+])
+def test_postselection_counts(flips, expected):
+    circuit = stim.Circuit("R 0 1 2")
+    if flips:
+        circuit.append("X_ERROR", flips, 1)
+    circuit.append("M", [2, 0, 1])  # The first measurement is a flag.
+    for _ in range(9):  # The last syndrome and the flag share a packed byte.
+        circuit.append("DETECTOR", [stim.target_rec(-2), stim.target_rec(-1)])
+    circuit.append("OBSERVABLE_INCLUDE", [stim.target_rec(-1)], 8)
+    sample = benchmark._make_batch_sampler(str(circuit), np.ones((9, 2)), None, None, postselect=True)
+    assert sample(8) == (8, *expected)
+
+
+def test_postselect_cli_isolated_from_lut_and_resumes(tmp_path, monkeypatch):
+    route = "active_spider_first"
+    args = ["--codes", "7_1_3", "--variants", "deposited", "--heuristics", route,
+            "--output", str(tmp_path), "--p", "0"]
+    main([*args, "--samples", "17"])
+    monkeypatch.setattr(benchmark, "_G_DECODER", None)
+    main([*args, "--postselect", "--samples", "3"])
+    main([*args, "--postselect", "--samples", "11"])
+    assert benchmark._G_DECODER is None
+    folder = tmp_path / "7_1_3" / "Z" / "p-0.0"
+    lut = json.loads(next((folder / "ler").glob("*.json")).read_text())
+    post = json.loads(next((folder / "postselect").glob("*.json")).read_text())
+    assert post["circuit_hash"] == lut["circuit_hash"]
+    assert lut["num_samples"] == 17 and post["num_samples"] == 11
+    assert post["decoding_policy"] == "postselect" and post["logical_error_rate"] == 0
+    assert post["acceptance_rate"] == 1

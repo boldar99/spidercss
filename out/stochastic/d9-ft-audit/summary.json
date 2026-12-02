@@ -1,0 +1,59 @@
+{
+  "fault_budget": 4,
+  "p": 0.001,
+  "idle_rates": [
+    0,
+    1e-05
+  ],
+  "swap_reach": 1,
+  "swaps_per_heuristic": 4,
+  "seed": 0,
+  "audit": [
+    {
+      "code": "41_1_9",
+      "source": "catalog",
+      "parents": 5,
+      "parents_passed": 5,
+      "swaps": 20,
+      "swaps_passed": 14,
+      "both_modes_same_verdict": true,
+      "median_seconds": 0.7914,
+      "details": "41_1_9.json"
+    },
+    {
+      "code": "42_2_9",
+      "source": "catalog",
+      "parents": 5,
+      "parents_passed": 5,
+      "swaps": 20,
+      "swaps_passed": 12,
+      "both_modes_same_verdict": true,
+      "median_seconds": 0.6299,
+      "details": "42_2_9.json"
+    },
+    {
+      "code": "49_1_9",
+      "source": "deposited",
+      "parents": 5,
+      "parents_passed": 5,
+      "swaps": 20,
+      "swaps_passed": 13,
+      "both_modes_same_verdict": true,
+      "median_seconds": 0.1934,
+      "details": "49_1_9.json"
+    },
+    {
+      "code": "81_1_9",
+      "source": "deposited",
+      "parents": 5,
+      "parents_passed": 5,
+      "swaps": 20,
+      "swaps_passed": 12,
+      "both_modes_same_verdict": true,
+      "median_seconds": 0.3544,
+      "details": "81_1_9.json"
+    }
+  ],
+  "ler_results": "ler-49-final.json",
+  "memory_winner": "83bb5ea89e002cd2.stim"
+}
